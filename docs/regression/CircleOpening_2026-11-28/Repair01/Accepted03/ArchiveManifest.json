@@ -1,0 +1,1244 @@
+{
+  "Archives": [
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Accepted03/Run01PrimaryLogs.zip",
+      "SHA256": "697A1D6B407F620091AF3938502A001BCC118F71EB25B2A40ABE0435013FE398",
+      "Files": [
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Coordinator.ps1",
+          "Bytes": 2873,
+          "SHA256": "0CE7CBF887AA2C658CFED68E62694A40B83738D1D2E6F984BE591D1B9D70121E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/CurrentFeatures_Off.txt",
+          "Bytes": 400604,
+          "SHA256": "8D0ACA57D4A3E0F55D5D32646628E0764BE058241B361CE5823CD4561E445143"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/CurrentFeatures_Off.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "99A980782094984F6838E9A24AE225A1BD794D3F29F30097A562E691B27D8F94"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/CurrentFeatures_Off.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "760903D5B40D1C90DF8E1550FADA8A7555E9C9A2A07974D10E00EBCB54B7D88A"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/CurrentFeatures_Off.txt.ProcessClosure.json",
+          "Bytes": 6055,
+          "SHA256": "F90E8A72F640EE59D348F364C8B62E378FB84B198661B7367B915D61B7622B53"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/CurrentFeatures_Off.txt.RunnerCleanup.json",
+          "Bytes": 510,
+          "SHA256": "0D63083FC2D387C3714E71B14A0E4436385C367E22452DAF256E101A856227F4"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/CurrentFeatures_Off.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/CurrentFeatures_Off.txt.stdout.log",
+          "Bytes": 1680,
+          "SHA256": "9E0777259B784BA70D9A7B89B3449798416D87C1A9849E90EEDEA87BA5B34D36"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/CurrentFeatures_On.txt",
+          "Bytes": 398972,
+          "SHA256": "0EDC29EC7820764348FF98F035EFFA92751A45776F8B5C773969D61445D052FC"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/CurrentFeatures_On.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "A8B56943F47B5D49F563DB196E44FBA4E679515A9F6B75A1D4306141CC6B879D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/CurrentFeatures_On.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "C31D03BAFAA5FFBE29C0C251E6CF5B34BF74BF14EB06BAEBD56CFA4C0A11D1CC"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/CurrentFeatures_On.txt.ProcessClosure.json",
+          "Bytes": 2632,
+          "SHA256": "D490E5D6D2FCE8C64B22C029DE07683EBD995FEB5EA5983B46975FC5396CF5C4"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/CurrentFeatures_On.txt.RunnerCleanup.json",
+          "Bytes": 510,
+          "SHA256": "D58DE4520A93D44C03A662CBDD0B532A8E5C6FC3965FF44F10A37CBA0D6BFC7F"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/CurrentFeatures_On.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/CurrentFeatures_On.txt.stdout.log",
+          "Bytes": 1704,
+          "SHA256": "66435E8C5DC9AF06AAB7D647592B4FF4BF9D10C8DD54BAB6DE44FFC7B64BAAEB"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Finalize.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Finalize.stdout.json",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Focused/Combined.bas",
+          "Bytes": 24880,
+          "SHA256": "B5193222EAF4BB68CD1C9BD0B6C507A826A501E1AC97DAA34D4E6BED3FFD74E5"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Focused/CoreRegressionBatchProbe.bas",
+          "Bytes": 6272,
+          "SHA256": "867AE489389C7E960F8525CFF7B83FD0BFDC5721591F295C96D225E7A2D54A6E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Focused/FocusedAcceptanceProbe.bas",
+          "Bytes": 31004,
+          "SHA256": "58BBB163C3A4ED5EAB6D6310E632FDB7F30A5DB43D730CA84A842D5CDF905500"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Focused/FocusedForceBounds.bas",
+          "Bytes": 6404,
+          "SHA256": "8BABEFBD497C6EB1F01B30B1A84B7BF7020B4BB4B34140C0AF40874A4AC2D87D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Focused/FocusedRunner.ps1",
+          "Bytes": 7486,
+          "SHA256": "1FE70882E03EDDEA764AEDC1538E30C8B157FA86E363C105C7485747F17775FA"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Focused/FocusedSpecialProbe.bas",
+          "Bytes": 12203,
+          "SHA256": "70C308CD04DBA40E00E0E3E8D2C07632607BB3354F9A45572FF92108B33079A9"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Focused/Probe/DescribeMemory/MemoryBeforeExcel.json",
+          "Bytes": 457,
+          "SHA256": "A3BA849CA55FF4B69C77E2D9995C1F35A700BD91DD9CE81C1C7054A868E8D3F7"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Focused/Probe/MemoryBeforeExcel.json",
+          "Bytes": 464,
+          "SHA256": "CA85391715B9359BA2E7F16E957F23966448072DAD8F1426CD8776CFBA994861"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Focused/Probe/Preparation.json",
+          "Bytes": 1456,
+          "SHA256": "9B69A8979F32DC9AAA7077B3DE61C9A33174C808DDA351FBEFF4FAC029E17920"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Focused/Probe/Rectangles_Generated_Manifest.txt",
+          "Bytes": 735,
+          "SHA256": "123D4E11E982327C458B57C48711222EC59C0F0F463AF6E45CD9FB8DA5F9980D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Focused/Run.json",
+          "Bytes": 1950,
+          "SHA256": "DDA8F83932B3F3FB7DDFBCD7F59D65E644A60C4AD1D9F3D20F84D8D2AB5A4303"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Focused/SavedSectionFixture.json",
+          "Bytes": 90873,
+          "SHA256": "5EC4E4812E36BB35D6978441EB60A7B80C5EDF3EC35AAC1FE3B2C5627E05632F"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_Off.txt",
+          "Bytes": 10998779,
+          "SHA256": "B4FCAED3ACB90047536CE83228DD58E6D2BC5E39B038866075DBCB5D62E9AC70"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_Off.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "9DF916C9F4506751FBB0A805314D61C0334B4C275F538E177FB79C5A41C0AA57"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_Off.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "A87EF133B78DF7A9E011D72A3C6B406271D8DDB37D6C724C853F91CF0B7F2B4C"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_Off.txt.ProcessClosure.json",
+          "Bytes": 2632,
+          "SHA256": "0951920033D114802B49D119AD7051BCE198DFAD40414421D8C1B569475E6387"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_Off.txt.progress.txt",
+          "Bytes": 4268,
+          "SHA256": "355C8B1C40F4D648175239B1B18C560C57D87F2B3A4E0B2F7B6FF8D465F9F649"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_Off.txt.RunnerCleanup.json",
+          "Bytes": 510,
+          "SHA256": "9ED793C76BC71AE5CD41D6C5D23C05EEBBB9BE6DA40BCB6A33E05505CEEA52B4"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_Off.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_Off.txt.stdout.log",
+          "Bytes": 1992,
+          "SHA256": "66BB3EB2CBC81C1C469DA65229D0FEEBF8579B436E66F7A5BEE308626A3C327A"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_On.txt",
+          "Bytes": 11000446,
+          "SHA256": "0F1CDBA6244FE1B7ECE553FC5207DF4C90DBFD04857203BA5A277FD5B375169A"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_On.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "25E46F1267378B70A1A0A04440E2F411ED11B997229C7037B8F9D39105BA46C8"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_On.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "F5AA35005CD4F0E1EA375EEB0B5477735295D0A8C2D561A53DF7E8B0DACF3943"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_On.txt.ProcessClosure.json",
+          "Bytes": 2632,
+          "SHA256": "EDE1B35B59CEF5A79D546065E210B4DA0151F11814EAA8A6BE0520213553E90E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_On.txt.progress.txt",
+          "Bytes": 4268,
+          "SHA256": "355C8B1C40F4D648175239B1B18C560C57D87F2B3A4E0B2F7B6FF8D465F9F649"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_On.txt.RunnerCleanup.json",
+          "Bytes": 510,
+          "SHA256": "A5DD6CE464C9D263D485BDAADF32172A7B9EDC1367612329A366D7412FFE6ED5"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_On.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Full_On.txt.stdout.log",
+          "Bytes": 1998,
+          "SHA256": "56E385BDC2936EE92870DDC10A8E1CA50B58EFF189F9E1F4645B8344A8BAD26B"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/FullRunner.ps1",
+          "Bytes": 14425,
+          "SHA256": "4D6E16E23DB47DE8B4E646C9E4DD4271717F6D23BB977D385473BE1B1AC9B0AC"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Geometry_Off.txt",
+          "Bytes": 1972903,
+          "SHA256": "C6537B17F0A1B225F4557F7DE1FE4E31B0F29092E830C4245A7FDF40FC9198D3"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Geometry_Off.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "536CCC8B9933807FC49995A819A63032E9FEBD6A814EA9107D15CA5B5479D54D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Geometry_Off.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "7F1C28BA5F0ECAF02B5A2B5069C50AD646F6EC0317A54C3E131A51E504F9DD1D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Geometry_Off.txt.ProcessClosure.json",
+          "Bytes": 4100,
+          "SHA256": "EC0858ADA512F88FB57E2FD909103CBD6BE8F0B5962D6057A17BAE1061A3F183"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Geometry_Off.txt.RunnerCleanup.json",
+          "Bytes": 511,
+          "SHA256": "0C89D98F23E67D35D1FA70DC150C499C430C07BEA4DCE1DA2FC251367E9F8082"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Geometry_Off.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Geometry_Off.txt.stdout.log",
+          "Bytes": 3264,
+          "SHA256": "8F6A9E316C497874A08EBEC61CEF949C7CCB4F322ABBF4F76A2AC5003F476B5B"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Geometry_On.txt",
+          "Bytes": 1972946,
+          "SHA256": "9CAB14CBCAEA2A3F25FD0748A0423061F2AA6709A1F7202BEF2365E3D15F1C7F"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Geometry_On.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "4FCF136422D3E4E8BCD8C8A410F38695EBE00C1F3C1F2928531B17D3B43E668D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Geometry_On.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "B64D0886210B88AE5E1AD4F7FB586593F2E68AEF6F8D5AB6C7903257BC80993B"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Geometry_On.txt.ProcessClosure.json",
+          "Bytes": 4589,
+          "SHA256": "116625C45971ADB8972BD997D29D40628B212D45FDEFC2E07273B6BD30CAAABC"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Geometry_On.txt.RunnerCleanup.json",
+          "Bytes": 511,
+          "SHA256": "C3FF03C2AFCDE543F980E0066319F5A18BB144A16EAE8BF67452883D384E91ED"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Geometry_On.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Geometry_On.txt.stdout.log",
+          "Bytes": 3301,
+          "SHA256": "0FD0D9F546AE92C4824B6247227DCA1F649852DC4097FCB1EFF182AD52EF6C23"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/GoalAcceptance.json",
+          "Bytes": 496,
+          "SHA256": "13EBFE350E2DBC203A2E40A56F57FB564B65A4B2B7959CEB6E9E8A77BE5C1BDC"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/ModeRunner.ps1",
+          "Bytes": 26339,
+          "SHA256": "D99A0DFD9DB6D7C4D28D159D4C9BDB7D3C2B5499A3D4D367ADD20DB8B79F66E1"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/Acceptance.json",
+          "Bytes": 3171,
+          "SHA256": "AF969269C4E251EECDF5FB51D09103E10E3C548CC107CB919E1F223DA5E6EF40"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/GateRunner.ps1",
+          "Bytes": 4223,
+          "SHA256": "B3E5C8C1BA93C35C3BE4571CF61C8FE1C8B54A38C383F585BADF5FDE0E034A28"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/No.txt",
+          "Bytes": 20217,
+          "SHA256": "158B0A36FAA4B7CBBC9F38F15569F4090AC32968227DDCD7A40E6C34CC4C5D94"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/No.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "432DCEC8F39FD8530C5D8D3987FF5652C81AEF6260EDE2D1BF55C3227F4C2D4E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/No.txt.Ownership.json",
+          "Bytes": 258,
+          "SHA256": "A6335F70A741AED4A8B458F02913D26D9E67BD688C7FC9554BFB8D4B4FA20EA3"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/No.txt.ProcessClosure.json",
+          "Bytes": 3605,
+          "SHA256": "ABB0DFA8148ED9AADF7297F2A4CE149497A0EDD66ECE2A31F4A20E0986224375"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/No.txt.RunnerCleanup.json",
+          "Bytes": 510,
+          "SHA256": "D357FD585023926539205B8F97A0536A6635734BA04EFE9BC68CCFCB9F279910"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/No.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/No.txt.stdout.log",
+          "Bytes": 595,
+          "SHA256": "440AA1A7C9845636742BAE0B994BDEDCF38327944F9CC71E11DCD5542EF8808A"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/Yes.txt",
+          "Bytes": 20223,
+          "SHA256": "A96E3616F61F7280AF615398961FC2676DCF1E69FA1990C95F13D134ECDB7A2A"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/Yes.txt.memory.json",
+          "Bytes": 319,
+          "SHA256": "9D97A6B35E83B4042B24C4CF1CE16E3D8D4E7652DFB9D41734BDFAD3175A78F9"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/Yes.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "B5279EB06A238B17E7ED5BE51BCDEF591D9CF51E94BD3A4DF041BE38AB574251"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/Yes.txt.ProcessClosure.json",
+          "Bytes": 2633,
+          "SHA256": "8A6C73D24BAD8BA68F4676156656412AFFD8B6057F0D05BD55A7FC1924079FCA"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/Yes.txt.RunnerCleanup.json",
+          "Bytes": 511,
+          "SHA256": "C64584FA028008DF0305972616C5B35C122577A67C9AB7443E51B8067A44565B"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/Yes.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/OpeningReleaseGate/Yes.txt.stdout.log",
+          "Bytes": 598,
+          "SHA256": "D9CECED0E41CE9A77EB3A36787E5FC060B807B47FC9365A74EF2F9C9399DD6BE"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Recipes_Off.txt",
+          "Bytes": 847714,
+          "SHA256": "C7BCB514C4A02B441F7D41AB3A8D53811516A9C6C90FEE7AC698BCF978F8EC6B"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Recipes_Off.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "9524253AE8F0A155966C57BF4AF453A302ECE7F0A8FB40AFD2A7DD007CCE7FB7"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Recipes_Off.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "B2F30A7C7C97364959B5015213C2698C48722E0E98CCED83D2A51821E58A805A"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Recipes_Off.txt.ProcessClosure.json",
+          "Bytes": 5566,
+          "SHA256": "C8A9A58704350F753BE3EA918731E61F2635FAAD26CA4F54AEB404862211F19B"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Recipes_Off.txt.RunnerCleanup.json",
+          "Bytes": 510,
+          "SHA256": "D5E76B78E66AE458D52241D761FEE2C463213299B1F103F72CF5A2426B443C49"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Recipes_Off.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Recipes_Off.txt.stdout.log",
+          "Bytes": 2402,
+          "SHA256": "AF566AFB7B0480495D732DD79BDF34D986EF018882E15C10CCF737358F0FC350"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Recipes_On.txt",
+          "Bytes": 848648,
+          "SHA256": "75B85269C9170439FEE2406A73827F66FC428BAEAF0938A94A0873D85E1CD554"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Recipes_On.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "6AE6C332838956C8896BEA86E9E6139BDD25586BEFD601056AB1677223A18CE0"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Recipes_On.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "11C589020CEF97EB597159BA57CC65231F26726475D0FBF33A6F57B02395E7E4"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Recipes_On.txt.ProcessClosure.json",
+          "Bytes": 2632,
+          "SHA256": "7FC36BD36F378880121AEB8B3D6401D2ECC08359EFAF5CC1290601D5145F8BEC"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Recipes_On.txt.RunnerCleanup.json",
+          "Bytes": 510,
+          "SHA256": "3F441930ACE0E3DA733212734A3B22103DE888639147A1CB60524CEE15DDAB45"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Recipes_On.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Recipes_On.txt.stdout.log",
+          "Bytes": 2429,
+          "SHA256": "722039BD74222596886ABDCA69CD815F7B4778B764D96FE0F93B0B0E96E440A2"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Run.json",
+          "Bytes": 29043,
+          "SHA256": "7363178399F4AA76F20F38F936D67026F4C805C5BDFE737E97F87123E51BCAEE"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SavedOffsets_Off.txt",
+          "Bytes": 3023,
+          "SHA256": "1B38BFA09A7868B3D6B4B779C279EDA54B12B20648387082BC7B374FD4783517"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SavedOffsets_Off.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "BCFFE44927137D47540A5095CE93DA1430C0213AD43E64D8AA824BAB6D3763BB"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SavedOffsets_Off.txt.Ownership.json",
+          "Bytes": 258,
+          "SHA256": "2079648DE2D250FB705BE42C9BE250EF08AFEC66D84663F6320C1CF6D6619D52"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SavedOffsets_Off.txt.ProcessClosure.json",
+          "Bytes": 2629,
+          "SHA256": "427DCD9B636011C0FCF0596986735DD281B1E72C8CF9AD1C5F459C25876B2146"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SavedOffsets_Off.txt.RunnerCleanup.json",
+          "Bytes": 510,
+          "SHA256": "05FFBA9B084A3924B913F3106EC8CB317AD8542F237BC3E4B9040CA0DABDBAE3"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SavedOffsets_Off.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SavedOffsets_Off.txt.stdout.log",
+          "Bytes": 595,
+          "SHA256": "FF6E34E5F21CFF5C17F38D8980D237AF16E8C7B3D3ECF9C192E038D0304D5D81"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SavedOffsets_On.txt",
+          "Bytes": 3032,
+          "SHA256": "A14777A6224BAB563BE9CA5957BB2A45D7FFAA512945760E8FAC88194A0D6EFB"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SavedOffsets_On.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "229585E5FA77C8F2D206CD0E49146C0F0B53158A62FDD8547DC956D64F2FB456"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SavedOffsets_On.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "F02F385C5BEAA90F2A94088BA4BE6E2F32F8127383F7BFE03F428B0285B00FD6"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SavedOffsets_On.txt.ProcessClosure.json",
+          "Bytes": 3611,
+          "SHA256": "11F9768DB1A483FDE862039E288098611C3CE0BDB1250F321F84510D65784179"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SavedOffsets_On.txt.RunnerCleanup.json",
+          "Bytes": 511,
+          "SHA256": "ED2488E404CFBB508B6D7996CEDE026B8E8197DD0AFA5CA5EF04BCE7EF18CECE"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SavedOffsets_On.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SavedOffsets_On.txt.stdout.log",
+          "Bytes": 598,
+          "SHA256": "001BE7E67A2E46AA34C5D7CFEAD7949FDC753F6BA81A189ECF3C5475E6A78620"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SP35_Off.txt",
+          "Bytes": 47233,
+          "SHA256": "F3BCBC44C79DD1E82A79A5D6038D0B66689BBAEB1DBC0DD170ED9536CF63B506"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SP35_Off.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "20C02B4B9BBF2BE6B094B9092A44A31E95C5EC16BB3B97D1C386ACBE838C6E5E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SP35_Off.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "5362120D81B11276B944F4346B44DD7A4609CB16F7DF5CCC83A3625DBA8B7856"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SP35_Off.txt.ProcessClosure.json",
+          "Bytes": 2633,
+          "SHA256": "9E0C20CF5385C23E2A283C4F8BD9AE7115394CAE3D026E733066590FBC4B8C0E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SP35_Off.txt.RunnerCleanup.json",
+          "Bytes": 511,
+          "SHA256": "117BD42C0F1ECCEE96F0D3F642AF03AEC3855678AD1BD3C27BECC047BE21EF50"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SP35_Off.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SP35_Off.txt.stdout.log",
+          "Bytes": 853,
+          "SHA256": "48D770E59F617E62AEB046D648B04D6F5952EA597E9DBF3D0F35BC3DD089D79F"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SP35_On.txt",
+          "Bytes": 47237,
+          "SHA256": "84678676F4E0DB23C98F18EC83781982BCC51C8F8091C3042AAB3F4AB4981759"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SP35_On.txt.memory.json",
+          "Bytes": 319,
+          "SHA256": "56A37A85248660FD29578137EFFF3721BADFC7A4A959302308586E7382EF5EF7"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SP35_On.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "87BC45C81829A9FCF14E4A3C5EDDB94C63E4C5614C3D47BDD3A7F9591AC9090C"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SP35_On.txt.ProcessClosure.json",
+          "Bytes": 4100,
+          "SHA256": "AB90A6C8C0CBCAA8CE13A6A2652138819E879B8EB4692A6468E36FE8569435B9"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SP35_On.txt.RunnerCleanup.json",
+          "Bytes": 511,
+          "SHA256": "7C7249D6837E03436E265BDB15246993AB592AD1AEB1F8DFE7EB87F0E6F43715"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SP35_On.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/SP35_On.txt.stdout.log",
+          "Bytes": 860,
+          "SHA256": "5FCD75ABDF958E4DBF0A1E107EEE8236D6B5850C6149811A23D390ED3F627904"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Summary.json",
+          "Bytes": 88852,
+          "SHA256": "B6B96919A777C456B71A9DCF30049216C6DAEB39EF5A6B657DA5F56AFBF1FFF0"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Summary.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Summary.stdout.json",
+          "Bytes": 2354,
+          "SHA256": "1F36BA1A1E1993145691414AA7E9C76861ED01395EA94364EF893CCD405FDCB8"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/Acceptance.json",
+          "Bytes": 3767,
+          "SHA256": "9B18F6B8A48570BECAE9763DB8442686686034956E653257B7D3B990AA6CEC0D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/No.txt",
+          "Bytes": 52645,
+          "SHA256": "08D5DC1B6040FB4BA15C3351F521B3D83FC59190DD20198E25C7D9FCF3CD138A"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/No.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "BE13378E4FBA4C3B2F68ED8C9CD9AD729D7374155DFDFDCC0A2BB1F4B922A33A"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/No.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "7D696D0D29A7682AE4E48F7A0D0DE9FCB3407083553BD1EB6A643AB8D57F9B82"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/No.txt.ProcessClosure.json",
+          "Bytes": 2632,
+          "SHA256": "82E3B3284427DD9C143212C9B80056AFC0A0AC84C7A0FCA19AD157FB7B9C1BB2"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/No.txt.RunnerCleanup.json",
+          "Bytes": 510,
+          "SHA256": "0D9540AABD441F6834B90E23061CB983EC99EDEEA610817BD10BB261F66EF536"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/No.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/No.txt.stdout.log",
+          "Bytes": 1157,
+          "SHA256": "00DC2DACB15DAF94F87DF533635218C4D13583CF06DEFF0B8C3CE5BF6256BB8E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/SupplementRunner.ps1",
+          "Bytes": 4742,
+          "SHA256": "7791134DF94428A05FA25E55F611AE55850B0E12427494A6EE012087B588F4D0"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/Yes.txt",
+          "Bytes": 52649,
+          "SHA256": "98C1886F6D17094CFF313A35FBF1213385AB70F5C9710CFE39DC1EB260EFB05D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/Yes.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "E1181846E3F53BACFE78AC053EC9FD99F696CF2554BC0A69D7BB21BB8881AD54"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/Yes.txt.Ownership.json",
+          "Bytes": 258,
+          "SHA256": "B8E7918CEDCFD8AE94F95FD98C5AC65DDC2606DDF672C33632C699629CED3AAF"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/Yes.txt.ProcessClosure.json",
+          "Bytes": 2628,
+          "SHA256": "85BC9458F21CF3EAA4752BC516F7F28B2428B69511E2134B62DFB7FCCD2FFDB2"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/Yes.txt.RunnerCleanup.json",
+          "Bytes": 509,
+          "SHA256": "5153167ACBF18E333526FC402881118AC9F196007BA73BFFBD7EE9FD707CD354"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/Yes.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28_Full_Run01/Supplement/Yes.txt.stdout.log",
+          "Bytes": 1165,
+          "SHA256": "635298E89ACD7C58F769C0D43F326B6AF591F7D27CB9A1EE96D5680892779AAC"
+        }
+      ]
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Accepted03/Repair03PrimaryLogs.zip",
+      "SHA256": "7CF2D2B099B268AFFEB84C4E75FFF116083E331AF1013C5F4AD76F67678B119B",
+      "Files": [
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/Acceptance.json",
+          "Bytes": 9296,
+          "SHA256": "6DB242011A6C34B7EF3C9F93F5161F030B2619166370D45C752E7FCD868A431C"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/DirectedRunner.ps1",
+          "Bytes": 4849,
+          "SHA256": "496D186CD04BBCAEC3F2A4F4DF15A46DCCC28DC1ECB43975154555DE1285F2D5"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/No.txt",
+          "Bytes": 728421,
+          "SHA256": "32AB43C5986DE66614EE701898182E19321ECB1B73C37DBC7A8FD61209BBE95D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/No.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "4894F06F14A658DB2EE74ED189314EA8E9B1D764E094B05B48C024F2F3FFA752"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/No.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "8289838E55D4D5E28CE0B3D3DE3E1AA7C1BC7EDFB31E3C1037169669C976B203"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/No.txt.ProcessClosure.json",
+          "Bytes": 2633,
+          "SHA256": "0DC19E4F2F11B37063A6FFC445276FA586A365482531EC1B17B0151248A1787E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/No.txt.progress.txt",
+          "Bytes": 92278,
+          "SHA256": "F8B5604F009DDD1670E5915D8A8BEF8F9D9877A04C565162F8D0DFE4CE03730D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/No.txt.RunnerCleanup.json",
+          "Bytes": 511,
+          "SHA256": "921707B713A8D03608A5975E464E706089BA4FE1B8F92F52DF2DB1B95EFBDBB6"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/No.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/No.txt.stdout.log",
+          "Bytes": 1179,
+          "SHA256": "53BCDD8EE06B6D2757AD7EB8A8BC880B36012A6D8DCBD6A23D1DF4D80A93DFF0"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/Yes.txt",
+          "Bytes": 728160,
+          "SHA256": "596C1C98CBF37074D776FC61461B2AC89308387C5C3F88315BF1F3FF5F58BC95"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/Yes.txt.memory.json",
+          "Bytes": 319,
+          "SHA256": "5CB89AA13C64813D1050E796E7A6CDFDAE174C0A983419082775732CD02ED950"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/Yes.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "31B9AC8EF7F64FB18D3F887A040BAA3A8FB666584B4C5A1A9A91AABA50FAA724"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/Yes.txt.ProcessClosure.json",
+          "Bytes": 2633,
+          "SHA256": "E0A35ADE3C1970E046AABCB5E3E5376C814304C7168915E69FCD7B75DAEE5211"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/Yes.txt.progress.txt",
+          "Bytes": 92278,
+          "SHA256": "F8B5604F009DDD1670E5915D8A8BEF8F9D9877A04C565162F8D0DFE4CE03730D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/Yes.txt.RunnerCleanup.json",
+          "Bytes": 511,
+          "SHA256": "7C4E799219FE0143176066668BBB95713A2FFC45F565125ADB7097A6A8A462CA"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/Yes.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/Yes.txt.stdout.log",
+          "Bytes": 1190,
+          "SHA256": "C5A07DDA499E28EB513BD9A92C61CA80A01F3DD54C68366193B45FB5EAF72C60"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/FocusedManifest/Circle_Generated_Manifest.txt",
+          "Bytes": 730,
+          "SHA256": "C796A40FBE6DFBBE0E60062DA63EFCAC72EB98587A2C7A18F11828F103FE23F8"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/FocusedManifest/DescribeMemory/MemoryBeforeExcel.json",
+          "Bytes": 456,
+          "SHA256": "2E8DA69256842F45A0E185E421FB62BA179476595DC0A595ACA01B4557543125"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/FocusedManifest/HollowRectangle_Generated_Manifest.txt",
+          "Bytes": 731,
+          "SHA256": "F1274CA0B12EA10A7F1BEB70E482C0161C0AD70F6FAA58F649C476234DEF56C6"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/FocusedManifest/InputManifest.json",
+          "Bytes": 3548,
+          "SHA256": "AA1985D48BF3B56D7018A407493D61A11E27B7F6F07DC33E5D9A4ADE2B7EA274"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/FocusedManifest/MemoryBeforeExcel.json",
+          "Bytes": 457,
+          "SHA256": "2BFA44E6364B28ED6643BA0F20144D1EF4F96173717C2A711D2AE294404C27AE"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/FocusedManifest/PointedSection_Generated_Manifest.txt",
+          "Bytes": 740,
+          "SHA256": "E1F39F41C6C23A6DA2CA14DEE61AFEBB0023D47027AF0C850D9C4E598CDC66E8"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/FocusedManifest/PreflightAcceptance.json",
+          "Bytes": 316,
+          "SHA256": "4226403F54D5050B17A283ADC8115E6428E210FF78E1BEB4923B2130EB148D98"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/FocusedManifest/Preparation.json",
+          "Bytes": 1447,
+          "SHA256": "9253B6A3D968F16D81B891E4D0881ED6A6D9AFCD680BFA235FDF8C73B1D32746"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/FocusedManifest/Rectangles_Generated_Manifest.txt",
+          "Bytes": 735,
+          "SHA256": "123D4E11E982327C458B57C48711222EC59C0F0F463AF6E45CD9FB8DA5F9980D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/FocusedManifest/SavedWorkbook_Paths_Manifest.txt",
+          "Bytes": 707,
+          "SHA256": "0EADAD9DB94C2486155DC761EE4B8DEF2909E57F5989E674137D7F879EF03E70"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/FocusedManifest/SavedWorkbook_Saved_Manifest.txt",
+          "Bytes": 1867,
+          "SHA256": "E6B23ECB4A8F505E2BC6AEDFC863D35142537C7EC0D26CA461C50D0B157FEE23"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/Acceptance.json",
+          "Bytes": 3258,
+          "SHA256": "30FD7BB32EE2E90AC8B77494268BCF6BD69664D6375252BC00589E1C2B40BD36"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/HollowEdgeMatrix.txt",
+          "Bytes": 3741446,
+          "SHA256": "CA9EFEF6BA642EB81387E535FA531E2502C35A7F2AB375CF3010F1198ADB603D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/HollowMatrix.txt",
+          "Bytes": 11727913,
+          "SHA256": "85E8170E79C66FF16FB536B6D7158D0EDB75EDBE14474AF0ACBA973464842720"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/Memory.json",
+          "Bytes": 111,
+          "SHA256": "EDB36173461FBA7CD05F2AA2A41655C2868AD93A625DF7BAC93DB24845AB455D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/modTestOptionalOpenings.RunDefaultGeometryInputTests.txt",
+          "Bytes": 146,
+          "SHA256": "39A12152032C0ABEE002B02188C9ABB1FDC26146E7C71B083A063B064116773E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/modTestOptionalOpenings.RunOptionalOpeningTests.txt",
+          "Bytes": 9238,
+          "SHA256": "0E76DC18E3B99CC031540F318C8B2DA9625BC53BC397CFA84C75B79883B625A3"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/modTestOptionalOpenings.RunOptionalOpeningWorkbookTests.txt",
+          "Bytes": 9201,
+          "SHA256": "E15318CD398F8DB400683BE6909EF41C98F89816DE59BF87B1774B3188249F4D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/modTestRecipeAnnotations.RunArbitraryAnnotationGeometryTests.txt",
+          "Bytes": 64,
+          "SHA256": "D48C7C3A23B626790516A7D53D5BB0E1255D54DC5A79FDBD32D5CD6EE67DF430"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/modTestRecipeOperations.RunRecipeOperationTests.txt",
+          "Bytes": 51,
+          "SHA256": "D43A6D615EC7E8E74CCF45CA0354173E49D2F903F4EA788C53900AF14EBE044E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/modTestSectionRecipes.RunCircleBindingTests.txt",
+          "Bytes": 449301,
+          "SHA256": "D01AD634E72D9CD23B2846BE14E04B52104F1F99FF123C0F76DD82CB27DEA4ED"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/modTestSectionRecipes.RunCircleRecipeInputTests.txt",
+          "Bytes": 155,
+          "SHA256": "0223F4A6365DEEDCAE17F58DA896CD15279662C58AA7877E39676E300681FB1E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/modTestSectionRecipes.RunHollowRecipeInputTests.txt",
+          "Bytes": 542,
+          "SHA256": "3D04C3040A9C237E198D1985CC7C5AD396D06E36CD00225E57BD9ABDCE49671D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/modTestSectionRecipes.RunRecipeRuleTests.txt",
+          "Bytes": 12067,
+          "SHA256": "949385A2875AEC43DA2E159B618B086788AFC5B1BA5ED01FCBEDD33A0E3C8381"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/Ownership.json",
+          "Bytes": 71,
+          "SHA256": "066B2A5CC4056EE819BECA095F14C9AE7AE30CE0D95C9BD1B98173F119A382D9"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/Preview.txt",
+          "Bytes": 19735,
+          "SHA256": "21FB791E18703156798C30C9E304282DE60B38AF7991F202A64B68A28F2F9436"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/Progress.json",
+          "Bytes": 1517,
+          "SHA256": "A92CFBF39B2D8C9D6CC3EECE356831BB776D2FC75AD595D429E7A0466E463669"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native03/Started.json",
+          "Bytes": 325,
+          "SHA256": "6DFF5A15162F58679DF60C1F155A6BA95D1EE7617F99AE4A8D40CB5BE8FB3E2B"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Package03/Memory.json",
+          "Bytes": 111,
+          "SHA256": "EE709046D9364569DB7902B405CCFA1D4142B5021E8ABFC060122566E872BAA6"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Package03/Ownership.json",
+          "Bytes": 73,
+          "SHA256": "CE9258AEBDF9DC2CCD15D4F13FC9D7811289813B5B997FA90061DAB882D959A2"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Package03/Package.json",
+          "Bytes": 35165,
+          "SHA256": "1F945B35D4AE73F365B7DDE9A358DD52F7EF415BDD9BA8FEC255BE35101E8ECF"
+        }
+      ]
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Accepted03/FailedLocalPreparationLogs.zip",
+      "SHA256": "10887E2A070F52ED29E5CD469F45CBF6E3F4E3F7EE69AC2FF4365F8B86C7EBDD",
+      "Files": [
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/Acceptance.json",
+          "Bytes": 8927,
+          "SHA256": "2E68D3E8F9F1C8B1998BC5396EE993931B0C411B997A716A5F80D1B3B98EC5B1"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/DirectedRunner.ps1",
+          "Bytes": 4788,
+          "SHA256": "9E716F42D7C9DA5E2AF1A0F26227C177F485D934114A04EF31B9EFB8BA05F0EA"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/No.txt",
+          "Bytes": 404876,
+          "SHA256": "BD1B2F394ABD5C3F43AA37FB1F2095CAF9294A0E40E1666D2802B35C14A88326"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/No.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "C46D2579EACC5E8CE8E70FC4AEF3BA6875B8A14ABF9B0F32734F402A37F7A0A1"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/No.txt.Ownership.json",
+          "Bytes": 259,
+          "SHA256": "B0A4CA8875A002BF21CF9C2DBB7A5889B08A3746014909573E377C34A3E55797"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/No.txt.ProcessClosure.json",
+          "Bytes": 2632,
+          "SHA256": "614A887772E0EC5C6A764D068C9F580F7DC013E789A5F1F1F2622B2155DE50C3"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/No.txt.progress.txt",
+          "Bytes": 92278,
+          "SHA256": "F8B5604F009DDD1670E5915D8A8BEF8F9D9877A04C565162F8D0DFE4CE03730D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/No.txt.RunnerCleanup.json",
+          "Bytes": 510,
+          "SHA256": "7DB8D45247EF9E0BB4011069E631FD3395121E861DDCF2D2AA44E33878348BDB"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/No.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/No.txt.stdout.log",
+          "Bytes": 1201,
+          "SHA256": "889EB1DC78D162875B7F93633010AA6CE79894B6383B68A457061B381674869E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/Yes.txt",
+          "Bytes": 405419,
+          "SHA256": "2ECCD33C0010FE23C50AA9870056A96F9EDBB2F4BFA31EB0941526661A023046"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/Yes.txt.memory.json",
+          "Bytes": 320,
+          "SHA256": "10EA56DAFEEDDB0B15C6B6130B7EA6A382A840EEE4E5607A5204AE1FBB292BB9"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/Yes.txt.Ownership.json",
+          "Bytes": 258,
+          "SHA256": "180ED580145F57C8E2AC460AB94395F5995E928EAB06E01184C4E40115298335"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/Yes.txt.ProcessClosure.json",
+          "Bytes": 2628,
+          "SHA256": "3727595668564B16E5138745DCB63443AD3A9B90FF6822DBE7D3A4AF6429FD41"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/Yes.txt.progress.txt",
+          "Bytes": 92278,
+          "SHA256": "F8B5604F009DDD1670E5915D8A8BEF8F9D9877A04C565162F8D0DFE4CE03730D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/Yes.txt.RunnerCleanup.json",
+          "Bytes": 509,
+          "SHA256": "A16CD38E6E2A4527D1DC1D4C9264493EF1FF9A6CC0C3E659292D49B4A2D54461"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/Yes.txt.stderr.log",
+          "Bytes": 0,
+          "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Directed/Yes.txt.stdout.log",
+          "Bytes": 1211,
+          "SHA256": "44140AE670ECB370DBF4A4E7EFBFEC88C527CB3AFDB9BAD7E00DC6D0D2E969FA"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/Acceptance.json",
+          "Bytes": 3015,
+          "SHA256": "7F4BA49C2E0382E70C5F86043AB0CCC502551CFEE6C767DA0DF2B7B9103411CA"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/HollowEdgeMatrix.txt",
+          "Bytes": 3741122,
+          "SHA256": "6CEB73EE347F6C30DB8941E2FD07DD4A3FA389AAA0DD5FA4CB2540A0F102D3F4"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/HollowMatrix.txt",
+          "Bytes": 11727049,
+          "SHA256": "EAA8B5307DA8D5D0F4503DBBCB7699E3141172821FB6959791DEE1EC5DA47EAD"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/Memory.json",
+          "Bytes": 111,
+          "SHA256": "D8B21698C9E06C2E6E182A3994644F752DF691EF189D6F185454D8E824551256"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/modTestOptionalOpenings.RunOptionalOpeningTests.txt",
+          "Bytes": 4139,
+          "SHA256": "3446C84AE54872B85B57FEC4D55361E50DA652401C9E4E74A33C39311548ECA2"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/modTestOptionalOpenings.RunOptionalOpeningWorkbookTests.txt",
+          "Bytes": 9201,
+          "SHA256": "E15318CD398F8DB400683BE6909EF41C98F89816DE59BF87B1774B3188249F4D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/modTestRecipeAnnotations.RunArbitraryAnnotationGeometryTests.txt",
+          "Bytes": 64,
+          "SHA256": "D48C7C3A23B626790516A7D53D5BB0E1255D54DC5A79FDBD32D5CD6EE67DF430"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/modTestRecipeOperations.RunRecipeOperationTests.txt",
+          "Bytes": 51,
+          "SHA256": "D43A6D615EC7E8E74CCF45CA0354173E49D2F903F4EA788C53900AF14EBE044E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/modTestSectionRecipes.RunCircleBindingTests.txt",
+          "Bytes": 449301,
+          "SHA256": "D01AD634E72D9CD23B2846BE14E04B52104F1F99FF123C0F76DD82CB27DEA4ED"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/modTestSectionRecipes.RunCircleRecipeInputTests.txt",
+          "Bytes": 155,
+          "SHA256": "0223F4A6365DEEDCAE17F58DA896CD15279662C58AA7877E39676E300681FB1E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/modTestSectionRecipes.RunHollowRecipeInputTests.txt",
+          "Bytes": 542,
+          "SHA256": "3D04C3040A9C237E198D1985CC7C5AD396D06E36CD00225E57BD9ABDCE49671D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/modTestSectionRecipes.RunRecipeRuleTests.txt",
+          "Bytes": 12067,
+          "SHA256": "949385A2875AEC43DA2E159B618B086788AFC5B1BA5ED01FCBEDD33A0E3C8381"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/Ownership.json",
+          "Bytes": 73,
+          "SHA256": "CC7A966A2790613355CA821A441CA8CCAEFFB470BC47D98B7E276AE84E6F8AF6"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/Preview.txt",
+          "Bytes": 19735,
+          "SHA256": "21FB791E18703156798C30C9E304282DE60B38AF7991F202A64B68A28F2F9436"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/Progress.json",
+          "Bytes": 1370,
+          "SHA256": "45A0A9DC3D19526144D5F2797F4B923083CFB18E699B972EA4F1480EDF2B9D2C"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native/Started.json",
+          "Bytes": 325,
+          "SHA256": "A16FEBFC8D83A084062A63BA39025039E852B6BAB9E8CB22CF77DDFCF7FC3CC6"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/Acceptance.json",
+          "Bytes": 3023,
+          "SHA256": "658E5D8A4FA90C9085B0B3930FE6CA53219E3A0FE84F775C46C325D167EBBD02"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/HollowEdgeMatrix.txt",
+          "Bytes": 3741446,
+          "SHA256": "C42592618EED2451FC76BE131FA6139C59FC79D276639101BD8069E87DB49DEB"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/HollowMatrix.txt",
+          "Bytes": 11727913,
+          "SHA256": "CD5835A3C22E9434B0F4177320DB56076C29825D038B16E59537C9611AF965E1"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/Memory.json",
+          "Bytes": 111,
+          "SHA256": "9D31D808C22D4F0AAA9BDBB5A23836AAFEA337A9C2E8612CACEA2E2E2E1723FE"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/modTestOptionalOpenings.RunOptionalOpeningTests.txt",
+          "Bytes": 9238,
+          "SHA256": "0E76DC18E3B99CC031540F318C8B2DA9625BC53BC397CFA84C75B79883B625A3"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/modTestOptionalOpenings.RunOptionalOpeningWorkbookTests.txt",
+          "Bytes": 9201,
+          "SHA256": "E15318CD398F8DB400683BE6909EF41C98F89816DE59BF87B1774B3188249F4D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/modTestRecipeAnnotations.RunArbitraryAnnotationGeometryTests.txt",
+          "Bytes": 64,
+          "SHA256": "D48C7C3A23B626790516A7D53D5BB0E1255D54DC5A79FDBD32D5CD6EE67DF430"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/modTestRecipeOperations.RunRecipeOperationTests.txt",
+          "Bytes": 51,
+          "SHA256": "D43A6D615EC7E8E74CCF45CA0354173E49D2F903F4EA788C53900AF14EBE044E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/modTestSectionRecipes.RunCircleBindingTests.txt",
+          "Bytes": 449301,
+          "SHA256": "D01AD634E72D9CD23B2846BE14E04B52104F1F99FF123C0F76DD82CB27DEA4ED"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/modTestSectionRecipes.RunCircleRecipeInputTests.txt",
+          "Bytes": 155,
+          "SHA256": "0223F4A6365DEEDCAE17F58DA896CD15279662C58AA7877E39676E300681FB1E"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/modTestSectionRecipes.RunHollowRecipeInputTests.txt",
+          "Bytes": 542,
+          "SHA256": "3D04C3040A9C237E198D1985CC7C5AD396D06E36CD00225E57BD9ABDCE49671D"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/modTestSectionRecipes.RunRecipeRuleTests.txt",
+          "Bytes": 12067,
+          "SHA256": "949385A2875AEC43DA2E159B618B086788AFC5B1BA5ED01FCBEDD33A0E3C8381"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/Ownership.json",
+          "Bytes": 73,
+          "SHA256": "41CEBE31099DDBB07B6184BEB8D268A172F5DC615EE320A723A96247DEFB45ED"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/Preview.txt",
+          "Bytes": 19735,
+          "SHA256": "21FB791E18703156798C30C9E304282DE60B38AF7991F202A64B68A28F2F9436"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/Progress.json",
+          "Bytes": 1378,
+          "SHA256": "125414896EDFBF817B1FA8C563E7EA3E4DD6B4994D2E41D8FAF4E7913B99F8FE"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Native02/Started.json",
+          "Bytes": 325,
+          "SHA256": "093A704F62B17B4A02101504849B8FE13E80C5E41F1B892D07F5E91EFAF6A599"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Package02/Memory.json",
+          "Bytes": 111,
+          "SHA256": "86942B1D9533AF50F5124F4991B0DF91B4905244693FBC6C5B4D20E7314CBDC1"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Package02/Ownership.json",
+          "Bytes": 73,
+          "SHA256": "324000190EB438951C9ABED7620E5391BD67A01A4E048119DDC37CF2B872C440"
+        },
+        {
+          "Path": "docs/regression/CircleOpening_2026-11-28/Repair01/Package02/Package.json",
+          "Bytes": 35117,
+          "SHA256": "10D7E2B71BFB037350CB8ED4E0371F4EDC6E21758EA37ADF528334CD843F5ED2"
+        },
+        {
+          "Path": "outputs/CircleOpeningFull_2026-11-28/RepairBuild01/BuildOwnership.json",
+          "Bytes": 338,
+          "SHA256": "717A4B4E15352327A4C3FA05E6466B0EE838120DD6C94C1F4E8324BB46C30B58"
+        },
+        {
+          "Path": "outputs/CircleOpeningFull_2026-11-28/RepairBuild02/BuildOwnership.json",
+          "Bytes": 338,
+          "SHA256": "FDAEC5FD72838EE1F93585F244356EECAB43183B832757EE63CA779065F01F1D"
+        }
+      ]
+    }
+  ],
+  "OriginalFull142FilesUnchanged": true,
+  "FullWorkbookSourcesPreservedLocallyAndByGitHistory": true
+}

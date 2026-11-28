@@ -1,0 +1,26 @@
+{
+  "Status": "PASS",
+  "Scope": "Local repair acceptance only; full Run02 remains required",
+  "WorkbookSHA256": "C9D74C4AA15AC97384454121C917BCB07A31D52E4634CAFCD5254051E72AC605",
+  "ExportSHA256": "FAB5D670159DE42EC7FD66B4944ABEB4EF12B7F77EACFB9493F98C2111A15384",
+  "PackageChecks": 147,
+  "NativeRecords": 12,
+  "SourceComponents": 204,
+  "NativeComponents": 210,
+  "DirectedExecutions": 20,
+  "Modes": [
+    "No",
+    "Yes"
+  ],
+  "DirectedFailed": 0,
+  "FocusedManifestCases": 122,
+  "FocusedSolverExecuted": false,
+  "FocusedAcceptanceExecuted": false,
+  "ApprovedSharedPresentationUnchanged": true,
+  "OriginalRun01PrimaryFilesUnchanged": 142,
+  "RuntimeFix": "Validate four mandatory row keys before Do=0 early return; disabled values remain unread",
+  "FixtureFix": "Intended solid circles explicitly initialize Do=0; additional active rows have explicit offsets",
+  "SolverEquationsAndTolerancesChanged": false,
+  "NativeDropdownAcceptance": "Explicitly delegated to user; not claimed as PASS",
+  "FinishedUTC": "2026-11-28T21:25:49.021277+00:00"
+}

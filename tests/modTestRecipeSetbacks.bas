@@ -691,6 +691,7 @@ Private Sub TestCircleSingleEndModes()
     expectedY = Array(-100# / Sqr(2#), -100# / Sqr(2#), 100#, 0#, 100#)
     For mode = 0 To 4
         values = TestFixtureRecipeValues("rngCircleGeometry")
+        TestFixtureSetInput values, "General", "Do", "val", 0# ' Проверяется сплошной круг с концевыми отступами.
         TestFixtureSetInput values, "General", "D", "val", 300#
         TestFixtureSetInput values, "Main", "Circle", "as", 50#
         TestFixtureSetInput values, "Main", "Circle", "d", 20#
@@ -813,6 +814,7 @@ End Sub
 Private Function TestCircleClosedValues(ByVal mode As String, ByVal count As Long) As Variant
     Dim values As Variant
     values = TestFixtureRecipeValues("rngCircleGeometry")
+    TestFixtureSetInput values, "General", "Do", "val", 0# ' Проверяется сплошной круг с концевыми отступами.
     TestFixtureSetInput values, "General", "D", "val", 300#
     TestFixtureSetInput values, "Main", "Circle", "as", 50#
     TestFixtureSetInput values, "Main", "Circle", "d", 20#

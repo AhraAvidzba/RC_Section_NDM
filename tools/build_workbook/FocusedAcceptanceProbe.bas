@@ -224,8 +224,8 @@ Private Sub TestFocusedSetGeometryDimensions(ByVal shapeName As String)
     Set table = ThisWorkbook.Names.Item("rng" & shapeName & "Geometry").RefersToRange
     Select Case shapeName
         Case "Circle"
-            geometryKeys = Array("D")
-            lengthsMM = Array(300#)
+            geometryKeys = Array("D", "Do") ' Контрольная Circle-геометрия сплошная.
+            lengthsMM = Array(300#, 0#)
         Case "Rectangles"
             geometryKeys = Array("H1", "B1", "H2", "B2", "R", "XOffset")
             lengthsMM = Array(550#, 250#, 250#, 600#, 0#, 0#)

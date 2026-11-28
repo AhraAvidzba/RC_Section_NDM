@@ -3740,6 +3740,7 @@ End Function
 ' Готовит круговой SLS fixture через реальные ячейки Config и одну строку LC.
 ' Единицы/знаки приведены к внутренним; вызывающий тест работает на отдельной книге.
 Private Sub TestPrepareCircleInput()
+    TestFixtureInputCell(ThisWorkbook.Names("rngCircleGeometry").RefersToRange, "General", "Do").Value2 = 0# ' Этот UI-пример использует сплошной круг.
     TestSetSystemSetting "Units.Force.Input", "N"
     TestSetSystemSetting "Units.Moment.Input", "N*mm"
     TestSetSystemSetting "Units.Length.Input", "mm"

@@ -1,0 +1,158 @@
+﻿{
+    "Status":  "PASS",
+    "SourceSHA256":  "C9D74C4AA15AC97384454121C917BCB07A31D52E4634CAFCD5254051E72AC605",
+    "ExpectedExecutions":  20,
+    "Results":  [
+                    {
+                        "Mode":  "No",
+                        "Totals":  [
+                                       {
+                                           "Assertions":  3,
+                                           "Name":  "TOTAL DEFAULT GEOMETRY INPUT",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  171,
+                                           "Name":  "TOTAL OPTIONAL OPENINGS",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  154,
+                                           "Name":  "TOTAL OPTIONAL OPENING WORKBOOK",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  88,
+                                           "Name":  "TOTAL RECIPE CAPTIONS",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  2293,
+                                           "Name":  "TOTAL_GENERAL_GEOMETRY_CONFIG",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  4053,
+                                           "Name":  "TOTAL_RECIPE_SETBACK_INPUT",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  1076,
+                                           "Name":  "TOTAL CALCULATION SNAPSHOT",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  371,
+                                           "Name":  "TOTAL_FRESHNESS_WORKFLOW",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  46,
+                                           "Name":  "TOTAL_CIRCLE_CONFIG",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  461,
+                                           "Name":  "TOTAL_CIRCLE_REBAR_INPUT",
+                                           "Matches":  1
+                                       }
+                                   ],
+                        "Macros":  [
+                                       "modTestOptionalOpenings.RunDefaultGeometryInputTests",
+                                       "modTestOptionalOpenings.RunOptionalOpeningTests",
+                                       "modTestOptionalOpenings.RunOptionalOpeningWorkbookTests",
+                                       "modTestSectionRecipes.RunRecipeCaptionTests",
+                                       "modTestGeneralGeometryConfig.RunAudit03GeneralGeometryConfigTests",
+                                       "modTestRecipeSetbacks.RunRecipeSetbackInputTests",
+                                       "modTestCalculationSnapshot.RunCalculationSnapshotTests",
+                                       "modTestWorkbookInterface.RunTestCalculationFreshnessWorkflow",
+                                       "modTestGeometryConfig.RunAudit03CircleConfigTests",
+                                       "modTestGeometryConfig.RunAudit03CircleRebarInputTests"
+                                   ],
+                        "Errors":  [
+
+                                   ],
+                        "Passed":  true,
+                        "ProcessClosed":  true,
+                        "Report":  "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/No.txt",
+                        "ExitCode":  0,
+                        "ReportSHA256":  "32AB43C5986DE66614EE701898182E19321ECB1B73C37DBC7A8FD61209BBE95D"
+                    },
+                    {
+                        "Mode":  "Yes",
+                        "Totals":  [
+                                       {
+                                           "Assertions":  3,
+                                           "Name":  "TOTAL DEFAULT GEOMETRY INPUT",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  171,
+                                           "Name":  "TOTAL OPTIONAL OPENINGS",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  154,
+                                           "Name":  "TOTAL OPTIONAL OPENING WORKBOOK",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  88,
+                                           "Name":  "TOTAL RECIPE CAPTIONS",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  2293,
+                                           "Name":  "TOTAL_GENERAL_GEOMETRY_CONFIG",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  4053,
+                                           "Name":  "TOTAL_RECIPE_SETBACK_INPUT",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  1076,
+                                           "Name":  "TOTAL CALCULATION SNAPSHOT",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  371,
+                                           "Name":  "TOTAL_FRESHNESS_WORKFLOW",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  46,
+                                           "Name":  "TOTAL_CIRCLE_CONFIG",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  461,
+                                           "Name":  "TOTAL_CIRCLE_REBAR_INPUT",
+                                           "Matches":  1
+                                       }
+                                   ],
+                        "Macros":  [
+                                       "modTestOptionalOpenings.RunDefaultGeometryInputTests",
+                                       "modTestOptionalOpenings.RunOptionalOpeningTests",
+                                       "modTestOptionalOpenings.RunOptionalOpeningWorkbookTests",
+                                       "modTestSectionRecipes.RunRecipeCaptionTests",
+                                       "modTestGeneralGeometryConfig.RunAudit03GeneralGeometryConfigTests",
+                                       "modTestRecipeSetbacks.RunRecipeSetbackInputTests",
+                                       "modTestCalculationSnapshot.RunCalculationSnapshotTests",
+                                       "modTestWorkbookInterface.RunTestCalculationFreshnessWorkflow",
+                                       "modTestGeometryConfig.RunAudit03CircleConfigTests",
+                                       "modTestGeometryConfig.RunAudit03CircleRebarInputTests"
+                                   ],
+                        "Errors":  [
+
+                                   ],
+                        "Passed":  true,
+                        "ProcessClosed":  true,
+                        "Report":  "docs/regression/CircleOpening_2026-11-28/Repair01/Directed02/Yes.txt",
+                        "ExitCode":  0,
+                        "ReportSHA256":  "596C1C98CBF37074D776FC61461B2AC89308387C5C3F88315BF1F3FF5F58BC95"
+                    }
+                ],
+    "FinishedUTC":  "2026-11-28T21:23:19.7408115+00:00"
+}

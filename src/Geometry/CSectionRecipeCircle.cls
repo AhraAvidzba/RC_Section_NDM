@@ -76,6 +76,11 @@ End Function
 ' Число и угловые позиции внутренней арматуры определяются наружным основным рядом.
 Private Sub ReadOpeningInputs(ByVal reader As CSectionInputReader, ByRef rebar As TCircleRebar, ByRef opening As TCircleOpening)
     opening.Source = reader.SourceReference("General", "D") & "; " & reader.SourceReference("General", "Do")
+    ' Строки таблицы обязательны; отключение отверстия исключает проверку их значений.
+    Call reader.RowIndex("General", "Xo")
+    Call reader.RowIndex("General", "Yo")
+    Call reader.RowIndex("Main", "OpeningCircle")
+    Call reader.RowIndex("Extra", "OpeningCircle")
     opening.Diameter = reader.NonNegativeLength("General", "Do")
     If opening.Diameter = 0# Then Exit Sub
     opening.X = reader.Length("General", "Xo"): opening.Y = reader.Length("General", "Yo")

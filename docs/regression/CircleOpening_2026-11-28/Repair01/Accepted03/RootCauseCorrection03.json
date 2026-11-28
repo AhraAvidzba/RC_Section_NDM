@@ -1,0 +1,12 @@
+{
+  "Status": "RESTORED_APPROVED_SHARED_PRESENTATION_INPUTS",
+  "TemplateSHA256": "6FA0449D7E689833F68D7D5EED0B82887488966CD0E196A0433179A479FD774C",
+  "Facts": "All 9 Calc cells have references from all four recipe tables. G29/G30/G31 are B1/H2/B2 for selected Rectangles. Their original 400/400/1000 values are valid for the approved active shape; inactive Circle gets these through contextual presentation links. Canonical named tables remain the calculation source.",
+  "CorrectedRootCauseRun01": "Legacy solid-circle test fixtures did not explicitly initialize new optional Do=0. These fixtures must set the complete intended geometry. The other real code defect is missing mandatory row validation.",
+  "LocalPreparationMistakes": [
+    "First repair mapped I52/J52 to bind2/pos2, although G23/H23 mean d3/a3",
+    "Blanket initialization of shared Calc values invalidated the approved Rectangles data; do not seed them from inactive Circle defaults"
+  ],
+  "Preserved": "Existing layout, all original presentation links and values. No input-table redesign or runtime writeback.",
+  "FinalCheckPlan": "Native default-selected geometry build before mutation; semantic links plus preserved approved template values; complete solid-circle/extra fixture data; then all targeted and full repeat"
+}

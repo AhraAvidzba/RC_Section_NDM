@@ -1,6 +1,6 @@
 ﻿VBA PROJECT EXPORT
 Workbook: RC_Section_NDM.xlsm
-Date: 2026-11-28 20:52:08
+Date: 2026-11-29 00:11:33
 ====================================================================================================
 COMPONENT: ЭтаКнига
 TYPE: 100
@@ -8669,7 +8669,7 @@ End Sub
 ====================================================================================================
 COMPONENT: CSectionRecipeCircle
 TYPE: 2
-LINES: 201
+LINES: 206
 ====================================================================================================
 Option Explicit
 
@@ -8740,6 +8740,11 @@ End Function
 ' Число и угловые позиции внутренней арматуры определяются наружным основным рядом.
 Private Sub ReadOpeningInputs(ByVal reader As CSectionInputReader, ByRef rebar As TCircleRebar, ByRef opening As TCircleOpening)
     opening.source = reader.sourceReference("General", "D") & "; " & reader.sourceReference("General", "Do")
+    ' Строки таблицы обязательны; отключение отверстия исключает проверку их значений.
+    Call reader.rowIndex("General", "Xo")
+    Call reader.rowIndex("General", "Yo")
+    Call reader.rowIndex("Main", "OpeningCircle")
+    Call reader.rowIndex("Extra", "OpeningCircle")
     opening.diameter = reader.NonNegativeLength("General", "Do")
     If opening.diameter = 0# Then Exit Sub
     opening.x = reader.length("General", "Xo"): opening.y = reader.length("General", "Yo")
@@ -107810,7 +107815,7 @@ End Sub
 ====================================================================================================
 COMPONENT: modTestGeneralGeometryConfig
 TYPE: 1
-LINES: 627
+LINES: 628
 ====================================================================================================
 Option Explicit
 
@@ -107920,6 +107925,7 @@ Private Sub TestConfigureGeneralFixture(ByVal system As Object, ByVal unitsRange
     TestSetValue system, "Solver.ToleranceMx", 1#: TestSetValue system, "Solver.ToleranceMy", 1#
     TestSetValue system, "SLS.Crack.PsiMode", "User": TestSetValue system, "SLS.Crack.PsiS", 1#
     TestSetValue circleRange, "Circle.Diameter", 300#
+    TestFixtureInputCell(circleRange, "General", "Do").value2 = 0# ' Контрольное сечение сплошное независимо от данных текущей книги.
     TestSetValue circleRange, "Rebar.AxisDistance", 30#: TestSetValue circleRange, "Rebar.Count", 12
     TestSetValue circleRange, "Rebar.Diameter", 16#
     TestSetValue circleRange, "Rebar.StartSetback", 0#: TestSetValue circleRange, "Rebar.EndSetback", 0#
@@ -112243,7 +112249,7 @@ End Sub
 ====================================================================================================
 COMPONENT: modTestGeometryConfig
 TYPE: 1
-LINES: 1743
+LINES: 1744
 ====================================================================================================
 Option Explicit
 
@@ -112956,6 +112962,7 @@ End Function
 ' Задает достаточное защитное расстояние и три активных ряда. Каждая следующая
 ' проверка меняет только одно поле относительно этого физически допустимого набора.
 Private Sub TestConfigureCircle(ByVal Target As Object)
+    TestFixtureInputCell(Target, "General", "Do").value2 = 0# ' Изолируем проверку наружных рядов от параметров отверстия.
     TestSetKey Target, "Circle.Diameter", 1000#
     TestSetKey Target, "Rebar.AxisDistance", 50#
     TestSetKey Target, "Rebar.Count", 8
@@ -120381,7 +120388,7 @@ End Function
 ====================================================================================================
 COMPONENT: modTestOptionalOpenings
 TYPE: 1
-LINES: 367
+LINES: 394
 ====================================================================================================
 Option Explicit
 
@@ -120389,6 +120396,25 @@ Option Explicit
 ' ДЛЯ ТЕСТОВ: круглое отверстие, радиальные проекции и отключение отверстий.
 ' ==========================================================================
 Private mPassed As Long, mFailed As Long, mReport As String
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Строит выбранное в свежей книге сечение из текущих именованных таблиц до настройки частных примеров.
+Public Function RunDefaultGeometryInputTests() As String
+    On Error GoTo Failed
+    Dim settings As CSystemSettingsReader, units As CUnitSystem, model As CSectionModel
+    mPassed = 0: mFailed = 0: mReport = ""
+    Set settings = New CSystemSettingsReader: settings.LoadFromWorkbook ThisWorkbook
+    Set units = New CUnitSystem: units.LoadFromSettings settings
+    Set model = BuildWorkbookSectionModel(ThisWorkbook, settings, units)
+    TestCheck "default.geometry.concrete", model.concreteCount > 0
+    TestCheck "default.geometry.rebar", model.rebarCount > 0
+    TestCheck "default.geometry.source", model.sourceType = "Generated"
+    GoTo Finished
+Failed:
+    TestCheck "default.geometry.runtime." & Err.source & ": " & Err.description, False
+Finished:
+    RunDefaultGeometryInputTests = mReport & "TOTAL DEFAULT GEOMETRY INPUT: passed=" & mPassed & "; failed=" & mFailed & vbCrLf
+End Function
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
 ' Проверяет реальные рецепты по копиям входных таблиц без изменения пользовательского ввода.
@@ -120399,6 +120425,7 @@ Public Function RunOptionalOpeningTests() As String
     Dim builder As CSectionBuilder, scenario As Long, i As Long, radius As Double, x As Double, y As Double
     Dim dx As Double, dy As Double, ray As Double, expected As Long, j As Long
     Dim found As Boolean, region As CConcreteRegion, query As CSectionGeometryQuery
+    Dim requiredRow As Variant, inputReader As CSectionInputReader
     Set recipe = New CSectionRecipeCircle
     For scenario = 0 To 3
         values = TestCircleValues()
@@ -120467,6 +120494,12 @@ Public Function RunOptionalOpeningTests() As String
     Set definition = TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values)
     Set builder = New CSectionBuilder: Set model = TestBuild(definition, builder)
     TestCheck "circle.no.inner.row", model.rebarCount = 8 And TestAnnotation(model, "REBAR_Opening.Circle") = 0
+    For Each requiredRow In Array(Array("General", "Xo"), Array("General", "Yo"), Array("Main", "OpeningCircle"), Array("Extra", "OpeningCircle"))
+        values = TestCircleValues(): TestPut values, "General", "Do", "val", 0#
+        Set inputReader = TestFixtureInput(values)
+        values(inputReader.rowIndex(CStr(requiredRow(0)), CStr(requiredRow(1))), 1) = "Removed"
+        TestCheck "circle.disabled.required.row." & CStr(requiredRow(0)) & "." & CStr(requiredRow(1)), TestRejected(recipe, "rngCircleGeometry", values, CStr(requiredRow(1)))
+    Next requiredRow
     TestCheck "point.zero.direction.rejected", TestPointProjectionRejected(False)
     TestCheck "point.normal.conflict.rejected", TestPointProjectionRejected(True)
     TestCircleExtra
@@ -120586,6 +120619,7 @@ Private Function TestCircleValues() As Variant
     TestPut values, "Main", "OpeningCircle", "as", 40#: TestPut values, "Main", "OpeningCircle", "d", 16#
     TestPut values, "Extra", "Circle", "d2", 0#: TestPut values, "Extra", "Circle", "d3", 0#
     TestPut values, "Extra", "OpeningCircle", "d2", 0#: TestPut values, "Extra", "OpeningCircle", "d3", 0#
+    TestPut values, "Extra", "OpeningCircle", "a2", 0#: TestPut values, "Extra", "OpeningCircle", "a3", 0# ' Примеры дополнительных рядов имеют заданные нулевые базовые смещения.
     TestCircleValues = values
 End Function
 
@@ -120754,7 +120788,7 @@ End Function
 ====================================================================================================
 COMPONENT: modTestPerformance
 TYPE: 1
-LINES: 1323
+LINES: 1324
 ====================================================================================================
 Option Explicit
 
@@ -121252,6 +121286,7 @@ Public Sub TestConfigurePerformanceFixture(ByVal family As String, ByVal count A
     If shape <> "Saved" Then
         TestPerformanceSetting "Geometry.Source", "Generated"
         TestPerformanceSetting "Geometry.Type", shape
+        If shape = "Circle" Then TestFixtureInputCell(ThisWorkbook.names("rngCircleGeometry").RefersToRange, "General", "Do").value2 = 0# ' Пакеты Circle используют сплошной круг.
     End If
     Dim capacity As Boolean, crack As Boolean, stability As Boolean
     capacity = InStr(family, "CAPACITY") > 0 Or family = "MIXED"
@@ -122083,7 +122118,7 @@ End Function
 ====================================================================================================
 COMPONENT: modTestPlotConfig
 TYPE: 1
-LINES: 3056
+LINES: 3057
 ====================================================================================================
 Option Explicit
 
@@ -123024,6 +123059,7 @@ Private Sub TestAudit03AutoPlotContracts(ByRef stats As TUiTestStats)
     TestAudit03SetPlotSetting table, "General.ExecutionReportEnabled", "No"
     TestAudit03SetPlotSetting table, "Geometry.Source", "Generated"
     TestAudit03SetPlotSetting table, "Geometry.Type", "Circle"
+    TestFixtureInputCell(fixture.names("rngCircleGeometry").RefersToRange, "General", "Do").value2 = 0# ' Контроль устойчивости выполняется на сплошном круге.
     TestAudit03SetPlotSetting table, "Geometry.Source", "Generated": TestAudit03SetPlotSetting table, "Geometry.Type", "Circle" ' Выполняем действительный stability-only запуск без НДС-состояний.
     TestAudit03SetPlotSetting table, "Mesh.StepMode", "User"
     TestAudit03SetPlotSetting table, "Mesh.StepX", "100": TestAudit03SetPlotSetting table, "Mesh.StepY", "100"
@@ -128809,7 +128845,7 @@ End Sub
 ====================================================================================================
 COMPONENT: modTestRecipeSetbacks
 TYPE: 1
-LINES: 1154
+LINES: 1156
 ====================================================================================================
 Option Explicit
 
@@ -129503,6 +129539,7 @@ Private Sub TestCircleSingleEndModes()
     expectedY = Array(-100# / Sqr(2#), -100# / Sqr(2#), 100#, 0#, 100#)
     For mode = 0 To 4
         values = TestFixtureRecipeValues("rngCircleGeometry")
+        TestFixtureSetInput values, "General", "Do", "val", 0# ' Проверяется сплошной круг с концевыми отступами.
         TestFixtureSetInput values, "General", "D", "val", 300#
         TestFixtureSetInput values, "Main", "Circle", "as", 50#
         TestFixtureSetInput values, "Main", "Circle", "d", 20#
@@ -129625,6 +129662,7 @@ End Sub
 Private Function TestCircleClosedValues(ByVal mode As String, ByVal count As Long) As Variant
     Dim values As Variant
     values = TestFixtureRecipeValues("rngCircleGeometry")
+    TestFixtureSetInput values, "General", "Do", "val", 0# ' Проверяется сплошной круг с концевыми отступами.
     TestFixtureSetInput values, "General", "D", "val", 300#
     TestFixtureSetInput values, "Main", "Circle", "as", 50#
     TestFixtureSetInput values, "Main", "Circle", "d", 20#
@@ -139102,7 +139140,7 @@ End Function
 ====================================================================================================
 COMPONENT: modTestWorkbookInterface
 TYPE: 1
-LINES: 10101
+LINES: 10102
 ====================================================================================================
 Option Explicit
 
@@ -142845,6 +142883,7 @@ End Function
 ' Готовит круговой SLS fixture через реальные ячейки Config и одну строку LC.
 ' Единицы/знаки приведены к внутренним; вызывающий тест работает на отдельной книге.
 Private Sub TestPrepareCircleInput()
+    TestFixtureInputCell(ThisWorkbook.names("rngCircleGeometry").RefersToRange, "General", "Do").value2 = 0# ' Этот UI-пример использует сплошной круг.
     TestSetSystemSetting "Units.Force.Input", "N"
     TestSetSystemSetting "Units.Moment.Input", "N*mm"
     TestSetSystemSetting "Units.Length.Input", "mm"

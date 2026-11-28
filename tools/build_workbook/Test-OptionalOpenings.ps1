@@ -34,7 +34,7 @@ try{
   if($lines -gt 0){[void]$text.AppendLine($component.CodeModule.Lines(1,$lines))};[void]$text.AppendLine()
  }
  [IO.File]::WriteAllText((Join-Path $directory 'VBA_All_Code.txt'),$text.ToString(),[Text.UTF8Encoding]::new($true))
- $macros=@('modTestOptionalOpenings.RunOptionalOpeningTests','modTestOptionalOpenings.RunOptionalOpeningWorkbookTests','modTestSectionRecipes.RunCircleRecipeInputTests','modTestSectionRecipes.RunHollowRecipeInputTests','modTestSectionRecipes.RunCircleBindingTests','modTestRecipeAnnotations.RunArbitraryAnnotationGeometryTests','modTestSectionRecipes.RunRecipeRuleTests','modTestRecipeOperations.RunRecipeOperationTests')
+ $macros=@('modTestOptionalOpenings.RunDefaultGeometryInputTests','modTestOptionalOpenings.RunOptionalOpeningTests','modTestOptionalOpenings.RunOptionalOpeningWorkbookTests','modTestSectionRecipes.RunCircleRecipeInputTests','modTestSectionRecipes.RunHollowRecipeInputTests','modTestSectionRecipes.RunCircleBindingTests','modTestRecipeAnnotations.RunArbitraryAnnotationGeometryTests','modTestSectionRecipes.RunRecipeRuleTests','modTestRecipeOperations.RunRecipeOperationTests')
  if($HollowControlOnly){$macros=@()}
  foreach($macro in $macros){
   $start=[Diagnostics.Stopwatch]::StartNew();$body='';$errorText=''

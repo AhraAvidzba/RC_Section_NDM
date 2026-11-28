@@ -7,6 +7,25 @@ Option Explicit
 Private mPassed As Long, mFailed As Long, mReport As String
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Строит выбранное в свежей книге сечение из текущих именованных таблиц до настройки частных примеров.
+Public Function RunDefaultGeometryInputTests() As String
+    On Error GoTo Failed
+    Dim settings As CSystemSettingsReader, units As CUnitSystem, model As CSectionModel
+    mPassed = 0: mFailed = 0: mReport = ""
+    Set settings = New CSystemSettingsReader: settings.LoadFromWorkbook ThisWorkbook
+    Set units = New CUnitSystem: units.LoadFromSettings settings
+    Set model = BuildWorkbookSectionModel(ThisWorkbook, settings, units)
+    TestCheck "default.geometry.concrete", model.ConcreteCount > 0
+    TestCheck "default.geometry.rebar", model.RebarCount > 0
+    TestCheck "default.geometry.source", model.SourceType = "Generated"
+    GoTo Finished
+Failed:
+    TestCheck "default.geometry.runtime." & Err.Source & ": " & Err.Description, False
+Finished:
+    RunDefaultGeometryInputTests = mReport & "TOTAL DEFAULT GEOMETRY INPUT: passed=" & mPassed & "; failed=" & mFailed & vbCrLf
+End Function
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
 ' Проверяет реальные рецепты по копиям входных таблиц без изменения пользовательского ввода.
 Public Function RunOptionalOpeningTests() As String
     On Error GoTo Failed
@@ -15,6 +34,7 @@ Public Function RunOptionalOpeningTests() As String
     Dim builder As CSectionBuilder, scenario As Long, i As Long, radius As Double, x As Double, y As Double
     Dim dx As Double, dy As Double, ray As Double, expected As Long, j As Long
     Dim found As Boolean, region As CConcreteRegion, query As CSectionGeometryQuery
+    Dim requiredRow As Variant, inputReader As CSectionInputReader
     Set recipe = New CSectionRecipeCircle
     For scenario = 0 To 3
         values = TestCircleValues()
@@ -83,6 +103,12 @@ Public Function RunOptionalOpeningTests() As String
     Set definition = TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values)
     Set builder = New CSectionBuilder: Set model = TestBuild(definition, builder)
     TestCheck "circle.no.inner.row", model.RebarCount = 8 And TestAnnotation(model, "REBAR_Opening.Circle") = 0
+    For Each requiredRow In Array(Array("General", "Xo"), Array("General", "Yo"), Array("Main", "OpeningCircle"), Array("Extra", "OpeningCircle"))
+        values = TestCircleValues(): TestPut values, "General", "Do", "val", 0#
+        Set inputReader = TestFixtureInput(values)
+        values(inputReader.RowIndex(CStr(requiredRow(0)), CStr(requiredRow(1))), 1) = "Removed"
+        TestCheck "circle.disabled.required.row." & CStr(requiredRow(0)) & "." & CStr(requiredRow(1)), TestRejected(recipe, "rngCircleGeometry", values, CStr(requiredRow(1)))
+    Next requiredRow
     TestCheck "point.zero.direction.rejected", TestPointProjectionRejected(False)
     TestCheck "point.normal.conflict.rejected", TestPointProjectionRejected(True)
     TestCircleExtra
@@ -202,6 +228,7 @@ Private Function TestCircleValues() As Variant
     TestPut values, "Main", "OpeningCircle", "as", 40#: TestPut values, "Main", "OpeningCircle", "d", 16#
     TestPut values, "Extra", "Circle", "d2", 0#: TestPut values, "Extra", "Circle", "d3", 0#
     TestPut values, "Extra", "OpeningCircle", "d2", 0#: TestPut values, "Extra", "OpeningCircle", "d3", 0#
+    TestPut values, "Extra", "OpeningCircle", "a2", 0#: TestPut values, "Extra", "OpeningCircle", "a3", 0# ' Примеры дополнительных рядов имеют заданные нулевые базовые смещения.
     TestCircleValues = values
 End Function
 

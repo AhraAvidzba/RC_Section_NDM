@@ -710,6 +710,7 @@ End Function
 ' Задает достаточное защитное расстояние и три активных ряда. Каждая следующая
 ' проверка меняет только одно поле относительно этого физически допустимого набора.
 Private Sub TestConfigureCircle(ByVal target As Object)
+    TestFixtureInputCell(target, "General", "Do").Value2 = 0# ' Изолируем проверку наружных рядов от параметров отверстия.
     TestSetKey target, "Circle.Diameter", 1000#
     TestSetKey target, "Rebar.AxisDistance", 50#
     TestSetKey target, "Rebar.Count", 8

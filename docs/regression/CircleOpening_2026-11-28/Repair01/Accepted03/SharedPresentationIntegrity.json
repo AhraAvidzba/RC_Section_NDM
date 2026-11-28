@@ -1,0 +1,17 @@
+{
+  "Status": "PASS_APPROVED_TEMPLATE_UNCHANGED",
+  "SHA256": "6FA0449D7E689833F68D7D5EED0B82887488966CD0E196A0433179A479FD774C",
+  "PreservesSelectedRectangles": true,
+  "SharedSourceCells": [
+    "G29",
+    "G30",
+    "G31",
+    "G40",
+    "H40",
+    "G52",
+    "H52",
+    "I52",
+    "J52"
+  ],
+  "InactiveCircleDefaultsNotForced": true
+}

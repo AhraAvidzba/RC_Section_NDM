@@ -107,6 +107,7 @@ Private Sub TestConfigureGeneralFixture(ByVal system As Object, ByVal unitsRange
     TestSetValue system, "Solver.ToleranceMx", 1#: TestSetValue system, "Solver.ToleranceMy", 1#
     TestSetValue system, "SLS.Crack.PsiMode", "User": TestSetValue system, "SLS.Crack.PsiS", 1#
     TestSetValue circleRange, "Circle.Diameter", 300#
+    TestFixtureInputCell(circleRange, "General", "Do").Value2 = 0# ' Контрольное сечение сплошное независимо от данных текущей книги.
     TestSetValue circleRange, "Rebar.AxisDistance", 30#: TestSetValue circleRange, "Rebar.Count", 12
     TestSetValue circleRange, "Rebar.Diameter", 16#
     TestSetValue circleRange, "Rebar.StartSetback", 0#: TestSetValue circleRange, "Rebar.EndSetback", 0#

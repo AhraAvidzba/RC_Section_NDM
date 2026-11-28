@@ -1,0 +1,78 @@
+﻿{
+    "Status":  "PASS",
+    "SourceSHA256":  "C9D74C4AA15AC97384454121C917BCB07A31D52E4634CAFCD5254051E72AC605",
+    "Results":  [
+                    {
+                        "Macro":  "modTestOptionalOpenings.RunDefaultGeometryInputTests",
+                        "Passed":  true,
+                        "Seconds":  0.17643309999999998,
+                        "Error":  ""
+                    },
+                    {
+                        "Macro":  "modTestOptionalOpenings.RunOptionalOpeningTests",
+                        "Passed":  true,
+                        "Seconds":  8.334275,
+                        "Error":  ""
+                    },
+                    {
+                        "Macro":  "modTestOptionalOpenings.RunOptionalOpeningWorkbookTests",
+                        "Passed":  true,
+                        "Seconds":  6.5581438,
+                        "Error":  ""
+                    },
+                    {
+                        "Macro":  "modTestSectionRecipes.RunCircleRecipeInputTests",
+                        "Passed":  true,
+                        "Seconds":  3.961249,
+                        "Error":  ""
+                    },
+                    {
+                        "Macro":  "modTestSectionRecipes.RunHollowRecipeInputTests",
+                        "Passed":  true,
+                        "Seconds":  30.6596138,
+                        "Error":  ""
+                    },
+                    {
+                        "Macro":  "modTestSectionRecipes.RunCircleBindingTests",
+                        "Passed":  true,
+                        "Seconds":  5.9077949,
+                        "Error":  ""
+                    },
+                    {
+                        "Macro":  "modTestRecipeAnnotations.RunArbitraryAnnotationGeometryTests",
+                        "Passed":  true,
+                        "Seconds":  2.2657263,
+                        "Error":  ""
+                    },
+                    {
+                        "Macro":  "modTestSectionRecipes.RunRecipeRuleTests",
+                        "Passed":  true,
+                        "Seconds":  0.5740772,
+                        "Error":  ""
+                    },
+                    {
+                        "Macro":  "modTestRecipeOperations.RunRecipeOperationTests",
+                        "Passed":  true,
+                        "Seconds":  0.0131972,
+                        "Error":  ""
+                    },
+                    {
+                        "Macro":  "modTestSectionRecipes.TestDumpHollowRecipeMatrix",
+                        "Passed":  true,
+                        "Seconds":  0,
+                        "Error":  ""
+                    },
+                    {
+                        "Macro":  "modTestSectionRecipes.TestDumpHollowRecipeEdgeMatrix",
+                        "Passed":  true,
+                        "Seconds":  0,
+                        "Error":  ""
+                    },
+                    {
+                        "Macro":  "Preview",
+                        "Passed":  true,
+                        "Seconds":  0,
+                        "Error":  ""
+                    }
+                ]
+}
