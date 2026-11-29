@@ -1,0 +1,18 @@
+{
+  "Status": "INSTALLED_BYTE_IDENTICAL_TO_FULL_PASS",
+  "SourceCommit": "81514201c0b2db4bb0ef84bebb43ccc07a93610f",
+  "WorkbookSHA256": "C9D74C4AA15AC97384454121C917BCB07A31D52E4634CAFCD5254051E72AC605",
+  "ExportSHA256": "FAB5D670159DE42EC7FD66B4944ABEB4EF12B7F77EACFB9493F98C2111A15384",
+  "OutputDirectory": "C:\\Users\\avidzba\\Desktop\\программы\\В_РАБОТЕ!\\RC_Section_NDM\\workbook\\output",
+  "OriginalsPreserved": true,
+  "OriginalWorkbookSHA256": "CA57445B6AFFC701041B399ABBB57E16EFDFF5703BF02B568BA4EBA4200BC1D2",
+  "OriginalExportSHA256": "103F9E10E4144FEB13A0EF3A7B8FA77804EA5E0F2FE7D2BCF0D5A28A822092A8",
+  "BackupDirectory": "C:\\Users\\avidzba\\Desktop\\программы\\В_РАБОТЕ!\\RC_Section_NDM\\outputs\\CircleOpeningFull_2026-11-28\\BeforeDelivery",
+  "LateUserChangesPresent": false,
+  "UnrelatedReportSHA256": "2E0D23BE24CAB73DAE4371538D9AFDDBA88DB8E1560F76A38164C1756C81ED49",
+  "UnrelatedReportUnchanged": true,
+  "ExcelOrCADClosed": false,
+  "NativeNewDropdownCheck": "Delegated to user; not claimed",
+  "InstalledUTC": "2026-11-29T02:07:58.6899885+00:00",
+  "MainPublicationStillRequired": true
+}

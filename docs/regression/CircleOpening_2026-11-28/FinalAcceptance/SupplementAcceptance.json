@@ -1,0 +1,48 @@
+﻿{
+    "Status":  "PASS",
+    "SourceSHA256":  "C9D74C4AA15AC97384454121C917BCB07A31D52E4634CAFCD5254051E72AC605",
+    "ExpectedExecutions":  14,
+    "Results":  [
+                    {
+                        "Mode":  "No",
+                        "Passed":  true,
+                        "ExitCode":  0,
+                        "Macros":  [
+                                       "modTestBatchCalculation.RunZeroLoadCombinationTests",
+                                       "modTestTorsionPost.RunTorsionOnlyTests",
+                                       "modTestWorkbookInterface.RunAudit03ExcelGuardTests",
+                                       "modTestWorkbookInterface.RunTestCalculationFreshnessWorkflow",
+                                       "modTestBatchCalculation.RunNormativeStabilityTests",
+                                       "modTestBatchCalculation.RunNormativePartialBranchFailureTest",
+                                       "modTestCrackWidth.RunNormativeBoundaryTests"
+                                   ],
+                        "Report":  "docs\\regression\\CircleOpening_2026-11-28_Full_Run02\\Supplement\\No.txt",
+                        "ReportSHA256":  "31899E8BA1E295B119A913E63E3F165B7F2DE8CE142970C7B47EDB8A0FB5E400",
+                        "Errors":  [
+
+                                   ],
+                        "ProcessClosed":  true
+                    },
+                    {
+                        "Mode":  "Yes",
+                        "Passed":  true,
+                        "ExitCode":  0,
+                        "Macros":  [
+                                       "modTestBatchCalculation.RunZeroLoadCombinationTests",
+                                       "modTestTorsionPost.RunTorsionOnlyTests",
+                                       "modTestWorkbookInterface.RunAudit03ExcelGuardTests",
+                                       "modTestWorkbookInterface.RunTestCalculationFreshnessWorkflow",
+                                       "modTestBatchCalculation.RunNormativeStabilityTests",
+                                       "modTestBatchCalculation.RunNormativePartialBranchFailureTest",
+                                       "modTestCrackWidth.RunNormativeBoundaryTests"
+                                   ],
+                        "Report":  "docs\\regression\\CircleOpening_2026-11-28_Full_Run02\\Supplement\\Yes.txt",
+                        "ReportSHA256":  "D5F9F2A2BEF7CBAE73010339F23E87C0E843D8C4F94C63F722C483D2EDD619E5",
+                        "Errors":  [
+
+                                   ],
+                        "ProcessClosed":  true
+                    }
+                ],
+    "FinishedUTC":  "2026-11-29T01:58:40.0081495+00:00"
+}

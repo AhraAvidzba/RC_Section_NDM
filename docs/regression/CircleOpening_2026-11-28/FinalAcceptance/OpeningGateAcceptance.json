@@ -1,0 +1,74 @@
+﻿{
+    "Status":  "PASS",
+    "SourceSHA256":  "C9D74C4AA15AC97384454121C917BCB07A31D52E4634CAFCD5254051E72AC605",
+    "ExpectedExecutions":  6,
+    "Results":  [
+                    {
+                        "Mode":  "No",
+                        "Totals":  [
+                                       {
+                                           "Assertions":  3,
+                                           "Name":  "TOTAL DEFAULT GEOMETRY INPUT",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  171,
+                                           "Name":  "TOTAL OPTIONAL OPENINGS",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  154,
+                                           "Name":  "TOTAL OPTIONAL OPENING WORKBOOK",
+                                           "Matches":  1
+                                       }
+                                   ],
+                        "Macros":  [
+                                       "modTestOptionalOpenings.RunDefaultGeometryInputTests",
+                                       "modTestOptionalOpenings.RunOptionalOpeningTests",
+                                       "modTestOptionalOpenings.RunOptionalOpeningWorkbookTests"
+                                   ],
+                        "Errors":  [
+
+                                   ],
+                        "Passed":  true,
+                        "ProcessClosed":  true,
+                        "Report":  "docs/regression/CircleOpening_2026-11-28_Full_Run02/OpeningReleaseGate/No.txt",
+                        "ExitCode":  0,
+                        "ReportSHA256":  "AC2B34FF7C2A10E67BECED8FF0196A628598BBAB97569E4BECB3F91CC259E2B5"
+                    },
+                    {
+                        "Mode":  "Yes",
+                        "Totals":  [
+                                       {
+                                           "Assertions":  3,
+                                           "Name":  "TOTAL DEFAULT GEOMETRY INPUT",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  171,
+                                           "Name":  "TOTAL OPTIONAL OPENINGS",
+                                           "Matches":  1
+                                       },
+                                       {
+                                           "Assertions":  154,
+                                           "Name":  "TOTAL OPTIONAL OPENING WORKBOOK",
+                                           "Matches":  1
+                                       }
+                                   ],
+                        "Macros":  [
+                                       "modTestOptionalOpenings.RunDefaultGeometryInputTests",
+                                       "modTestOptionalOpenings.RunOptionalOpeningTests",
+                                       "modTestOptionalOpenings.RunOptionalOpeningWorkbookTests"
+                                   ],
+                        "Errors":  [
+
+                                   ],
+                        "Passed":  true,
+                        "ProcessClosed":  true,
+                        "Report":  "docs/regression/CircleOpening_2026-11-28_Full_Run02/OpeningReleaseGate/Yes.txt",
+                        "ExitCode":  0,
+                        "ReportSHA256":  "08AF4049B6DE1CE389E8C308B866F47DA0019776151BCAD647842669792FA7D0"
+                    }
+                ],
+    "FinishedUTC":  "2026-11-29T01:59:44.0553379+00:00"
+}

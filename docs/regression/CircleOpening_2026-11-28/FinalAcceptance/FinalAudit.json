@@ -1,0 +1,95 @@
+{
+  "Status": "PASS_FULL_SCOPE",
+  "SourceCommit": "81514201c0b2db4bb0ef84bebb43ccc07a93610f",
+  "SourceSHA256": "C9D74C4AA15AC97384454121C917BCB07A31D52E4634CAFCD5254051E72AC605",
+  "ExportSHA256": "FAB5D670159DE42EC7FD66B4944ABEB4EF12B7F77EACFB9493F98C2111A15384",
+  "CoreExecutions": 202,
+  "FocusedCases": 122,
+  "FocusedCaseGroups": [
+    {
+      "ID": "Rectangles_Generated_No",
+      "Cases": 8,
+      "MaximumSeconds": 4.595703125
+    },
+    {
+      "ID": "Rectangles_Generated_Yes",
+      "Cases": 8,
+      "MaximumSeconds": 4.763671875
+    },
+    {
+      "ID": "Circle_Generated_No",
+      "Cases": 8,
+      "MaximumSeconds": 4.578125
+    },
+    {
+      "ID": "Circle_Generated_Yes",
+      "Cases": 8,
+      "MaximumSeconds": 4.666015625
+    },
+    {
+      "ID": "PointedSection_Generated_No",
+      "Cases": 8,
+      "MaximumSeconds": 5.587890625
+    },
+    {
+      "ID": "PointedSection_Generated_Yes",
+      "Cases": 8,
+      "MaximumSeconds": 5.583984375
+    },
+    {
+      "ID": "HollowRectangle_Generated_No",
+      "Cases": 8,
+      "MaximumSeconds": 4.791015625
+    },
+    {
+      "ID": "HollowRectangle_Generated_Yes",
+      "Cases": 8,
+      "MaximumSeconds": 4.640625
+    },
+    {
+      "ID": "SavedWorkbook_Saved_No",
+      "Cases": 23,
+      "MaximumSeconds": 7.580078125
+    },
+    {
+      "ID": "SavedWorkbook_Saved_Yes",
+      "Cases": 23,
+      "MaximumSeconds": 3.48828125
+    },
+    {
+      "ID": "SavedWorkbook_Paths_No",
+      "Cases": 6,
+      "MaximumSeconds": 3.6328125
+    },
+    {
+      "ID": "SavedWorkbook_Paths_Yes",
+      "Cases": 6,
+      "MaximumSeconds": 3.47265625
+    }
+  ],
+  "MaximumSingleCaseSeconds": 7.580078125,
+  "Batch15Seconds": {
+    "No": 4.126953125,
+    "Yes": 4.1015625
+  },
+  "FocusedElapsedSeconds": 1227.7640586,
+  "NativeCADMacros": [
+    "RunRealAutoCADFarCapacityTests",
+    "RunRealAutoCADFarOriginTests"
+  ],
+  "NativeCADOwnPIDs": [
+    8728,
+    46108
+  ],
+  "IndependentIntegrals": 563,
+  "ReviewedNumFailStates": 7,
+  "NumFailReview": "All seven independently proven impossible by necessary force bounds; production statuses unchanged",
+  "SupplementExecutions": 14,
+  "OpeningDefaultExecutions": 6,
+  "SameWorkbookBytes": true,
+  "FirstFailedRun142FilesUnchanged": true,
+  "NativeNewDropdownCheck": "Explicitly delegated to user; not claimed as native UI PASS",
+  "VerifiedBeforeOutputInstallation": true,
+  "MainMerged": false,
+  "VerifiedUTC": "2026-11-29T02:04:46.785920+00:00"
+}

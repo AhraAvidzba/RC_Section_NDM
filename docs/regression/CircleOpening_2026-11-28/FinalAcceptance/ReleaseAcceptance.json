@@ -1,0 +1,13 @@
+﻿{
+    "Status":  "PASS",
+    "SourceSHA256":  "C9D74C4AA15AC97384454121C917BCB07A31D52E4634CAFCD5254051E72AC605",
+    "ExpectedCore":  202,
+    "ExpectedFocused":  122,
+    "ExpectedSupplement":  14,
+    "ExpectedOpeningDefault":  6,
+    "PrimaryExitCode":  0,
+    "OpeningExitCode":  0,
+    "ProtectedFilesUnchanged":  true,
+    "FinishedUTC":  "2026-11-29T01:59:44.3577369+00:00",
+    "PrimaryLogAuditRequired":  true
+}

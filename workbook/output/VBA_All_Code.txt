@@ -1,5 +1,6 @@
 ﻿VBA PROJECT EXPORT
 Workbook: RC_Section_NDM.xlsm
+Date: 2026-11-29 00:11:33
 ====================================================================================================
 COMPONENT: ЭтаКнига
 TYPE: 100
@@ -63,7 +64,7 @@ Private Sub Workbook_SheetFollowHyperlink(ByVal Sh As Object, ByVal Target As Hy
     Set helpSheet = ThisWorkbook.Worksheets("Справка")
     Set targetCell = helpSheet.range(addressText)
     RevealHelpOutlineGroup helpSheet, targetCell.row
-    Application.GoTo targetCell, True
+    Application.Goto targetCell, True
     If Not ActiveWindow Is Nothing Then
         ActiveWindow.ScrollRow = targetCell.row
         ActiveWindow.ScrollColumn = 1
@@ -2588,7 +2589,7 @@ End Function
 ====================================================================================================
 COMPONENT: modSectionRecipeApiGuide
 TYPE: 1
-LINES: 3731
+LINES: 3786
 ====================================================================================================
 '
 '
@@ -3137,6 +3138,28 @@ LINES: 3731
 '       Объявление:
 '         Public Function CellValue(ByVal blockKey As String, ByVal rowKey As String, Optional ByVal
 '         columnKey As String = "val") As Variant
+'
+'       Параметры:
+'         ByVal blockKey As String
+'           Короткий ключ блока, например General, Edges, Main или Extra.
+'
+'         ByVal rowKey As String
+'           Ключ строки внутри выбранного блока, например B или Top.
+'
+'         Optional ByVal columnKey As String = "val"
+'           Ключ столбца внутри выбранного блока; val означает значение скалярного параметра.
+'
+'
+'     ----------------------------------------------------------------------------------------------
+'     CSectionInputReader.IsExplicitZero
+'
+'       Проверяет только явный числовой ноль переключающего размера. Остальные значения не валидируются:
+'       парный ноль может отключить поле с ошибкой Excel. Структурные ключи и границы таблицы
+'       обязательны.
+'
+'       Объявление:
+'         Public Function IsExplicitZero(ByVal blockKey As String, ByVal rowKey As String, Optional
+'         ByVal columnKey As String = "val") As Boolean
 '
 '       Параметры:
 '         ByVal blockKey As String
@@ -4135,14 +4158,13 @@ LINES: 3731
 '     ----------------------------------------------------------------------------------------------
 '     CSectionDefinitionBuilder.RoundedPolygon
 '
-'       Создаёт и регистрирует точный контур по завершённому CPolygonSpec с именами из AddVertex. Прямой
-'       участок идёт от касания у данной вершины к касанию у следующей; скругление относится к самой
-'       вершине. Исчезнувший участок сохраняет только именованную привязку. Исходное описание не
-'       меняется.
+'       Создаёт точный контур по завершённому CPolygonSpec с именами из AddVertex. Угловой участок
+'       относится к исходной вершине. Он строится дугой или прямой фаской согласно chamfer. Исчезнувший
+'       участок сохраняет именованную привязку. Фасад сразу добавляет контур в описание сечения.
 '
 '       Объявление:
-'         Public Function RoundedPolygon(ByVal pathID As String, ByVal polygon As CPolygonSpec) As
-'         CGeometryPath
+'         Public Function RoundedPolygon(ByVal pathID As String, ByVal polygon As CPolygonSpec, Optional
+'         ByVal chamfer As Boolean = False) As CGeometryPath
 '
 '       Параметры:
 '         ByVal pathID As String
@@ -4151,6 +4173,10 @@ LINES: 3731
 '         ByVal polygon As CPolygonSpec
 '           Завершённый CPolygonSpec исходных вершин до скругления. Nothing и не закрытый через Seal
 '           набор отклоняются; порядок, радиусы и источники сохраняются.
+'
+'         Optional ByVal chamfer As Boolean = False
+'           False трактует заданный размер угла как радиус дуги. True откладывает этот размер вдоль
+'           обеих смежных граней и соединяет концы отрезком.
 '
 '
 '     ----------------------------------------------------------------------------------------------
@@ -4712,8 +4738,9 @@ LINES: 3731
 '     CSectionDefinitionBuilder.RebarProjected
 '
 '       Задаёт новый ряд проекцией центров стержней исходного ряда на целевую линию target. Направление
-'       — нормаль исходной линии или общий вектор DirectionX/Y. StartSetback и EndSetback ограничивают
-'       рабочий участок целевой линии; отсутствие пересечения отклоняется либо пропускается по
+'       — нормаль исходной линии, общий вектор DirectionX/Y или луч от каждого стержня к точке
+'       ProjectionPointX/Y при ProjectTowardPoint=True. StartSetback и EndSetback ограничивают рабочий
+'       участок целевой линии; отсутствие пересечения отклоняется либо пропускается по
 '       SkipMissingProjection.
 '
 '       Объявление:
@@ -4958,10 +4985,39 @@ LINES: 3731
 '     ----------------------------------------------------------------------------------------------
 '     CRebarRuleOptions.SourceNormalSign
 '
-'       -1/0/+1: локальная нормаль исходного ряда или глобальное DirectionX/Y при 0.
+'       -1/0/+1: локальная нормаль исходного ряда или глобальное DirectionX/Y при 0. При
+'       ProjectTowardPoint=True должен быть равен 0.
 '
 '       Объявление:
 '         Public SourceNormalSign As Double
+'       По умолчанию: 0.
+'
+'     ----------------------------------------------------------------------------------------------
+'     CRebarRuleOptions.ProjectTowardPoint
+'
+'       Направляет отдельный луч от каждого исходного стержня к точке ProjectionPointX/Y. Совпадение
+'       стержня с этой точкой отклоняется: направление не определено.
+'
+'       Объявление:
+'         Public ProjectTowardPoint As Boolean
+'       По умолчанию: False.
+'
+'     ----------------------------------------------------------------------------------------------
+'     CRebarRuleOptions.ProjectionPointX
+'
+'       Координата X целевой точки для ProjectTowardPoint=True, мм.
+'
+'       Объявление:
+'         Public ProjectionPointX As Double
+'       По умолчанию: 0.
+'
+'     ----------------------------------------------------------------------------------------------
+'     CRebarRuleOptions.ProjectionPointY
+'
+'       Координата Y целевой точки для ProjectTowardPoint=True, мм.
+'
+'       Объявление:
+'         Public ProjectionPointY As Double
 '       По умолчанию: 0.
 '
 '     ----------------------------------------------------------------------------------------------
@@ -6325,7 +6381,7 @@ LINES: 3731
 ====================================================================================================
 COMPONENT: modSectionRecipeTypes
 TYPE: 1
-LINES: 335
+LINES: 338
 ====================================================================================================
 Option Explicit
 
@@ -6454,6 +6510,9 @@ Public Type TRebarRule
     directionX As Double
     directionY As Double
     SourceNormalSign As Double
+    ProjectTowardPoint As Boolean ' Луч каждой исходной позиции направлен к заданной точке вместо общей нормали или вектора.
+    ProjectionPointX As Double ' Координата целевой точки по X, мм.
+    ProjectionPointY As Double ' Координата целевой точки по Y, мм.
     SuccessfulProjectionOrdinal As Boolean
     NewPublicationRoot As Boolean
     SkipMissingProjection As Boolean
@@ -8610,7 +8669,7 @@ End Sub
 ====================================================================================================
 COMPONENT: CSectionRecipeCircle
 TYPE: 2
-LINES: 124
+LINES: 206
 ====================================================================================================
 Option Explicit
 
@@ -8642,26 +8701,102 @@ Private Type TCircleRebar
     source As String ' Адреса числа стержней и отступа основного ряда для сообщения об ошибке.
 End Type
 
+Private Type TCircleOpening
+    diameter As Double ' Диаметр отверстия, мм; явный ноль отключает все его данные.
+    x As Double ' Смещение центра отверстия от центра наружного круга по X, мм.
+    y As Double ' Смещение центра отверстия от центра наружного круга по Y, мм.
+    rebar As TCircleRebar ' Основной проецируемый ряд и два зависимых ряда у отверстия.
+    source As String ' Адреса активных полей отверстия для диагностики.
+End Type
+
 ' Читает диаметр сечения и параметры включённых рядов арматуры. Формирует описание
 ' круга бетона, расположения стержней и аннотаций схемы (размер диаметра сечения,
 ' суммарное количество стержней каждого диаметра) для общего сборщика.
 Private Function ISectionRecipe_CreateDefinition(ByVal context As CSectionRecipeContext) As CSectionDefinition
+    On Error GoTo InvalidGeometry
     Dim reader As CSectionInputReader, facade As CSectionDefinitionBuilder
-    Dim diameter As Double, rebar As TCircleRebar
+    Dim diameter As Double, rebar As TCircleRebar, opening As TCircleOpening
     Set reader = context.reader("rngCircleGeometry") ' Находим поля таблицы по ключам и используем единицы ввода.
     diameter = reader.PositiveLength("General", "D")
     ReadRebarInputs reader, diameter, rebar ' Читаем только параметры включённых рядов.
+    ReadOpeningInputs reader, rebar, opening ' Нулевое отверстие не требует смещений и внутренней арматуры.
     Set facade = New CSectionDefinitionBuilder: facade.Initialize "Circle" ' Создаём сборщик описания сечения.
     AddGeometry facade, diameter ' Добавляем круговую границу бетона.
+    If opening.diameter > 0# Then AddOpeningGeometry facade, opening
     AddReinforcement facade, diameter, rebar ' Создаём линии арматуры и задаём правила размещения стержней.
+    If opening.rebar.diameter > 0# Then AddOpeningReinforcement facade, opening
     AddAnnotations facade, diameter, rebar ' Добавляем размер диаметра и общую подпись арматуры.
+    If opening.diameter > 0# Then
+        facade.VerticalExtent "DIM_CIRCLE_DO", "CONTOUR_CIRCLE_OPENING", "D_o", diameter / 2#, 1#, "Диаметр отверстия круглого сечения." ' Отступ размерной линии отсчитывается от правого габарита наружного круга.
+        If opening.rebar.diameter > 0# Then facade.RebarRowExtremeLabel "Opening.Circle", "Opening.Circle.Main", 0#, 1#, 0#, -1# ' Подпись у верхней части отверстия направлена внутрь него, как у внутренней грани HollowRectangle.
+    End If
     Set ISectionRecipe_CreateDefinition = facade.Finish ' Завершаем и возвращаем проверенное описание сечения.
+    Exit Function
+InvalidGeometry:
+    SectionRecipeGeometryError "CSectionRecipeCircle", opening.source
 End Function
+
+' Читает только включённое отверстие и диаметр его ряда. as нужен при активной проекции.
+' Число и угловые позиции внутренней арматуры определяются наружным основным рядом.
+Private Sub ReadOpeningInputs(ByVal reader As CSectionInputReader, ByRef rebar As TCircleRebar, ByRef opening As TCircleOpening)
+    opening.source = reader.sourceReference("General", "D") & "; " & reader.sourceReference("General", "Do")
+    ' Строки таблицы обязательны; отключение отверстия исключает проверку их значений.
+    Call reader.rowIndex("General", "Xo")
+    Call reader.rowIndex("General", "Yo")
+    Call reader.rowIndex("Main", "OpeningCircle")
+    Call reader.rowIndex("Extra", "OpeningCircle")
+    opening.diameter = reader.NonNegativeLength("General", "Do")
+    If opening.diameter = 0# Then Exit Sub
+    opening.x = reader.length("General", "Xo"): opening.y = reader.length("General", "Yo")
+    opening.source = opening.source & "; " & reader.sourceReference("General", "Xo") & "; " & reader.sourceReference("General", "Yo")
+    If rebar.count = 0 Or rebar.diameter = 0# Then Exit Sub
+    opening.rebar.diameter = reader.OptionalDiameter("Main", "OpeningCircle", "d")
+    If opening.rebar.diameter = 0# Then Exit Sub
+    opening.rebar.axisDistance = reader.NonNegativeLength("Main", "OpeningCircle", "as")
+    reader.Require "Main", "OpeningCircle", "as", opening.rebar.axisDistance > opening.rebar.diameter / 2#, "Расстояние от отверстия до оси должно быть больше половины диаметра стержня."
+    opening.source = opening.source & "; " & reader.SourceReferences("Main", "OpeningCircle", Array("as", "d"))
+    ReadExtraInputs reader, "OpeningCircle", opening.rebar
+End Sub
+
+' Назначает круговой контур отверстием; вложенность и пересечения проверяет общее ядро.
+Private Sub AddOpeningGeometry(ByVal facade As CSectionDefinitionBuilder, ByRef opening As TCircleOpening)
+    Dim path As CGeometryPath
+    Set path = facade.CirclePath("CONTOUR_CIRCLE_OPENING", opening.x, opening.y, opening.diameter / 2#)
+    facade.opening "OPENING", path.id, "OUTER", "Круговой контур отверстия."
+End Sub
+
+' Проецирует каждый наружный основной стержень по лучу к центру отверстия.
+' Координаты внутреннего ряда определяет пересечение луча с окружностью осей у отверстия.
+Private Sub AddOpeningReinforcement(ByVal facade As CSectionDefinitionBuilder, ByRef opening As TCircleOpening)
+    Dim path As CGeometryPath, options As CRebarRuleOptions, extraOptions As CRebarRuleOptions
+    Dim contact As CRebarContactBuilder, rowNumber As Long
+    Set path = facade.ArcPath("Opening.Circle.Axis", opening.x, opening.y, opening.diameter / 2# + opening.rebar.axisDistance, GEOM_PI / 2#, -2# * GEOM_PI)
+    Set options = New CRebarRuleOptions
+    options.AnnotationGroup = "Opening.Circle": options.comment = "Круг: ряд арматуры у отверстия"
+    options.Publication = PublishPerSourcePosition: options.Coincidence = KeepPublishedOwner
+    options.ProjectTowardPoint = True
+    options.ProjectionPointX = opening.x: options.ProjectionPointY = opening.y ' Отдельное направление каждого луча определяется центром смещённого отверстия.
+    options.SuccessfulProjectionOrdinal = True: options.NewPublicationRoot = True
+    options.PlacementCheck = CheckFullDisk: options.sourceReference = opening.source
+    facade.RebarProjected "Opening.Circle.Main", path.id, "Circle.Main", opening.rebar.diameter, options
+    facade.RebarContour "Opening.Circle.Main", "OPENING", "CONTOUR_CIRCLE_OPENING", opening.rebar.axisDistance, "Opening.Circle.Row2", "Opening.Circle.Row3", normalSign:=1# ' Нормаль внутреннего ряда направлена от отверстия в бетон.
+    Set extraOptions = New CRebarRuleOptions
+    extraOptions.AnnotationGroup = "Opening.Circle": extraOptions.Publication = PublishPerSourcePosition
+    extraOptions.Coincidence = RejectCoincidence: extraOptions.PlacementCheck = CheckFullDisk
+    Set contact = New CRebarContactBuilder
+    contact.Initialize opening.rebar.diameter, 1#, 1#, extraOptions ' Stacked направлен от отверстия в бетон, SideBySide — по часовой касательной.
+    For rowNumber = 2 To 3
+        If opening.rebar.diameters(rowNumber) > 0# Then
+            Set options = contact.AppendRow(opening.rebar.diameters(rowNumber), opening.rebar.locations(rowNumber), opening.rebar.Bindings(rowNumber), opening.rebar.ExtraSources(rowNumber), opening.rebar.BaseOffsets(rowNumber))
+            options.comment = "Круг: дополнительный ряд арматуры у отверстия " & CStr(rowNumber)
+            facade.RebarDependent "Opening.Circle.Row" & CStr(rowNumber), "Opening.Circle.Main", opening.rebar.diameters(rowNumber), options
+        End If
+    Next rowNumber
+End Sub
 
 ' Читает число и диаметры стержней, а для включённых рядов — отступ и привязки.
 ' Если основного ряда нет, его отступ и параметры дополнительных рядов не требуются.
 Private Sub ReadRebarInputs(ByVal reader As CSectionInputReader, ByVal diameter As Double, ByRef rebar As TCircleRebar)
-    Dim rowNumber As Long, suffix As String
     rebar.count = reader.count("Main", "Circle", "n")
     rebar.diameter = reader.OptionalDiameter("Main", "Circle", "d")
     If rebar.count = 0 Or rebar.diameter = 0# Then Exit Sub
@@ -8673,14 +8808,20 @@ Private Sub ReadRebarInputs(ByVal reader As CSectionInputReader, ByVal diameter 
     reader.Require "Main", "Circle", "s0", rebar.StartSetback + rebar.EndSetback < 2# * GEOM_PI * (diameter / 2# - rebar.axisDistance) - GEOM_TOLERANCE, "Сумма концевых отступов должна быть меньше длины окружности центров стержней."
     rebar.EndMode = reader.RebarEndMode("Main", "Circle")
     rebar.source = reader.SourceReferences("Main", "Circle", Array("as", "d", "n", "s0", "s1", "endMode"))
+    ReadExtraInputs reader, "Circle", rebar
+End Sub
+
+' Читает только включённые дополнительные ряды выбранной круговой семьи.
+Private Sub ReadExtraInputs(ByVal reader As CSectionInputReader, ByVal key As String, ByRef rebar As TCircleRebar)
+    Dim rowNumber As Long, suffix As String
     For rowNumber = 2 To 3
         suffix = CStr(rowNumber)
-        rebar.diameters(rowNumber) = reader.OptionalDiameter("Extra", "Circle", "d" & suffix)
+        rebar.diameters(rowNumber) = reader.OptionalDiameter("Extra", key, "d" & suffix)
         If rebar.diameters(rowNumber) > 0# Then
-            rebar.BaseOffsets(rowNumber) = reader.OptionalRowOffset("Extra", "Circle", "a" & suffix)
-            rebar.Bindings(rowNumber) = reader.choice("Extra", "Circle", Array("EachBar", "EverySecondBar"), "bind" & suffix)
-            rebar.locations(rowNumber) = reader.choice("Extra", "Circle", Array("Stacked", "SideBySide"), "pos" & suffix)
-            rebar.ExtraSources(rowNumber) = reader.SourceReferences("Extra", "Circle", Array("d" & suffix, "a" & suffix, "bind" & suffix, "pos" & suffix))
+            rebar.BaseOffsets(rowNumber) = reader.OptionalRowOffset("Extra", key, "a" & suffix)
+            rebar.Bindings(rowNumber) = reader.choice("Extra", key, Array("EachBar", "EverySecondBar"), "bind" & suffix)
+            rebar.locations(rowNumber) = reader.choice("Extra", key, Array("Stacked", "SideBySide"), "pos" & suffix)
+            rebar.ExtraSources(rowNumber) = reader.SourceReferences("Extra", key, Array("d" & suffix, "a" & suffix, "bind" & suffix, "pos" & suffix))
         End If
     Next rowNumber
 End Sub
@@ -8740,7 +8881,7 @@ End Sub
 ====================================================================================================
 COMPONENT: CSectionRecipeHollowRectangle
 TYPE: 2
-LINES: 302
+LINES: 310
 ====================================================================================================
 Option Explicit
 
@@ -8765,6 +8906,7 @@ Private Type THollowInput
     r As Double ' Радиус скругления наружного контура, мм.
     Bo As Double ' Ширина отверстия, мм.
     Ho As Double ' Высота отверстия, мм.
+    hasOpening As Boolean ' Отверстие включено только при двух ненулевых размерах.
     Ro As Double ' Радиус или размер фаски отверстия, мм.
     Xo As Double ' Смещение центра отверстия по X, мм.
     Yo As Double ' Смещение центра отверстия по Y, мм.
@@ -8806,9 +8948,9 @@ Private Function ISectionRecipe_CreateDefinition(ByVal context As CSectionRecipe
     Dim outerPolygon As CPolygonSpec, openingPolygon As CPolygonSpec
     Set reader = context.reader("rngHollowRectangleGeometry") ' Находим поля таблицы по ключам и используем единицы ввода.
     ReadGeometryInputs reader, sizes ' Читаем и проверяем размеры сечения.
-    ReadRebarInputs reader, faces ' Читаем армирование наружных и внутренних сторон.
+    ReadRebarInputs reader, faces, sizes.hasOpening ' Внутренние стороны читаются только при включённом отверстии.
     Set outerPolygon = DescribePolygon(sizes.b, sizes.h, 0#, 0#, sizes.r, sizes.geometrySource) ' Наружный прямоугольник с центром в начале координат.
-    Set openingPolygon = DescribePolygon(sizes.Bo, sizes.Ho, sizes.Xo, sizes.Yo, sizes.Ro, sizes.geometrySource) ' Отверстие с собственными размерами, центром и радиусом.
+    If sizes.hasOpening Then Set openingPolygon = DescribePolygon(sizes.Bo, sizes.Ho, sizes.Xo, sizes.Yo, sizes.Ro, sizes.geometrySource) ' Отверстие с собственными размерами, центром и радиусом.
     Set facade = New CSectionDefinitionBuilder: facade.Initialize "HollowRectangle" ' Создаём сборщик описания сечения.
     AddGeometry facade, outerPolygon, openingPolygon, sizes.chamfer ' Добавляем подготовленные границы бетона.
     AddReinforcement facade, sizes, faces, outerPolygon, openingPolygon ' Создаём линии арматуры и задаём правила размещения стержней.
@@ -8824,11 +8966,14 @@ End Function
 Private Sub ReadGeometryInputs(ByVal reader As CSectionInputReader, ByRef sizes As THollowInput)
     sizes.h = reader.PositiveLength("General", "H"): sizes.b = reader.PositiveLength("General", "B")
     sizes.r = reader.NonNegativeLength("General", "R")
-    sizes.Ho = reader.PositiveLength("General", "Ho"): sizes.Bo = reader.PositiveLength("General", "Bo")
-    sizes.Ro = reader.NonNegativeLength("General", "Ro")
-    sizes.Xo = reader.length("General", "Xo"): sizes.Yo = reader.length("General", "Yo")
     sizes.chamfer = reader.UsesCornerChamfer()
     sizes.OuterSource = reader.sourceReference("General", "H") & "; " & reader.sourceReference("General", "B") & "; " & reader.sourceReference("General", "R")
+    sizes.geometrySource = sizes.OuterSource
+    If reader.IsExplicitZero("General", "Ho") Or reader.IsExplicitZero("General", "Bo") Then Exit Sub
+    sizes.Ho = reader.PositiveLength("General", "Ho"): sizes.Bo = reader.PositiveLength("General", "Bo")
+    sizes.hasOpening = True
+    sizes.Ro = reader.NonNegativeLength("General", "Ro")
+    sizes.Xo = reader.length("General", "Xo"): sizes.Yo = reader.length("General", "Yo")
     sizes.OpeningSource = reader.sourceReference("General", "Ho") & "; " & reader.sourceReference("General", "Bo") & "; " & reader.sourceReference("General", "Ro")
     sizes.geometrySource = sizes.OuterSource & "; " & sizes.OpeningSource & "; " & reader.sourceReference("General", "Xo") & "; " & reader.sourceReference("General", "Yo")
 End Sub
@@ -8837,7 +8982,7 @@ End Sub
 ' as читает у всех сторон: он ограничивает общий контур и при выключенном ряде.
 ' Пустой as выключенной стороны равен нулю; её параметры дополнительных рядов не читаются.
 ' Служебные n/endMode сторон отверстия не читаются: позиции определяет проекция наружного ряда.
-Private Sub ReadRebarInputs(ByVal reader As CSectionInputReader, ByRef faces() As THollowFace)
+Private Sub ReadRebarInputs(ByVal reader As CSectionInputReader, ByRef faces() As THollowFace, ByVal hasOpening As Boolean)
     Dim ids As Variant, captions As Variant, placementCaptions As Variant, keys As Variant, key As String, i As Long, base As Long, annotationSign As Double
     Dim rowNumber As Long, suffix As String
     keys = Array("Top", "Bottom", "Left", "Right", "OpeningTop", "OpeningBottom", "OpeningLeft", "OpeningRight")
@@ -8847,6 +8992,7 @@ Private Sub ReadRebarInputs(ByVal reader As CSectionInputReader, ByRef faces() A
     placementCaptions = Array("B - верхняя внешняя грань", "B - нижняя внешняя грань", "H - левая внешняя грань", "H - правая внешняя грань", _
         "Bo - верхняя внутренняя грань", "Bo - нижняя внутренняя грань", "Ho - левая внутренняя грань", "Ho - правая внутренняя грань") ' B/H — наружные размеры, Bo/Ho — размеры отверстия, как в таблице геометрии.
     For i = 1 To 8
+        If i > 4 And Not hasOpening Then Exit For
         With faces(i)
             .id = CStr(ids(i - 1)): .caption = CStr(captions(i - 1)) ' faces нумеруется с 1, а массивы Array — с 0; поля таблицы читаются по ключам.
             .RowComment = "Пустотелый прямоугольник: " & CStr(placementCaptions(i - 1)) & ", ряд "
@@ -8914,7 +9060,7 @@ End Function
 ' Добавляет в описание сечения наружную границу и отверстие по двум подготовленным многоугольникам.
 Private Sub AddGeometry(ByVal facade As CSectionDefinitionBuilder, ByVal outerPolygon As CPolygonSpec, ByVal openingPolygon As CPolygonSpec, ByVal chamfer As Boolean)
     AddBoundary facade, "OUTER", "OUTER.Boundary", outerPolygon, False, chamfer
-    AddBoundary facade, "OPENING", "OPENING.Boundary", openingPolygon, True, chamfer
+    If Not openingPolygon Is Nothing Then AddBoundary facade, "OPENING", "OPENING.Boundary", openingPolygon, True, chamfer
 End Sub
 
 ' Создаёт готовый замкнутый контур по вершинам и радиусам без повторного обхода.
@@ -8941,6 +9087,7 @@ Private Sub AddReinforcement(ByVal facade As CSectionDefinitionBuilder, ByRef si
     Dim contours(1 To 2) As CGeometryPath, groups As Variant, SourceID As String, loopID As String, start As Long, part As Long
     groups = Array("Edge.TL|Corner.TL|Corner.TR", "Edge.BR|Corner.BR|Corner.BL", "Edge.BL", "Edge.TR")
     For part = 1 To 2
+        If part = 2 And Not sizes.hasOpening Then Exit For
         start = (part - 1) * 4
         If part = 1 Then loopID = "OUTER" Else loopID = "OPENING"
         SourceID = loopID & ".Boundary"
@@ -9040,8 +9187,10 @@ Private Sub AddAnnotations(ByVal facade As CSectionDefinitionBuilder, ByRef size
     Next i
     facade.HorizontalExtent "DIM_B", "OUTER.Boundary", "B", sizes.h / 2#, 1#, "Наружная ширина HollowRectangle." ' Полная ширина по наружному контуру; размер вынесен вверх.
     facade.VerticalExtent "DIM_H", "OUTER.Boundary", "H", -sizes.b / 2#, -1#, "Наружная высота HollowRectangle." ' Полная высота сечения H; размер вынесен влево.
-    facade.HorizontalExtent "DIM_B_OPENING", "OPENING.Boundary", "B_o", -sizes.h / 2#, -1#, "Ширина внутреннего отверстия Opening." ' Полная ширина по контуру отверстия; размер под сечением.
-    facade.VerticalExtent "DIM_H_OPENING", "OPENING.Boundary", "H_o", sizes.b / 2#, 1#, "Высота внутреннего отверстия Opening." ' Высота отверстия; размер справа от сечения.
+    If sizes.hasOpening Then
+        facade.HorizontalExtent "DIM_B_OPENING", "OPENING.Boundary", "B_o", -sizes.h / 2#, -1#, "Ширина внутреннего отверстия Opening." ' Полная ширина по контуру отверстия; размер под сечением.
+        facade.VerticalExtent "DIM_H_OPENING", "OPENING.Boundary", "H_o", sizes.b / 2#, 1#, "Высота внутреннего отверстия Opening." ' Высота отверстия; размер справа от сечения.
+    End If
 End Sub
 
 
@@ -10936,7 +11085,7 @@ End Sub
 ====================================================================================================
 COMPONENT: CRebarRuleExecutor
 TYPE: 2
-LINES: 1109
+LINES: 1117
 ====================================================================================================
 Option Explicit
 
@@ -11762,7 +11911,11 @@ Private Sub PrepareProjected(ByVal index As Long, ByVal source As Long)
         If Not mRules(index).everySecond Or position.SourceOrdinal Mod 2 = 1 Then
             bestID = "": bestRay = 1E+100
             directionX = mRules(index).directionX: directionY = mRules(index).directionY
-            If mRules(index).SourceNormalSign <> 0# Then
+            If mRules(index).ProjectTowardPoint Then
+                directionX = mRules(index).ProjectionPointX - position.x
+                directionY = mRules(index).ProjectionPointY - position.y
+                If Sqr(directionX * directionX + directionY * directionY) <= GEOM_TOLERANCE Then RuleError index, "Исходный стержень совпадает с целевой точкой проекции; направление луча не определено.", "PROJECTION_DIRECTION_ZERO", position.sourcePositionID, position.x, position.y
+            ElseIf mRules(index).SourceNormalSign <> 0# Then
                 directionX = -position.tangentY * mRules(index).SourceNormalSign
                 directionY = position.tangentX * mRules(index).SourceNormalSign
             End If
@@ -11913,7 +12066,11 @@ Private Sub ValidateOptions(ByVal index As Long)
         End If
         If .mode = ProjectFrom Then
             If .SourceNormalSign <> -1# And .SourceNormalSign <> 0# And .SourceNormalSign <> 1# Then RuleError index, "Знак местной нормали должен быть -1, 0 или 1."
-            If .SourceNormalSign = 0# And Sqr(.directionX * .directionX + .directionY * .directionY) <= GEOM_TOLERANCE Then RuleError index, "Не задано направление проекции."
+            If .ProjectTowardPoint Then
+                If .SourceNormalSign <> 0# Then RuleError index, "Для проекции к точке местная нормаль не задаётся: SourceNormalSign должен быть равен 0."
+            ElseIf .SourceNormalSign = 0# And Sqr(.directionX * .directionX + .directionY * .directionY) <= GEOM_TOLERANCE Then
+                RuleError index, "Не задано направление проекции."
+            End If
         End If
     End With
 End Sub
@@ -12051,7 +12208,7 @@ End Sub
 ====================================================================================================
 COMPONENT: CRebarRuleOptions
 TYPE: 2
-LINES: 125
+LINES: 132
 ====================================================================================================
 Option Explicit
 
@@ -12075,6 +12232,9 @@ Public IncomingTangentAtJoint As Boolean ' В точке соединения д
 Public directionX As Double ' Компонента X заданного направления проекции; используется, если SourceNormalSign = 0.
 Public directionY As Double ' Компонента Y заданного направления проекции; вектор DirectionX/DirectionY должен быть ненулевым.
 Public SourceNormalSign As Double ' Направление проекции: +1 по левой нормали исходной линии, -1 в обратную сторону, 0 по вектору DirectionX/DirectionY.
+Public ProjectTowardPoint As Boolean ' Каждый луч направлен от исходного стержня к точке ProjectionPointX/Y; SourceNormalSign при этом равен 0.
+Public ProjectionPointX As Double ' Координата целевой точки проекции по X, мм.
+Public ProjectionPointY As Double ' Координата целевой точки проекции по Y, мм.
 Public SuccessfulProjectionOrdinal As Boolean ' True: заново нумеровать только стержни, для которых найдено пересечение с целевой линией, подряд по всей группе. False: сохранять исходные номера стержней с возможными пропусками отдельно на каждой линии.
 Public NewPublicationRoot As Boolean ' Для проекции задаёт новую последовательность добавления по успешно найденным позициям вместо порядка исходных стержней.
 Public SkipMissingProjection As Boolean ' Разрешает пропуск проекции без пересечения с записью PROJECTION_MISSING; иначе отсутствие пересечения вызывает ошибку.
@@ -12138,6 +12298,8 @@ Public Function clone() As CRebarRuleOptions
     result.directionX = directionX
     result.directionY = directionY
     result.SourceNormalSign = SourceNormalSign
+    result.ProjectTowardPoint = ProjectTowardPoint
+    result.ProjectionPointX = ProjectionPointX: result.ProjectionPointY = ProjectionPointY
     result.SuccessfulProjectionOrdinal = SuccessfulProjectionOrdinal
     result.NewPublicationRoot = NewPublicationRoot
     result.SkipMissingProjection = SkipMissingProjection
@@ -12167,6 +12329,8 @@ Friend Sub CopyTo(ByRef rule As TRebarRule)
     rule.IncomingTangentAtJoint = IncomingTangentAtJoint
     rule.directionX = directionX: rule.directionY = directionY
     rule.SourceNormalSign = SourceNormalSign
+    rule.ProjectTowardPoint = ProjectTowardPoint
+    rule.ProjectionPointX = ProjectionPointX: rule.ProjectionPointY = ProjectionPointY
     rule.SuccessfulProjectionOrdinal = SuccessfulProjectionOrdinal: rule.NewPublicationRoot = NewPublicationRoot
     rule.SkipMissingProjection = SkipMissingProjection
     rule.Publication = Publication: rule.PlacementCheck = PlacementCheck
@@ -13507,7 +13671,7 @@ End Sub
 ====================================================================================================
 COMPONENT: CSectionDefinitionBuilder
 TYPE: 2
-LINES: 578
+LINES: 579
 ====================================================================================================
 Option Explicit
 
@@ -13896,6 +14060,7 @@ End Sub
 
 ' Задаёт проекцию исходных позиций на целевую линию. Концевые отступы ограничивают
 ' допустимый участок; поведение при отсутствии пересечения задаётся параметрами правила.
+' Направление берётся из options: фиксированный вектор, местная нормаль или луч к заданной точке.
 Public Sub RebarProjected(ByVal ruleID As String, ByVal Target As String, ByVal sourceRuleID As String, ByVal diameter As Double, _
         ByVal options As CRebarRuleOptions, Optional ByVal steelClass As String = "Rebar")
     Dim value As TRebarRule
@@ -16362,7 +16527,7 @@ End Property
 ====================================================================================================
 COMPONENT: CSectionInputReader
 TYPE: 2
-LINES: 237
+LINES: 243
 ====================================================================================================
 Option Explicit
 
@@ -16431,6 +16596,12 @@ End Function
 ' Возвращает исходное значение поля, сохраняя проверку ошибок Excel и фактический адрес.
 Public Function cellValue(ByVal blockKey As String, ByVal rowKey As String, Optional ByVal columnKey As String = "val") As Variant
     cellValue = mTable.cellValue(rowIndex(blockKey, rowKey), columnIndex(blockKey, columnKey))
+End Function
+
+' Проверяет явный ноль размера до валидации данных отключаемого отверстия.
+' Ключи таблицы обязательны; ошибочное значение не считается нулём.
+Public Function IsExplicitZero(ByVal blockKey As String, ByVal rowKey As String, Optional ByVal columnKey As String = "val") As Boolean
+    IsExplicitZero = mTable.IsExplicitZero(rowIndex(blockKey, rowKey), columnIndex(blockKey, columnKey))
 End Function
 
 ' Читает обязательный текст; явно переданное значение используется только для пустого поля.
@@ -16605,7 +16776,7 @@ End Sub
 ====================================================================================================
 COMPONENT: CSectionInputTable
 TYPE: 2
-LINES: 272
+LINES: 283
 ====================================================================================================
 Option Explicit
 
@@ -16675,6 +16846,17 @@ Public Function cellValue(ByVal row As Long, ByVal column As Long) As Variant
     CheckCell row, column
     If IsError(mValues(row, column)) Then inputError row, column, "Ячейка содержит ошибку Excel. Исправьте значение или формулу."
     cellValue = mValues(row, column)
+End Function
+
+' Проверяет только явный числовой ноль переключающего размера.
+' Остальные значения, включая ошибку Excel, здесь не валидируются: парный ноль может отключить поле.
+Public Function IsExplicitZero(ByVal row As Long, ByVal column As Long) As Boolean
+    CheckCell row, column
+    Dim value As Variant, number As Double
+    value = mValues(row, column)
+    If IsError(value) Or IsEmpty(value) Or IsNull(value) Or IsObject(value) Or IsArray(value) Then Exit Function
+    If VarType(value) = vbBoolean Then Exit Function
+    If TryReadStrictDouble(value, number) Then IsExplicitZero = (number = 0#)
 End Function
 
 ' Проверяет служебную подпись при поиске структуры, не читая данные остальных блоков.
@@ -70093,7 +70275,7 @@ End Sub
 ====================================================================================================
 COMPONENT: modWorkbookCalculation
 TYPE: 1
-LINES: 1373
+LINES: 1372
 ====================================================================================================
 Option Explicit
 
@@ -71466,7 +71648,6 @@ Private Function FinishWorkbookAction(ByVal Workbook As Object, ByVal message As
     End If
     FinishWorkbookAction = WorkbookMessageParagraph(message, timeCaption & ": " & format$(ElapsedSecondsFrom(startedAt), "0.00") & " с.")
 End Function
-
 
 
 ====================================================================================================
@@ -107634,7 +107815,7 @@ End Sub
 ====================================================================================================
 COMPONENT: modTestGeneralGeometryConfig
 TYPE: 1
-LINES: 627
+LINES: 628
 ====================================================================================================
 Option Explicit
 
@@ -107744,6 +107925,7 @@ Private Sub TestConfigureGeneralFixture(ByVal system As Object, ByVal unitsRange
     TestSetValue system, "Solver.ToleranceMx", 1#: TestSetValue system, "Solver.ToleranceMy", 1#
     TestSetValue system, "SLS.Crack.PsiMode", "User": TestSetValue system, "SLS.Crack.PsiS", 1#
     TestSetValue circleRange, "Circle.Diameter", 300#
+    TestFixtureInputCell(circleRange, "General", "Do").value2 = 0# ' Контрольное сечение сплошное независимо от данных текущей книги.
     TestSetValue circleRange, "Rebar.AxisDistance", 30#: TestSetValue circleRange, "Rebar.Count", 12
     TestSetValue circleRange, "Rebar.Diameter", 16#
     TestSetValue circleRange, "Rebar.StartSetback", 0#: TestSetValue circleRange, "Rebar.EndSetback", 0#
@@ -112067,7 +112249,7 @@ End Sub
 ====================================================================================================
 COMPONENT: modTestGeometryConfig
 TYPE: 1
-LINES: 1743
+LINES: 1744
 ====================================================================================================
 Option Explicit
 
@@ -112780,6 +112962,7 @@ End Function
 ' Задает достаточное защитное расстояние и три активных ряда. Каждая следующая
 ' проверка меняет только одно поле относительно этого физически допустимого набора.
 Private Sub TestConfigureCircle(ByVal Target As Object)
+    TestFixtureInputCell(Target, "General", "Do").value2 = 0# ' Изолируем проверку наружных рядов от параметров отверстия.
     TestSetKey Target, "Circle.Diameter", 1000#
     TestSetKey Target, "Rebar.AxisDistance", 50#
     TestSetKey Target, "Rebar.Count", 8
@@ -113816,7 +113999,7 @@ End Function
 ====================================================================================================
 COMPONENT: modTestGeometryFixtures
 TYPE: 1
-LINES: 586
+LINES: 587
 ====================================================================================================
 Option Explicit
 
@@ -113914,6 +114097,7 @@ Public Function TestFixtureCircleDefinition(ByVal parameters As Variant) As CSec
     Dim i As Long, value As Variant, row As String
     values = TestFixtureRecipeValues("rngCircleGeometry")
     Set reader = TestFixtureInput(values)
+    values(reader.rowIndex("General", "Do"), reader.columnIndex("General", "val")) = 0#
     keys = Array("val", "as", "n", "d", "d2", "d3", "pos2", "pos3", "bind2", "bind3", "a2", "a3")
     blocks = Array("General", "Main", "Main", "Main", "Extra", "Extra", "Extra", "Extra", "Extra", "Extra", "Extra", "Extra")
     For i = 0 To 11
@@ -120202,9 +120386,409 @@ End Function
 
 
 ====================================================================================================
+COMPONENT: modTestOptionalOpenings
+TYPE: 1
+LINES: 394
+====================================================================================================
+Option Explicit
+
+' ==========================================================================
+' ДЛЯ ТЕСТОВ: круглое отверстие, радиальные проекции и отключение отверстий.
+' ==========================================================================
+Private mPassed As Long, mFailed As Long, mReport As String
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Строит выбранное в свежей книге сечение из текущих именованных таблиц до настройки частных примеров.
+Public Function RunDefaultGeometryInputTests() As String
+    On Error GoTo Failed
+    Dim settings As CSystemSettingsReader, units As CUnitSystem, model As CSectionModel
+    mPassed = 0: mFailed = 0: mReport = ""
+    Set settings = New CSystemSettingsReader: settings.LoadFromWorkbook ThisWorkbook
+    Set units = New CUnitSystem: units.LoadFromSettings settings
+    Set model = BuildWorkbookSectionModel(ThisWorkbook, settings, units)
+    TestCheck "default.geometry.concrete", model.concreteCount > 0
+    TestCheck "default.geometry.rebar", model.rebarCount > 0
+    TestCheck "default.geometry.source", model.sourceType = "Generated"
+    GoTo Finished
+Failed:
+    TestCheck "default.geometry.runtime." & Err.source & ": " & Err.description, False
+Finished:
+    RunDefaultGeometryInputTests = mReport & "TOTAL DEFAULT GEOMETRY INPUT: passed=" & mPassed & "; failed=" & mFailed & vbCrLf
+End Function
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Проверяет реальные рецепты по копиям входных таблиц без изменения пользовательского ввода.
+Public Function RunOptionalOpeningTests() As String
+    On Error GoTo Failed
+    mPassed = 0: mFailed = 0: mReport = ""
+    Dim values As Variant, recipe As ISectionRecipe, definition As CSectionDefinition, model As CSectionModel
+    Dim builder As CSectionBuilder, scenario As Long, i As Long, radius As Double, x As Double, y As Double
+    Dim dx As Double, dy As Double, ray As Double, expected As Long, j As Long
+    Dim found As Boolean, region As CConcreteRegion, query As CSectionGeometryQuery
+    Dim requiredRow As Variant, inputReader As CSectionInputReader
+    Set recipe = New CSectionRecipeCircle
+    For scenario = 0 To 3
+        values = TestCircleValues()
+        If scenario = 1 Then
+            TestPut values, "General", "Xo", "val", 100#: TestPut values, "General", "Yo", "val", -60#
+        ElseIf scenario = 2 Then
+            TestPut values, "General", "Do", "val", 100#: TestPut values, "General", "Xo", "val", 250#
+        ElseIf scenario = 3 Then
+            TestPut values, "General", "Do", "val", 0#
+            TestPut values, "General", "Xo", "val", CVErr(xlErrValue): TestPut values, "General", "Yo", "val", "bad"
+            TestPut values, "Main", "OpeningCircle", "as", "bad": TestPut values, "Main", "OpeningCircle", "d", "bad"
+        End If
+        Set definition = TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values)
+        Set builder = New CSectionBuilder: Set model = TestBuild(definition, builder)
+        Set region = definition.ConcreteDomain: Set query = New CSectionGeometryQuery
+        TestCheck "circle.loops." & scenario, region.loopCount = IIf(scenario = 3, 1, 2)
+        If scenario = 3 Then
+            TestNear "solid.area", region.area, GEOM_PI * 500# ^ 2
+            TestCheck "solid.bars", model.rebarCount = 8
+            TestCheck "solid.no.hole.dimension", TestAnnotation(model, "DIM_CIRCLE_DO") = 0
+            TestCheck "solid.no.hole.label", TestAnnotation(model, "REBAR_Opening.Circle") = 0
+        Else
+            radius = 150#: x = 0#: y = 0#
+            If scenario = 1 Then x = 100#: y = -60#
+            If scenario = 2 Then radius = 50#: x = 250#
+            TestNear "circle.area." & scenario, region.area, GEOM_PI * (500# ^ 2 - radius ^ 2)
+            TestCheck "circle.void." & scenario, Not query.ContainsPoint(region, x, y)
+            expected = 0
+            For i = 1 To 8
+                dx = 450# * Sin((i - 1) * GEOM_PI / 4#) - x
+                dy = 450# * Cos((i - 1) * GEOM_PI / 4#) - y
+                ray = Sqr(dx ^ 2 + dy ^ 2)
+                dx = x + (radius + 40#) * dx / ray: dy = y + (radius + 40#) * dy / ray ' Независимая аналитическая точка на радиусе отверстия, без вызова RayHit.
+                expected = expected + 1: found = False
+                For j = 1 To builder.rebars.count
+                    If builder.rebars.BarAnnotationGroupName(j) = "Opening.Circle" Then
+                        If Abs(builder.rebars.x(j) - dx) < 0.000001 And Abs(builder.rebars.y(j) - dy) < 0.000001 Then found = True
+                    End If
+                Next j
+                TestCheck "circle.projection.to.hole." & scenario & "." & i & "; x=" & dx & "; y=" & dy, found
+            Next i
+            TestCheck "circle.projected.count." & scenario, model.rebarCount = 8 + expected
+            If scenario = 2 Then TestCheck "circle.offset.all.rays.hit", builder.rules.SkippedProjections = 0 And expected = 8
+            i = TestAnnotation(model, "DIM_CIRCLE_DO")
+            TestCheck "circle.dimension.exists." & scenario, i > 0
+            If i > 0 Then
+                TestNear "circle.dimension.value." & scenario, model.annotations.value(i), 2# * radius
+                TestNear "circle.dimension.right." & scenario, model.annotations.startX(i), 500#
+                TestNear "circle.dimension.bottom." & scenario, model.annotations.startY(i), y - radius
+                TestCheck "circle.dimension.direction." & scenario, model.annotations.normalX(i) = 1#
+            End If
+            i = TestAnnotation(model, "REBAR_Opening.Circle")
+            TestCheck "circle.label.exists." & scenario, i > 0
+            If i > 0 Then TestCheck "circle.label.into.opening." & scenario, model.annotations.normalY(i) = -1#
+        End If
+    Next scenario
+    values = TestCircleValues(): TestPut values, "General", "Do", "val", -1#
+    TestCheck "circle.negative.rejected", TestRejected(recipe, "rngCircleGeometry", values, "Do")
+    values = TestCircleValues(): TestPut values, "General", "Do", "val", 1100#
+    TestCheck "circle.oversized.rejected", TestRejected(recipe, "rngCircleGeometry", values)
+    values = TestCircleValues(): TestPut values, "General", "Xo", "val", 350#
+    TestCheck "circle.tangent.rejected", TestRejected(recipe, "rngCircleGeometry", values)
+    values = TestCircleValues(): TestPut values, "General", "Xo", "val", 400#
+    TestCheck "circle.intersection.rejected", TestRejected(recipe, "rngCircleGeometry", values)
+    values = TestCircleValues(): TestPut values, "Main", "OpeningCircle", "d", 0#: TestPut values, "Main", "OpeningCircle", "as", "bad"
+    Set definition = TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values)
+    Set builder = New CSectionBuilder: Set model = TestBuild(definition, builder)
+    TestCheck "circle.no.inner.row", model.rebarCount = 8 And TestAnnotation(model, "REBAR_Opening.Circle") = 0
+    For Each requiredRow In Array(Array("General", "Xo"), Array("General", "Yo"), Array("Main", "OpeningCircle"), Array("Extra", "OpeningCircle"))
+        values = TestCircleValues(): TestPut values, "General", "Do", "val", 0#
+        Set inputReader = TestFixtureInput(values)
+        values(inputReader.rowIndex(CStr(requiredRow(0)), CStr(requiredRow(1))), 1) = "Removed"
+        TestCheck "circle.disabled.required.row." & CStr(requiredRow(0)) & "." & CStr(requiredRow(1)), TestRejected(recipe, "rngCircleGeometry", values, CStr(requiredRow(1)))
+    Next requiredRow
+    TestCheck "point.zero.direction.rejected", TestPointProjectionRejected(False)
+    TestCheck "point.normal.conflict.rejected", TestPointProjectionRejected(True)
+    TestCircleExtra
+    TestHollowDisabled
+    GoTo Finished
+Failed:
+    TestCheck "unexpected " & Err.source & ": " & Err.description, False
+Finished:
+    RunOptionalOpeningTests = mReport & "TOTAL OPTIONAL OPENINGS: passed=" & mPassed & "; failed=" & mFailed & vbCrLf
+End Function
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Ноль любого размера отключает все поля отверстия, сохраняя наружную обработку углов.
+Private Sub TestHollowDisabled()
+    Dim values As Variant, recipe As ISectionRecipe, definition As CSectionDefinition, scenario As Long, corner As Variant
+    Dim key As Variant, builder As CSectionBuilder, model As CSectionModel, expectedArea As Double
+    Set recipe = New CSectionRecipeHollowRectangle
+    For Each corner In Array("Скругление", "Фаска")
+        For scenario = 0 To 4
+            values = TestFixtureRecipeValues("rngHollowRectangleGeometry")
+            TestPut values, "General", "H", "val", 800#: TestPut values, "General", "B", "val", 600#
+            TestPut values, "General", "R", "val", 50#: TestPut values, "General", "CornerMode", "val", corner
+            TestPut values, "General", "Ho", "val", IIf(scenario = 1, "bad", 0#)
+            TestPut values, "General", "Bo", "val", IIf(scenario = 0, "bad", 0#)
+            If scenario = 3 Then TestPut values, "General", "Ho", "val", CVErr(xlErrValue)
+            If scenario = 4 Then TestPut values, "General", "Bo", "val", CVErr(xlErrValue)
+            For Each key In Array("Ro", "Xo", "Yo"): TestPut values, "General", CStr(key), "val", CVErr(xlErrValue): Next key
+            For Each key In Array("OpeningTop", "OpeningBottom", "OpeningLeft", "OpeningRight")
+                TestPut values, "Main", CStr(key), "as", "bad": TestPut values, "Main", CStr(key), "d", "bad"
+                TestPut values, "Extra", CStr(key), "d2", "bad": TestPut values, "Extra", CStr(key), "d3", CVErr(xlErrValue)
+            Next key
+            For Each key In Array("Top", "Bottom", "Left", "Right")
+                TestPut values, "Main", CStr(key), "as", 50#: TestPut values, "Main", CStr(key), "d", 16#: TestPut values, "Main", CStr(key), "n", 3
+                TestPut values, "Main", CStr(key), "endMode", "IncludeBoth"
+                TestPut values, "Extra", CStr(key), "d2", 0#: TestPut values, "Extra", CStr(key), "d3", 0#
+            Next key
+            Set definition = TestFixtureRecipeDefinition(recipe, "rngHollowRectangleGeometry", values)
+            TestCheck "hollow.one.loop." & corner & scenario, definition.loopCount = 1
+            expectedArea = 600# * 800# - (4# - GEOM_PI) * 50# ^ 2
+            If corner = "Фаска" Then expectedArea = 600# * 800# - 2# * 50# ^ 2
+            TestNear "hollow.solid.area." & corner & scenario, definition.ConcreteDomain.area, expectedArea
+            Set builder = New CSectionBuilder: Set model = TestBuild(definition, builder)
+            TestCheck "hollow.outer.bars." & corner & scenario, model.rebarCount > 0
+            TestCheck "hollow.no.dimensions." & corner & scenario, TestAnnotation(model, "DIM_H_OPENING") = 0 And TestAnnotation(model, "DIM_B_OPENING") = 0
+        Next scenario
+    Next corner
+End Sub
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Проверяет обе привязки и оба положения внутренних дополнительных рядов.
+Private Sub TestCircleExtra()
+    Dim values As Variant, definition As CSectionDefinition, recipe As ISectionRecipe, builder As CSectionBuilder, model As CSectionModel
+    Dim binding As Variant, location As Variant, i As Long, count As Long, owner As Long, radius As Double, expected As Long
+    Set recipe = New CSectionRecipeCircle
+    Dim options As CRebarRuleOptions, cloned As CRebarRuleOptions
+    Set options = New CRebarRuleOptions: options.ProjectTowardPoint = True
+    options.ProjectionPointX = 100#: options.ProjectionPointY = -60#
+    Set cloned = options.clone
+    TestCheck "point.options.clone", cloned.ProjectTowardPoint And cloned.ProjectionPointX = 100# And cloned.ProjectionPointY = -60#
+    For Each binding In Array("EachBar", "EverySecondBar")
+        For Each location In Array("Stacked", "SideBySide")
+            values = TestCircleValues()
+            TestPut values, "Extra", "OpeningCircle", "d2", 12#: TestPut values, "Extra", "OpeningCircle", "d3", 10#
+            TestPut values, "Extra", "OpeningCircle", "bind2", binding: TestPut values, "Extra", "OpeningCircle", "bind3", "EachBar"
+            TestPut values, "Extra", "OpeningCircle", "pos2", location: TestPut values, "Extra", "OpeningCircle", "pos3", "Stacked"
+            Set definition = TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values)
+            Set builder = New CSectionBuilder: Set model = TestBuild(definition, builder)
+            expected = IIf(binding = "EverySecondBar", 4, 8): count = 0
+            For i = 1 To builder.rules.PositionCount
+                If builder.rules.PositionRuleID(i) = "Opening.Circle.Row2" Then
+                    count = count + 1: owner = builder.rules.PositionPhysicalOwner(i)
+                    radius = Sqr(builder.rebars.x(owner) ^ 2 + builder.rebars.y(owner) ^ 2)
+                    TestCheck "circle.extra.in.concrete." & binding & location & i, radius > 190# And radius < 450#
+                    TestNear "circle.extra.diameter." & binding & location & i, builder.rebars.diameter(owner), 12#
+                End If
+            Next i
+            TestCheck "circle.extra.binding." & binding & location, count = expected And model.rebarCount = 24 + expected
+            TestCheck "circle.extra.label." & binding & location, InStr(model.annotations.text(TestAnnotation(model, "REBAR_Opening.Circle")), CStr(expected) & ChrW$(216) & "12") > 0
+        Next location
+    Next binding
+End Sub
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Проверяет нулевой луч и противоречивый выбор точки вместе с местной нормалью общего правила.
+Private Function TestPointProjectionRejected(ByVal conflict As Boolean) As Boolean
+    On Error GoTo Rejected
+    Dim facade As CSectionDefinitionBuilder, path As CGeometryPath, options As CRebarRuleOptions
+    Dim definition As CSectionDefinition, builder As CSectionBuilder, model As CSectionModel
+    Set facade = New CSectionDefinitionBuilder: facade.Initialize "PointProjectionTest"
+    Set path = facade.CirclePath("Outer", 0#, 0#, 500#): facade.outer "OUTER", path.id
+    Set path = facade.ArcPath("Source", 0#, 0#, 100#, GEOM_PI / 2#, -2# * GEOM_PI)
+    Set options = New CRebarRuleOptions: options.EndMode = IncludeStart
+    facade.RebarByCount "Main", path.id, 4, 10#, options
+    Set path = facade.CirclePath("Target", 0#, 100#, 20#)
+    Set options = New CRebarRuleOptions: options.ProjectTowardPoint = True: options.ProjectionPointY = 100#
+    If conflict Then options.SourceNormalSign = 1#
+    facade.RebarProjected "Projection", path.id, "Main", 10#, options
+    Set definition = facade.Finish: Set builder = New CSectionBuilder: Set model = TestBuild(definition, builder)
+    Exit Function
+Rejected:
+    If conflict Then
+        TestPointProjectionRejected = InStr(Err.description, "SourceNormalSign") > 0
+    Else
+        TestPointProjectionRejected = InStr(Err.description, "направление луча не определено") > 0
+    End If
+End Function
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Возвращает независимый числовой ввод круга в миллиметрах, с одним наружным и внутренним рядом.
+Private Function TestCircleValues() As Variant
+    Dim values As Variant
+    values = TestFixtureRecipeValues("rngCircleGeometry")
+    TestPut values, "General", "D", "val", 1000#: TestPut values, "General", "Do", "val", 300#
+    TestPut values, "General", "Xo", "val", 0#: TestPut values, "General", "Yo", "val", 0#
+    TestPut values, "Main", "Circle", "as", 50#: TestPut values, "Main", "Circle", "d", 20#: TestPut values, "Main", "Circle", "n", 8
+    TestPut values, "Main", "Circle", "endMode", "IncludeStart"
+    TestPut values, "Main", "OpeningCircle", "as", 40#: TestPut values, "Main", "OpeningCircle", "d", 16#
+    TestPut values, "Extra", "Circle", "d2", 0#: TestPut values, "Extra", "Circle", "d3", 0#
+    TestPut values, "Extra", "OpeningCircle", "d2", 0#: TestPut values, "Extra", "OpeningCircle", "d3", 0#
+    TestPut values, "Extra", "OpeningCircle", "a2", 0#: TestPut values, "Extra", "OpeningCircle", "a3", 0# ' Примеры дополнительных рядов имеют заданные нулевые базовые смещения.
+    TestCircleValues = values
+End Function
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Меняет одну ячейку копии по структурным ключам, не обращаясь к листу Excel.
+Private Sub TestPut(ByRef values As Variant, ByVal block As String, ByVal row As String, ByVal column As String, ByVal value As Variant)
+    Dim reader As CSectionInputReader: Set reader = TestFixtureInput(values)
+    values(reader.rowIndex(block, row), reader.columnIndex(block, column)) = value
+End Sub
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Строит точные границы ячеек штатным сборщиком.
+Private Function TestBuild(ByVal definition As CSectionDefinition, ByVal builder As CSectionBuilder) As CSectionModel
+    Dim mesh As TSectionMeshOptions
+    mesh.stepX = 100#: mesh.stepY = 100#: mesh.materialID = 1: mesh.cellGeometry = "Contour"
+    Set TestBuild = builder.Build(definition, mesh)
+End Function
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Ищет конкретный размер или подпись, чтобы отсутствие отверстия не скрывалось общим количеством аннотаций.
+Private Function TestAnnotation(ByVal model As CSectionModel, ByVal id As String) As Long
+    Dim i As Long
+    For i = 1 To model.annotations.count
+        If model.annotations.annotationID(i) = id Then TestAnnotation = i: Exit Function
+    Next i
+End Function
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Проверяет отказ настоящего рецепта и, при необходимости, адресный ключ ошибочного поля.
+Private Function TestRejected(ByVal recipe As ISectionRecipe, ByVal name As String, ByRef values As Variant, Optional ByVal key As String = "") As Boolean
+    On Error GoTo Rejected
+    Dim definition As CSectionDefinition: Set definition = TestFixtureRecipeDefinition(recipe, name, values)
+    Exit Function
+Rejected:
+    TestRejected = Len(key) = 0 Or InStr(1, Err.description, key, vbTextCompare) > 0
+End Function
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Записывает один результат проверки без остановки остальных независимых случаев.
+Private Sub TestCheck(ByVal name As String, ByVal valid As Boolean)
+    If valid Then mPassed = mPassed + 1: mReport = mReport & "PASS " & name & vbCrLf Else mFailed = mFailed + 1: mReport = mReport & "FAIL " & name & vbCrLf
+End Sub
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Сравнивает точные геометрические величины с малым абсолютным и относительным допуском.
+Private Sub TestNear(ByVal name As String, ByVal actual As Double, ByVal expected As Double)
+    TestCheck name & "; actual=" & actual & "; expected=" & expected, Abs(actual - expected) <= 0.000001 + 0.000000001 * Abs(expected)
+End Sub
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Проверяет действующие ссылки «Расчета», единицы и восстановление круглого отверстия из Excel и файла.
+Public Function RunOptionalOpeningWorkbookTests() As String
+    On Error GoTo Failed
+    mPassed = 0: mFailed = 0: mReport = ""
+    Dim config As Object, saved As Variant, calc As Object, savedCalc(0 To 6) As Variant, calcFields As Variant, events As Boolean
+    Dim unitName As Variant, settings As CSystemSettingsReader, units As CUnitSystem, factor As Double
+    Dim values As Variant, recipe As ISectionRecipe, definition As CSectionDefinition, builder As CSectionBuilder
+    Dim model As CSectionModel, restored As CSectionModel, properties As CSectionPropertiesCalculator
+    Dim writer As CNDMResultsWriter, snapshot As CCalculationSnapshot, loaded As CCalculationSnapshot, store As CCalculationSnapshotStore
+    Dim key As Variant, column As Variant, inputReader As CSectionInputReader, i As Long, a As Variant, b As Variant
+    Set config = ThisWorkbook.Worksheets("Config").UsedRange: saved = TestFixtureSaveInputs(config)
+    Set calc = ThisWorkbook.Worksheets("Расчет")
+    calcFields = Array("E20", "G28", "G29", "G30", "G31", "G40", "H40")
+    For i = 0 To 6: savedCalc(i) = calc.range(CStr(calcFields(i))).formula: Next i
+    events = Application.EnableEvents: Application.EnableEvents = False
+    calc.range("E20").value2 = "Circle"
+    calc.range("G28").value2 = 1000#: calc.range("G29").value2 = 300#
+    calc.range("G30").value2 = 100#: calc.range("G31").value2 = -60#
+    calc.range("G40").value2 = 40#: calc.range("H40").value2 = 16#
+    Application.Calculate
+    TestCheck "workbook.calc.Do", calc.range("B29").value2 = "Do"
+    TestCheck "workbook.calc.Xo", calc.range("B30").value2 = "Xo"
+    TestCheck "workbook.calc.Yo", calc.range("B31").value2 = "Yo"
+    TestCheck "workbook.calc.inner.main", calc.range("B40").value2 = "OpeningCircle"
+    TestCheck "workbook.calc.inner.extra", calc.range("B52").value2 = "OpeningCircle"
+    Set inputReader = TestFixtureInput(ThisWorkbook.names("rngCircleGeometry").RefersToRange.value2)
+    TestNear "workbook.link.Do", inputReader.number("General", "Do"), 300#
+    TestNear "workbook.link.Xo", inputReader.number("General", "Xo"), 100#
+    TestNear "workbook.link.Yo", inputReader.number("General", "Yo"), -60#
+    TestNear "workbook.link.inner.as", inputReader.number("Main", "OpeningCircle", "as"), 40#
+    TestNear "workbook.link.inner.d", inputReader.number("Main", "OpeningCircle", "d"), 16#
+    Set recipe = New CSectionRecipeCircle
+    For Each unitName In Array("mm", "cm", "m")
+        ThisWorkbook.names("rngUnitSettings").RefersToRange.cells(2, 2).value2 = unitName
+        ThisWorkbook.names("rngUnitSettings").RefersToRange.cells(2, 3).value2 = unitName
+        Set settings = New CSystemSettingsReader: settings.LoadFromWorkbook ThisWorkbook
+        Set units = New CUnitSystem: units.LoadFromSettings settings: factor = units.InputLengthToInternal(1#)
+        values = TestCircleValues(): TestPut values, "General", "Xo", "val", 100#: TestPut values, "General", "Yo", "val", -60#
+        Set inputReader = TestFixtureInput(values)
+        For Each key In Array("D", "Do", "Xo", "Yo")
+            values(inputReader.rowIndex("General", CStr(key)), inputReader.columnIndex("General", "val")) = CDbl(inputReader.number("General", CStr(key))) / factor
+        Next key
+        For Each key In Array("Circle", "OpeningCircle")
+            For Each column In Array("as", "d")
+                values(inputReader.rowIndex("Main", CStr(key)), inputReader.columnIndex("Main", CStr(column))) = inputReader.number("Main", CStr(key), CStr(column)) / factor
+            Next column
+        Next key
+        Set definition = TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values, units)
+        TestNear "units.area." & unitName, definition.ConcreteDomain.area, GEOM_PI * (500# ^ 2 - 150# ^ 2)
+        Set builder = New CSectionBuilder: Set model = TestBuild(definition, builder)
+        Set properties = New CSectionPropertiesCalculator: properties.PrepareSnapshot model
+        Set writer = New CNDMResultsWriter
+        Set snapshot = writer.PrepareGeometryPreviewSnapshot(ThisWorkbook, model, properties, units)
+        TestSetSystem "Results.SnapshotStorage", "Excel"
+        writer.RestoreSnapshotBase ThisWorkbook, snapshot, False
+        Set restored = ReadFormedSectionFromResults(ThisWorkbook, True)
+        TestCheck "excel.roundtrip.bars." & unitName, restored.rebarCount = model.rebarCount
+        i = TestAnnotation(restored, "DIM_CIRCLE_DO")
+        TestCheck "excel.roundtrip.dimension." & unitName, i > 0
+        If i > 0 Then TestNear "excel.roundtrip.Do." & unitName, restored.annotations.value(i), 300#
+        TestSetSystem "Results.SnapshotStorage", "File": TestSetSystem "Results.SnapshotName", "CircleOpeningPreview_" & unitName
+        Set store = New CCalculationSnapshotStore: store.SaveFile ThisWorkbook, snapshot
+        Set loaded = store.LoadFile(ThisWorkbook)
+        For Each key In snapshot.keys
+            a = snapshot.table(CStr(key)): b = loaded.table(CStr(key))
+            TestCheck "file.shape." & unitName & "." & key, UBound(a, 1) = UBound(b, 1) And UBound(a, 2) = UBound(b, 2)
+        Next key
+        writer.RestoreSnapshotBase ThisWorkbook, loaded, False, False
+        Set restored = ReadFormedSectionFromResults(ThisWorkbook, True)
+        TestCheck "file.roundtrip.contours." & unitName, restored.contours.count = model.contours.count
+        TestCheck "file.roundtrip.bars." & unitName, restored.rebarCount = model.rebarCount
+        For i = 1 To model.rebarCount
+            TestNear "file.bar.x." & unitName & i, restored.RebarX(i), model.RebarX(i)
+            TestNear "file.bar.y." & unitName & i, restored.rebarY(i), model.rebarY(i)
+        Next i
+        i = TestAnnotation(restored, "DIM_CIRCLE_DO")
+        TestCheck "file.roundtrip.dimension." & unitName, i > 0
+        If i > 0 Then TestNear "file.roundtrip.Do." & unitName, restored.annotations.value(i), 300#
+    Next unitName
+    GoTo Finished
+Failed:
+    TestCheck "unexpected workbook " & Err.source & ": " & Err.description, False
+Finished:
+    If Not config Is Nothing Then If Not IsEmpty(saved) Then TestFixtureRestoreInputs config, saved
+    If Not calc Is Nothing Then
+        If IsArray(calcFields) Then
+            For i = 0 To 6: calc.range(CStr(calcFields(i))).formula = savedCalc(i): Next i
+        End If
+    End If
+    Application.EnableEvents = events
+    RunOptionalOpeningWorkbookTests = mReport & "TOTAL OPTIONAL OPENING WORKBOOK: passed=" & mPassed & "; failed=" & mFailed & vbCrLf
+End Function
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Меняет только существующий ключ системной таблицы частной книги.
+Private Sub TestSetSystem(ByVal key As String, ByVal value As Variant)
+    Dim table As Object, i As Long: Set table = ThisWorkbook.names("rngSystemSettings").RefersToRange
+    For i = 2 To table.rows.count
+        If table.cells(i, 1).value2 = key Then table.cells(i, 2).value2 = value: Exit Sub
+    Next i
+    Err.Raise 5, "modTestOptionalOpenings", "Не найден тестовый ключ " & key
+End Sub
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Сохраняет настоящую Excel-схему с эксцентрическим отверстием и проецируемой арматурой.
+Public Function TestOptionalOpeningPreview(ByVal directory As String) As String
+    Dim values As Variant, recipe As ISectionRecipe, definition As CSectionDefinition, builder As CSectionBuilder, model As CSectionModel
+    values = TestCircleValues(): TestPut values, "General", "Xo", "val", 100#: TestPut values, "General", "Yo", "val", -60#
+    TestPut values, "Extra", "OpeningCircle", "d2", 12#: TestPut values, "Extra", "OpeningCircle", "pos2", "Stacked"
+    TestPut values, "Extra", "OpeningCircle", "bind2", "EachBar"
+    Set recipe = New CSectionRecipeCircle: Set definition = TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values)
+    Set builder = New CSectionBuilder: Set model = TestBuild(definition, builder)
+    TestOptionalOpeningPreview = modTestShapeArchitecture.TestPreparedPreviewSnapshot("CircleOpening", model, directory)
+End Function
+
+====================================================================================================
 COMPONENT: modTestPerformance
 TYPE: 1
-LINES: 1323
+LINES: 1324
 ====================================================================================================
 Option Explicit
 
@@ -120702,6 +121286,7 @@ Public Sub TestConfigurePerformanceFixture(ByVal family As String, ByVal count A
     If shape <> "Saved" Then
         TestPerformanceSetting "Geometry.Source", "Generated"
         TestPerformanceSetting "Geometry.Type", shape
+        If shape = "Circle" Then TestFixtureInputCell(ThisWorkbook.names("rngCircleGeometry").RefersToRange, "General", "Do").value2 = 0# ' Пакеты Circle используют сплошной круг.
     End If
     Dim capacity As Boolean, crack As Boolean, stability As Boolean
     capacity = InStr(family, "CAPACITY") > 0 Or family = "MIXED"
@@ -121533,7 +122118,7 @@ End Function
 ====================================================================================================
 COMPONENT: modTestPlotConfig
 TYPE: 1
-LINES: 3056
+LINES: 3057
 ====================================================================================================
 Option Explicit
 
@@ -122474,6 +123059,7 @@ Private Sub TestAudit03AutoPlotContracts(ByRef stats As TUiTestStats)
     TestAudit03SetPlotSetting table, "General.ExecutionReportEnabled", "No"
     TestAudit03SetPlotSetting table, "Geometry.Source", "Generated"
     TestAudit03SetPlotSetting table, "Geometry.Type", "Circle"
+    TestFixtureInputCell(fixture.names("rngCircleGeometry").RefersToRange, "General", "Do").value2 = 0# ' Контроль устойчивости выполняется на сплошном круге.
     TestAudit03SetPlotSetting table, "Geometry.Source", "Generated": TestAudit03SetPlotSetting table, "Geometry.Type", "Circle" ' Выполняем действительный stability-only запуск без НДС-состояний.
     TestAudit03SetPlotSetting table, "Mesh.StepMode", "User"
     TestAudit03SetPlotSetting table, "Mesh.StepX", "100": TestAudit03SetPlotSetting table, "Mesh.StepY", "100"
@@ -128259,7 +128845,7 @@ End Sub
 ====================================================================================================
 COMPONENT: modTestRecipeSetbacks
 TYPE: 1
-LINES: 1154
+LINES: 1156
 ====================================================================================================
 Option Explicit
 
@@ -128953,6 +129539,7 @@ Private Sub TestCircleSingleEndModes()
     expectedY = Array(-100# / Sqr(2#), -100# / Sqr(2#), 100#, 0#, 100#)
     For mode = 0 To 4
         values = TestFixtureRecipeValues("rngCircleGeometry")
+        TestFixtureSetInput values, "General", "Do", "val", 0# ' Проверяется сплошной круг с концевыми отступами.
         TestFixtureSetInput values, "General", "D", "val", 300#
         TestFixtureSetInput values, "Main", "Circle", "as", 50#
         TestFixtureSetInput values, "Main", "Circle", "d", 20#
@@ -129075,6 +129662,7 @@ End Sub
 Private Function TestCircleClosedValues(ByVal mode As String, ByVal count As Long) As Variant
     Dim values As Variant
     values = TestFixtureRecipeValues("rngCircleGeometry")
+    TestFixtureSetInput values, "General", "Do", "val", 0# ' Проверяется сплошной круг с концевыми отступами.
     TestFixtureSetInput values, "General", "D", "val", 300#
     TestFixtureSetInput values, "Main", "Circle", "as", 50#
     TestFixtureSetInput values, "Main", "Circle", "d", 20#
@@ -134738,7 +135326,7 @@ End Function
 ====================================================================================================
 COMPONENT: modTestShapeArchitecture
 TYPE: 1
-LINES: 851
+LINES: 853
 ====================================================================================================
 Option Explicit
 
@@ -134920,6 +135508,8 @@ Public Sub TestConfigureShapeFixture(ByVal fixture As String)
         Case "Circle"
             shapeName = "Circle"
             TestFixtureResetReinforcement shapeName
+            Set table = ThisWorkbook.names("rngCircleGeometry").RefersToRange
+            TestFixtureInputCell(table, "General", "Do").value2 = 0#
             TestSetSetting "Circle.Diameter", 600# / factor
             TestSetSetting "Rebar.AxisDistance", 40# / factor
             TestSetSetting "Rebar.Count", 12: TestSetSetting "Rebar.Diameter", 20# / factor
@@ -138550,7 +139140,7 @@ End Function
 ====================================================================================================
 COMPONENT: modTestWorkbookInterface
 TYPE: 1
-LINES: 10101
+LINES: 10102
 ====================================================================================================
 Option Explicit
 
@@ -142293,6 +142883,7 @@ End Function
 ' Готовит круговой SLS fixture через реальные ячейки Config и одну строку LC.
 ' Единицы/знаки приведены к внутренним; вызывающий тест работает на отдельной книге.
 Private Sub TestPrepareCircleInput()
+    TestFixtureInputCell(ThisWorkbook.names("rngCircleGeometry").RefersToRange, "General", "Do").value2 = 0# ' Этот UI-пример использует сплошной круг.
     TestSetSystemSetting "Units.Force.Input", "N"
     TestSetSystemSetting "Units.Moment.Input", "N*mm"
     TestSetSystemSetting "Units.Length.Input", "mm"

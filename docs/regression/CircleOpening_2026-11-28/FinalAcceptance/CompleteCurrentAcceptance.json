@@ -1,0 +1,17 @@
+{
+  "Status": "PASS",
+  "SourceSHA256": "C9D74C4AA15AC97384454121C917BCB07A31D52E4634CAFCD5254051E72AC605",
+  "CoreSuites": 202,
+  "CorePassedAssertions": 906558,
+  "FocusedSingleCases": 122,
+  "FocusedPassedAssertions": 14018,
+  "IndependentIntegrals": 563,
+  "IndependentlyReviewedNumFailStates": 7,
+  "SameWorkbookBytes": true,
+  "SingleInvocation": true,
+  "CoreDirectory": "C:\\Users\\avidzba\\Desktop\\программы\\В_РАБОТЕ!\\RC_Section_NDM\\docs\\regression\\CircleOpening_2026-11-28_Full_Run02",
+  "FocusedDirectory": "C:\\Users\\avidzba\\Desktop\\программы\\В_РАБОТЕ!\\RC_Section_NDM\\docs\\regression\\CircleOpening_2026-11-28_Full_Run02\\Focused",
+  "FocusedRunSHA256": "EBA66D00EBDB98D8C425560017014E8269B3288BC6AE77A449743C4A0E602144",
+  "IndependentSHA256": "9E8DA7C1CD77094079242CFF5E9C92696C063E669A3EB4DCE5350A8BB9FB496F",
+  "Meaning": "All current acceptance groups use exactly the same production workbook; invocation is recorded above."
+}

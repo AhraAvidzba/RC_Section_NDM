@@ -1,0 +1,31 @@
+{
+  "Status": "PASS_SCOPE_REVIEW_ONLY",
+  "GlobalAcceptance": false,
+  "ReviewedUTC": "2026-11-29T00:10:19.9739016+00:00",
+  "TestedCommit": "81514201c0b2db4bb0ef84bebb43ccc07a93610f",
+  "LocalTrackingMain": "d227d0df5332c80e0557cf0f8ad224be67262db9",
+  "TrackingMainAncestor": true,
+  "RemoteFetchStillRequired": true,
+  "Commits": [
+    "81514201c0b2db4bb0ef84bebb43ccc07a93610f Validate circle input keys and complete solid-circle acceptance fixtures",
+    "af388bfe7948618a69f3a4489851bb02f57e0c35 Fix canonical input field fills and circle captions",
+    "bed2a2506b4a5f0646407021c40a41d36996754f Support offset circular openings and optional rectangular openings"
+  ],
+  "RuntimeSourceFiles": [
+    "src/Common/modSectionRecipeApiGuide.bas",
+    "src/Common/modSectionRecipeTypes.bas",
+    "src/Geometry/CSectionRecipeCircle.cls",
+    "src/Geometry/CSectionRecipeHollowRectangle.cls",
+    "src/Section/CRebarRuleExecutor.cls",
+    "src/Section/CRebarRuleOptions.cls",
+    "src/Section/CSectionDefinitionBuilder.cls",
+    "src/Section/CSectionInputReader.cls",
+    "src/Section/CSectionInputTable.cls"
+  ],
+  "OnlyExistingRuntimeComponents": true,
+  "ProtectedNormativeDirectoriesUnchanged": true,
+  "SolverCrackStabilityTorsionSourcesUnchanged": true,
+  "WorkingSourceTestsBuilderUnchangedSinceCommit": true,
+  "ExperimentalMTLIIncluded": false,
+  "Evidence": "All nine runtime-source paths belong to circle/opening input, common rebar projection options/executor or their API guide; no added runtime class/module"
+}
