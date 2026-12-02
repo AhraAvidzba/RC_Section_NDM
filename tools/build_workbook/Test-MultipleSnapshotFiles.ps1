@@ -113,7 +113,7 @@ try {
         Write-Output ('CALCULATED: '+$definition.Name+'; combinations='+$definition.Count)
     }
     # Имя выбирает пользователь; остальные входы намеренно относятся к другой задаче.
-    Test-SetSnapshotInput 'Geometry.Type' 'Circle'
+    Test-SetSnapshotInput 'Geometry.Type' 'HollowCircle'
     Test-SetSnapshotInput 'Solver.MaxIterations' 'not_a_number'
     $loads=$book.Names.Item('rngLoadCombinations').RefersToRange
     $loads.Cells.Item(2,1).Value2='CURRENT_INPUT_ONLY';$loads.Cells.Item(2,2).Value2=777.125

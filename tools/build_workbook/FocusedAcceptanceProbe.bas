@@ -202,7 +202,7 @@ End Function
 Private Sub TestFocusedSelectGeometry(ByVal shapeName As String)
     Select Case shapeName
         Case "SavedWorkbook": TestSetSystemSetting "Geometry.Source", "AutoCAD"
-        Case "Rectangles", "Circle", "PointedSection", "HollowRectangle"
+        Case "Rectangles", "HollowCircle", "PointedSection", "HollowRectangle"
             TestSetSystemSetting "Geometry.Source", "Generated"
             TestSetSystemSetting "Geometry.Type", shapeName
             TestSetSystemSetting "Mesh.CellGeometry", "Contour"
@@ -223,7 +223,7 @@ Private Sub TestFocusedSetGeometryDimensions(ByVal shapeName As String)
     factor = units.InputLengthToInternal(1#)
     Set table = ThisWorkbook.Names.Item("rng" & shapeName & "Geometry").RefersToRange
     Select Case shapeName
-        Case "Circle"
+        Case "HollowCircle"
             geometryKeys = Array("D", "Do") ' Контрольная Circle-геометрия сплошная.
             lengthsMM = Array(300#, 0#)
         Case "Rectangles"
@@ -239,7 +239,7 @@ Private Sub TestFocusedSetGeometryDimensions(ByVal shapeName As String)
     For i = LBound(geometryKeys) To UBound(geometryKeys)
         TestFixtureInputCell(table, "General", CStr(geometryKeys(i))).Value2 = CDbl(lengthsMM(i)) / factor
     Next i
-    If shapeName <> "Circle" Then TestFixtureInputCell(table, "General", "CornerMode").Value2 = "Скругление"
+    If shapeName <> "HollowCircle" Then TestFixtureInputCell(table, "General", "CornerMode").Value2 = "Скругление"
 End Sub
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
 ' Отбирает нормированные нагрузки по устойчивым именам, отдельно задаёт шесть LoadPath и проверяет полноту группы.

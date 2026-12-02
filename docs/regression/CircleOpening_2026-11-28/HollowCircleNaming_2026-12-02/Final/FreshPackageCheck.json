@@ -1,0 +1,24 @@
+{
+  "Status": "PASS",
+  "WorkbookSHA256": "2F1A7A89B0AF99508DBA8AD22E8190DCF5BC518D5E9D82C9445F9A764401FE7E",
+  "Checks": {
+    "CanonicalRange": true,
+    "NoCircleRangeAlias": true,
+    "SectionCaption": true,
+    "RoutingType": true,
+    "RoutingRange": true,
+    "TypeLists": true,
+    "HelpCaption": true,
+    "HelpType": true,
+    "GuideClass": true,
+    "NoOldHelpType": true,
+    "NoOldRangeReferences": true,
+    "ShortDashes": true,
+    "NoOldPictureName.xl/drawings/drawing4.xml": true,
+    "NoOldPictureName.xl/drawings/drawing1.xml": true,
+    "NoOldPictureName.xl/drawings/drawing2.xml": true,
+    "NoOldPictureName.xl/drawings/drawing3.xml": true,
+    "ExactNewImage": true
+  },
+  "CellChanges": []
+}

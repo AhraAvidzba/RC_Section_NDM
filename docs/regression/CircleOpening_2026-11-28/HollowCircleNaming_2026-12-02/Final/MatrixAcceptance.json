@@ -1,0 +1,22 @@
+﻿[
+    {
+        "Version":  "Baseline",
+        "Macro":  "modTestSectionRecipes.RunWorkbookRecipeInputTests",
+        "Passed":  true
+    },
+    {
+        "Version":  "Baseline",
+        "Macro":  "modTestSectionRecipes.TestDumpCircleRecipeMatrix",
+        "Passed":  true
+    },
+    {
+        "Version":  "Candidate",
+        "Macro":  "modTestSectionRecipes.RunWorkbookRecipeInputTests",
+        "Passed":  true
+    },
+    {
+        "Version":  "Candidate",
+        "Macro":  "modTestSectionRecipes.TestDumpCircleRecipeMatrix",
+        "Passed":  true
+    }
+]

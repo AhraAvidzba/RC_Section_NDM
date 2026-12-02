@@ -1,10 +1,10 @@
 {
   "schema": 3,
   "title": "Добавление нового типа сечения",
-  "bodySHA256": "cd2702074b86bc8989b464f1191d0d4f0a06a5f639313b4ca2c055b382c29124",
+  "bodySHA256": "068b9256989be9559f3286c9dc11d9ac58342e9e2e87f938dfda63fb77ac08d8",
   "sourceHashes": {
-    "docs/geometry_refactor/ADDING_SECTION_TYPE.md": "581221db2684fff35a29bc7cefdef15a83526770b284379db1a51e4137234729",
-    "src/Common/modSectionRecipeApiGuide.bas": "66948ba53106acf9316f7fc4391be7360e93931bd675821259e8184899e09c8b"
+    "docs/geometry_refactor/ADDING_SECTION_TYPE.md": "e87ff6242d183ab37a4e695e161ff898c4390e5c30bf0776990c64d106fc1371",
+    "src/Common/modSectionRecipeApiGuide.bas": "ce948762db7248f8e020e4a8b283450d1e86f845c4f922b1f8dd9590e5591aa6"
   },
   "rows": [
     {
@@ -32,7 +32,7 @@
       "line": 4
     },
     {
-      "text": "Откройте редактор VBA сочетанием Alt+F11, затем окно проекта сочетанием Ctrl+R. В папке Modules найдите modSectionRecipeApiGuide и блок «МИНИМАЛЬНЫЙ ПРИМЕР». Там приведён целый класс простого сечения, который удобно взять за основу. Штатные классы CSectionRecipeCircle и CSectionRecipeHollowRectangle показывают более сложные варианты.",
+      "text": "Откройте редактор VBA сочетанием Alt+F11, затем окно проекта сочетанием Ctrl+R. В папке Modules найдите modSectionRecipeApiGuide и блок «МИНИМАЛЬНЫЙ ПРИМЕР». Там приведён целый класс простого сечения, который удобно взять за основу. Штатные классы CSectionRecipeHollowCircle и CSectionRecipeHollowRectangle показывают более сложные варианты.",
       "style": "paragraph",
       "source": "ADDING_SECTION_TYPE.md",
       "line": 5

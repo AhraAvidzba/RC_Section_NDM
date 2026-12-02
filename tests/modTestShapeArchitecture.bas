@@ -133,7 +133,7 @@ Private Function TestInputSnapshot(ByVal fixture As String) As String
     Dim name As Variant, table As Object, values As Variant, formulas As Variant, i As Long, j As Long
     Dim lines() As String, count As Long, capacity As Long
     For Each name In Array("rngSystemSettings", "rngUnitSettings", "rngSignConventionSettings", _
-            "rngConcreteMaterialParameters", "rngSteelMaterialParameters", "rngCircleGeometry", _
+            "rngConcreteMaterialParameters", "rngSteelMaterialParameters", "rngHollowCircleGeometry", _
             "rngRectanglesGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry", "rngCalculationProfiles")
         Set table = ThisWorkbook.Names(CStr(name)).RefersToRange
         values = table.Value2: formulas = table.Formula
@@ -177,9 +177,9 @@ Public Sub TestConfigureShapeFixture(ByVal fixture As String)
     TestSetSetting "Mesh.BoundarySubdivisions", 2
     Select Case fixture
         Case "Circle"
-            shapeName = "Circle"
+            shapeName = "HollowCircle"
             TestFixtureResetReinforcement shapeName
-            Set table = ThisWorkbook.Names("rngCircleGeometry").RefersToRange
+            Set table = ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange
             TestFixtureInputCell(table, "General", "Do").Value2 = 0#
             TestSetSetting "Circle.Diameter", 600# / factor
             TestSetSetting "Rebar.AxisDistance", 40# / factor
@@ -209,7 +209,7 @@ Public Sub TestConfigureShapeFixture(ByVal fixture As String)
             TestFixtureInputCell(table, "Detail", "Yo", "val").Value2 = IIf(fixture = "HollowOffset", 50#, 0#) / factor
     End Select
     TestSetSetting "Geometry.Type", shapeName
-    If shapeName <> "Circle" Then TestFixtureResetReinforcement shapeName
+    If shapeName <> "HollowCircle" Then TestFixtureResetReinforcement shapeName
     ThisWorkbook.Worksheets("Config").Calculate
 End Sub
 
@@ -843,7 +843,7 @@ Private Sub TestSetSetting(ByVal key As String, ByVal value As Variant)
         Dim circleCell As Object
         Set circleCell = TestFixtureCircleFieldCell(ThisWorkbook, key): circleCell.Value2 = value: Exit Sub
     End If
-    For Each name In Array("rngSystemSettings", "rngCircleGeometry")
+    For Each name In Array("rngSystemSettings", "rngHollowCircleGeometry")
         Set table = ThisWorkbook.Names(CStr(name)).RefersToRange
         For i = 2 To table.Rows.Count
             If CStr(table.Cells(i, 1).Value2) = key Then table.Cells(i, 2).Value2 = value: Exit Sub

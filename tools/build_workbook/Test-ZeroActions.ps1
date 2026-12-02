@@ -47,7 +47,7 @@ try{
  foreach($item in @(@('General.NonCriticalMessagesEnabled','No'),@('General.ExecutionReportEnabled','No'),@('Plot.Enabled','No'),@('General.ReformatResultsEnabled','No'),@('Results.SnapshotName','ZeroActions'),@('Calculation.ZeroAxialForcePerDepth','0.001'),@('Calculation.ZeroMomentPerDepth','0.001'),@('Load.ReferenceOffsetX','0'),@('Load.ReferenceOffsetY','0'))){Test-ZeroSetting $item[0] $item[1]}
  foreach($item in @(@('Force','tf'),@('Moment','tf*m'),@('Length','mm'))){Test-ZeroSetting $item[0] $item[1] 'rngUnitSettings'}
  foreach($item in @(@('Torsion.HoopAxisOffset',20),@('Torsion.HoopDiameter',8),@('Torsion.HoopSpacing',100),@('Torsion.BarBand',100),@('Torsion.StrutAngle',45),@('Torsion.Rs',350),@('Torsion.Rsw',300),@('Torsion.StateType','StrengthState'),@('Torsion.ConcreteMethod','None'))){Test-ZeroSetting $item[0] $item[1] 'rngTorsionSettings'}
- $circle=$book.Names.Item('rngCircleGeometry').RefersToRange
+ $circle=$book.Names.Item('rngHollowCircleGeometry').RefersToRange
  for($row=1;$row -le $circle.Rows.Count;$row++){if([string]$circle.Cells.Item($row,1).Value2 -ceq 'Circle' -and [string]$circle.Cells.Item($row,2).Value2 -ceq 'По окружности'){$circle.Cells.Item($row,5).Value2='12';break}}
  $loads=$book.Names.Item('rngLoadCombinations').RefersToRange;$torque=$book.Names.Item('rngTorsionCombinations').RefersToRange
  $summary=$book.Names.Item('rngBatchSummary').RefersToRange.Cells.Item(1,1)

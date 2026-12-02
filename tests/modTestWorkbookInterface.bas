@@ -2457,7 +2457,7 @@ Private Sub TestCapacitySearchMethodValidation(ByRef stats As TUiTestStats)
         TestAnySettingValidationHasOptions("Moment", Array("N*mm", "kN*m", "tf*m"))
     TestAssertTrue stats, "ui.validation.sign.n", _
         TestAnySettingValidationHasOptions("+N", Array("Tension", "Compression"))
-    TestSetSystemSetting "Geometry.Type", "Circle"
+    TestSetSystemSetting "Geometry.Type", "HollowCircle"
     TestAssertTrue stats, "ui.validation.circleLoc2row", _
         TestAnySettingValidationHasOptions("Rebar.Loc2row", Array("Stacked", "SideBySide"))
     TestAssertTrue stats, "ui.validation.circleLoc3row", _
@@ -2469,7 +2469,7 @@ Private Sub TestCapacitySearchMethodValidation(ByRef stats As TUiTestStats)
         TestRectanglesExtraValidationHasOptions("H1 - левая", "привязка", 1, Array("EachBar", "EverySecondBar"))
     Dim reader As CSystemSettingsReader
     Set reader = New CSystemSettingsReader
-    TestSetSystemSetting "Geometry.Type", "Circle"
+    TestSetSystemSetting "Geometry.Type", "HollowCircle"
     reader.LoadFromWorkbook ThisWorkbook
     TestAssertTrue stats, "ui.circle.key.rebarDiameter2.recipeOwned", Not reader.HasKey("Rebar.Diameter2")
     TestAssertTrue stats, "ui.circle.key.rebarDiameter3.recipeOwned", Not reader.HasKey("Rebar.Diameter3")
@@ -3075,7 +3075,7 @@ Private Sub TestClearResultsKeepsInputs(ByRef stats As TUiTestStats)
     TestAssertTrue stats, "ui.clear.results.properties", Len(CStr(ThisWorkbook.Names.Item("rngNDMSectionProperties").RefersToRange.Value2)) = 0
     TestAssertTrue stats, "ui.clear.results.annotations", Len(CStr(ThisWorkbook.Names.Item("rngNDMSectionAnnotations").RefersToRange.Value2)) = 0
     TestAssertTrue stats, "ui.clear.results.materialDiagrams", Len(CStr(ThisWorkbook.Names.Item("rngNDMMaterialDiagrams").RefersToRange.Value2)) = 0
-    TestAssertTrue stats, "ui.clear.input", CStr(TestGetSystemSetting("Geometry.Type")) = "Circle"
+    TestAssertTrue stats, "ui.clear.input", CStr(TestGetSystemSetting("Geometry.Type")) = "HollowCircle"
 End Sub
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
@@ -3351,19 +3351,19 @@ Private Function TestSettingsRangeSearchOrder() As Variant
     Dim geometryType As String
     geometryType = TestSystemGeometryType()
     If StrComp(geometryType, "Rectangles", vbTextCompare) = 0 Then
-        TestSettingsRangeSearchOrder = Array("rngUnitSettings", "rngSignConventionSettings", "rngSystemSettings", "rngConcreteMaterialParameters", "rngSteelMaterialParameters", "rngCalculationProfiles", "rngPlotAnnotationSettings", "rngRectanglesGeometry", "rngCircleGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry")
+        TestSettingsRangeSearchOrder = Array("rngUnitSettings", "rngSignConventionSettings", "rngSystemSettings", "rngConcreteMaterialParameters", "rngSteelMaterialParameters", "rngCalculationProfiles", "rngPlotAnnotationSettings", "rngRectanglesGeometry", "rngHollowCircleGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry")
     ElseIf StrComp(geometryType, "PointedSection", vbTextCompare) = 0 Then
-        TestSettingsRangeSearchOrder = Array("rngUnitSettings", "rngSignConventionSettings", "rngSystemSettings", "rngConcreteMaterialParameters", "rngSteelMaterialParameters", "rngCalculationProfiles", "rngPlotAnnotationSettings", "rngPointedSectionGeometry", "rngCircleGeometry", "rngRectanglesGeometry", "rngHollowRectangleGeometry")
+        TestSettingsRangeSearchOrder = Array("rngUnitSettings", "rngSignConventionSettings", "rngSystemSettings", "rngConcreteMaterialParameters", "rngSteelMaterialParameters", "rngCalculationProfiles", "rngPlotAnnotationSettings", "rngPointedSectionGeometry", "rngHollowCircleGeometry", "rngRectanglesGeometry", "rngHollowRectangleGeometry")
     ElseIf StrComp(geometryType, "HollowRectangle", vbTextCompare) = 0 Then
-        TestSettingsRangeSearchOrder = Array("rngUnitSettings", "rngSignConventionSettings", "rngSystemSettings", "rngConcreteMaterialParameters", "rngSteelMaterialParameters", "rngCalculationProfiles", "rngPlotAnnotationSettings", "rngHollowRectangleGeometry", "rngPointedSectionGeometry", "rngCircleGeometry", "rngRectanglesGeometry")
+        TestSettingsRangeSearchOrder = Array("rngUnitSettings", "rngSignConventionSettings", "rngSystemSettings", "rngConcreteMaterialParameters", "rngSteelMaterialParameters", "rngCalculationProfiles", "rngPlotAnnotationSettings", "rngHollowRectangleGeometry", "rngPointedSectionGeometry", "rngHollowCircleGeometry", "rngRectanglesGeometry")
     Else
-        TestSettingsRangeSearchOrder = Array("rngUnitSettings", "rngSignConventionSettings", "rngSystemSettings", "rngConcreteMaterialParameters", "rngSteelMaterialParameters", "rngCalculationProfiles", "rngPlotAnnotationSettings", "rngCircleGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry", "rngRectanglesGeometry")
+        TestSettingsRangeSearchOrder = Array("rngUnitSettings", "rngSignConventionSettings", "rngSystemSettings", "rngConcreteMaterialParameters", "rngSteelMaterialParameters", "rngCalculationProfiles", "rngPlotAnnotationSettings", "rngHollowCircleGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry", "rngRectanglesGeometry")
     End If
 End Function
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
 ' Читает тип геометрии для поиска тестовых ячеек без построения модели.
-' При отсутствии тестовых данных инфраструктура использует Circle.
+' При отсутствии тестовых данных инфраструктура использует HollowCircle.
 Private Function TestSystemGeometryType() As String
     On Error GoTo Failed
     Dim settings As Object
@@ -3377,7 +3377,7 @@ Private Function TestSystemGeometryType() As String
         End If
     Next rowIndex
 Failed:
-    TestSystemGeometryType = "Circle"
+    TestSystemGeometryType = "HollowCircle"
 End Function
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
@@ -3713,7 +3713,7 @@ Private Function TestBuildUiBatch() As CBatchSectionCalculator
 
     Dim units As CUnitSystem, definition As CSectionDefinition, geom As CGeometryRegion
     Set units = New CUnitSystem: units.LoadFromSettings settings
-    Set definition = TestFixtureWorkbookDefinition("Circle", ThisWorkbook, units)
+    Set definition = TestFixtureWorkbookDefinition("HollowCircle", ThisWorkbook, units)
     Set geom = TestFixtureGeometry(definition.ConcreteDomain)
     Dim mesh As CFiberMeshBuilder: Set mesh = New CFiberMeshBuilder
     mesh.BuildMesh geom, 20#, 20#, 1
@@ -3740,7 +3740,7 @@ End Function
 ' Готовит круговой SLS fixture через реальные ячейки Config и одну строку LC.
 ' Единицы/знаки приведены к внутренним; вызывающий тест работает на отдельной книге.
 Private Sub TestPrepareCircleInput()
-    TestFixtureInputCell(ThisWorkbook.Names("rngCircleGeometry").RefersToRange, "General", "Do").Value2 = 0# ' Этот UI-пример использует сплошной круг.
+    TestFixtureInputCell(ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange, "General", "Do").Value2 = 0# ' Этот UI-пример использует сплошной круг.
     TestSetSystemSetting "Units.Force.Input", "N"
     TestSetSystemSetting "Units.Moment.Input", "N*mm"
     TestSetSystemSetting "Units.Length.Input", "mm"
@@ -3751,8 +3751,8 @@ Private Sub TestPrepareCircleInput()
     TestSetSystemSetting "Sign.Mx.User", "+Y tension"
     TestSetSystemSetting "Sign.My.User", "+X tension"
     TestSetSystemSetting "Geometry.Source", "Generated"
-    TestSetSystemSetting "Geometry.Type", "Circle"
-    TestFixtureResetReinforcement "Circle"
+    TestSetSystemSetting "Geometry.Type", "HollowCircle"
+    TestFixtureResetReinforcement "HollowCircle"
     TestSetSystemSetting "Circle.Diameter", "300"
     TestSetSystemSetting "Plot.AutoUpdateAfterCalculation", "Yes"
     modTestPlotConfig.TestSetOutputCombination ThisWorkbook, "LC1"
@@ -6213,7 +6213,7 @@ Private Sub TestAudit03InputUnitConsumers(ByRef stats As TUiTestStats)
     ThisWorkbook.Worksheets.Item("Config").Activate
     rangeNames = Array("rngSystemSettings", "rngUnitSettings", "rngSignConventionSettings", _
         "rngCalculationProfiles", "rngLoadCombinations", "rngConcreteMaterialParameters", _
-        "rngSteelMaterialParameters", "rngCircleGeometry", "rngRectanglesGeometry", _
+        "rngSteelMaterialParameters", "rngHollowCircleGeometry", "rngRectanglesGeometry", _
         "rngPointedSectionGeometry", "rngHollowRectangleGeometry")
     Set original = New Collection
     For Each name In rangeNames
@@ -6280,7 +6280,7 @@ Private Sub TestAudit03InputUnitConsumers(ByRef stats As TUiTestStats)
     lengthNames = Array("mm", "cm", "m"): lengthFactors = Array(1#, 10#, 1000#)
     stressNames = Array("MPa", "Pa", "kPa", "kgf/cm2", "tf/m2")
     stressFactors = Array(1#, 0.000001, 0.001, 0.0980665, 0.00980665)
-    For Each shape In Array("Circle", "Rectangles", "PointedSection", "HollowRectangle")
+    For Each shape In Array("HollowCircle", "Rectangles", "PointedSection", "HollowRectangle")
         For lengthIndex = 0 To 2
             For stressIndex = 0 To 4
                 For curvatureIndex = 0 To 1
@@ -6390,7 +6390,7 @@ Private Sub TestAudit03RescaleInputTables(ByVal lengthFactor As Double, ByVal st
     Next name
     TestSetSystemSetting "Calculation.ZeroMomentPerDepth", CStr(0.001 * lengthFactor) ' Порог имеет размерность момент/длина; входные единицы момента не меняются.
     Dim fieldReader As CSectionInputReader, fieldKey As Variant, fieldRow As Long, fieldColumn As Long
-    For Each name In Array("rngCircleGeometry", "rngRectanglesGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry")
+    For Each name In Array("rngHollowCircleGeometry", "rngRectanglesGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry")
         Set target = ThisWorkbook.Names.Item(CStr(name)).RefersToRange
         Set fieldReader = TestFixtureInput(target.Value2)
         For Each fieldKey In fieldReader.RowKeys("General")
@@ -6400,7 +6400,7 @@ Private Sub TestAudit03RescaleInputTables(ByVal lengthFactor As Double, ByVal st
         Next fieldKey
     Next name
     Dim geometryName As Variant, blockName As Variant
-    For Each geometryName In Array("rngCircleGeometry", "rngRectanglesGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry")
+    For Each geometryName In Array("rngHollowCircleGeometry", "rngRectanglesGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry")
         Set target = ThisWorkbook.Names(CStr(geometryName)).RefersToRange
         Set fieldReader = TestFixtureInput(target.Value2)
         For Each blockName In Array("Main", "Extra")
@@ -6734,7 +6734,7 @@ Private Sub TestAudit03ImportedSnapshotUnitChanges(ByRef stats As TUiTestStats)
     On Error GoTo Failed
     rangeNames = Array("rngSystemSettings", "rngUnitSettings", "rngSignConventionSettings", _
         "rngCalculationProfiles", "rngLoadCombinations", "rngConcreteMaterialParameters", "rngSteelMaterialParameters", _
-        "rngCircleGeometry", "rngRectanglesGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry", "rngTorsionCombinations")
+        "rngHollowCircleGeometry", "rngRectanglesGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry", "rngTorsionCombinations")
     Set original = New Collection
     For Each name In rangeNames
         original.Add ThisWorkbook.Names.Item(CStr(name)).RefersToRange.Formula
@@ -7102,7 +7102,7 @@ Private Sub TestAudit03SettingErrorMessages(ByRef stats As TUiTestStats)
     Next entry
 
     TestSetSystemSetting "Geometry.Source", "Generated" ' Проверяем не только исключение reader-а, но и сообщение обычного workbook-сценария.
-    TestSetSystemSetting "Geometry.Type", "Circle"
+    TestSetSystemSetting "Geometry.Type", "HollowCircle"
     TestSetSystemSetting "General.ExecutionReportEnabled", "No"
     TestSetSystemSetting "SLS.Crack.Allowable", ""
     loads.Offset(1, 0).Resize(loads.Rows.Count - 1, loads.Columns.Count).ClearContents
@@ -7201,7 +7201,7 @@ Private Sub TestAudit03ConfigConversionMessages(ByRef stats As TUiTestStats)
     ' Проверка переполнения настройки не требует новой геометрии размером
     ' в тысячи раз больше и сетки с неизменным внутренним шагом 20 мм.
     ' Контрольный круг формируется по собственной таблице листа «Сечения» до изменения единиц.
-    TestSetSystemSetting "Geometry.Type", "Circle"
+    TestSetSystemSetting "Geometry.Type", "HollowCircle"
     Set batch = TestBuildUiBatch()
     batch.AddCombination "CONFIG_OVERFLOW", 0#, 0#, 0#, "PR1", "Переполнение пересчета настройки"
     For unitRow = 2 To unitRange.Rows.Count
@@ -8209,7 +8209,7 @@ Private Sub TestConfigDropdownMeaning(ByRef stats As TUiTestStats)
     Dim row As Long, column As Long, headerRow As Long, checked As Long, formula As String, validationType As Long
     On Error GoTo Failed
     For Each name In Array("rngSystemSettings", "rngUnitSettings", "rngSignConventionSettings", _
-            "rngCalculationProfiles", "rngPlotAnnotationSettings", "rngCircleGeometry", _
+            "rngCalculationProfiles", "rngPlotAnnotationSettings", "rngHollowCircleGeometry", _
             "rngRectanglesGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry", "rngLoadCombinations")
         Set table = ThisWorkbook.Names.Item(CStr(name)).RefersToRange
         For row = 2 To table.Rows.Count
@@ -8594,7 +8594,7 @@ Public Function RunCorrectedUiExpectationsTests() As String
     TestUiProgressFileFailure stats
     modTestShapeArchitecture.TestConfigureShapeFixture "LSection" ' Готовим геометрию и ряды явно, независимо от сохранённых пользовательских значений.
     modTestShapeArchitecture.TestConfigureShapeFixture "RoundedSimple"
-    TestFixtureResetReinforcement "Circle"
+    TestFixtureResetReinforcement "HollowCircle"
     TestSetSystemSetting "Circle.Diameter", "300"
     TestCircleWorkbookRunWritesResults stats
     TestRectanglesWorkbookRunWritesResults stats
@@ -8662,7 +8662,7 @@ End Function
 Private Sub TestWorkflowFrozenGeometry(ByRef stats As TUiTestStats)
     TestPrepareCircleInput
     TestSetSystemSetting "Circle.Diameter", "300"
-    TestFixtureResetReinforcement "Circle"
+    TestFixtureResetReinforcement "HollowCircle"
     TestSetSystemSetting "Plot.Enabled", "Yes"
     TestSetSystemSetting "General.ExecutionReportEnabled", "No"
     Dim message As String, solves As Long
@@ -8731,7 +8731,7 @@ Private Sub TestWorkflowFrozenGeometry(ByRef stats As TUiTestStats)
     TestAssertTrue stats, "workflow.failedForm.reason", code <> 0 And InStr(reason, "Возможное решение:") > 0
     TestAssertTrue stats, "workflow.failedForm.geometryPreserved", TestWorkflowSameTable(geometry, TestResultTable("rngNDMSectionGeometry"))
     TestAssertTrue stats, "workflow.failedForm.contoursPreserved", TestWorkflowSameTable(contours, TestResultTable("rngNDMSectionContours"))
-    TestSetSystemSetting "Geometry.Type", "Circle"
+    TestSetSystemSetting "Geometry.Type", "HollowCircle"
     TestSetSystemSetting "Circle.Diameter", "400"
     Dim loads As Object: Set loads = ThisWorkbook.Names("rngLoadCombinations").RefersToRange
     loads.Cells(2, 2).Value2 = "INVALID_UNUSED_LOAD"
@@ -8751,7 +8751,7 @@ End Sub
 Private Sub TestWorkflowOptionalAnnotations(ByRef stats As TUiTestStats)
     TestPrepareCircleInput
     TestSetSystemSetting "Circle.Diameter", "300"
-    TestFixtureResetReinforcement "Circle"
+    TestFixtureResetReinforcement "HollowCircle"
     TestSetSystemSetting "Plot.Enabled", "Yes"
     TestSetSystemSetting "General.ExecutionReportEnabled", "No"
     Dim message As String, states As Variant, annotations As Variant, geometry As Object, target As Object
@@ -9488,7 +9488,7 @@ Private Sub TestZeroLoadQueueClearsResults(ByRef stats As TUiTestStats)
     Dim saved As Object, names As Variant, name As Variant, mode As Variant
     Set saved = CreateObject("Scripting.Dictionary")
     names = Array("rngSystemSettings", "rngCalculationProfiles", "rngUnitSettings", "rngSignConventionSettings", _
-        "rngLoadCombinations", "rngStabilityDurationLoads", "rngCircleGeometry", "rngRectanglesGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry", "rngTorsionCombinations")
+        "rngLoadCombinations", "rngStabilityDurationLoads", "rngHollowCircleGeometry", "rngRectanglesGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry", "rngTorsionCombinations")
     On Error GoTo Failed
     For Each name In names: saved.Add CStr(name), ThisWorkbook.Names(CStr(name)).RefersToRange.Formula: Next name
     Dim store As CCalculationSnapshotStore: Set store = New CCalculationSnapshotStore
@@ -9838,11 +9838,11 @@ Private Sub TestGeometryWarningFormationOnly(ByRef stats As TUiTestStats)
         TestSetSystemSetting "Plot.AutoUpdateAfterCalculation", "No"
         TestSetSystemSetting "Results.SnapshotStorage", CStr(mode)
         TestSetSystemSetting "Results.SnapshotName", "TestWarningFormationOnly_" & CStr(mode) & "_" & Format$(Now, "yyyymmdd_hhnnss")
-        values = ThisWorkbook.Names("rngCircleGeometry").RefersToRange.Value2
+        values = ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange.Value2
         TestFixtureSetInput values, "Main", "Circle", "s0", 0#
         TestFixtureSetInput values, "Main", "Circle", "s1", 0#
         TestFixtureSetInput values, "Main", "Circle", "endMode", "IncludeBoth"
-        ThisWorkbook.Names("rngCircleGeometry").RefersToRange.Value2 = values
+        ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange.Value2 = values
         solves = SectionEquilibriumSolveCount()
         message = FormSectionForWorkbook(ThisWorkbook, -1#, , attention)
         TestAssertTrue stats, "geometryWarning." & CStr(mode) & ".formation.warns", attention And InStr(message, "пропущено совпавших стержней: 1") > 0

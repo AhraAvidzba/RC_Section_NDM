@@ -109,7 +109,7 @@ Public Function RunAudit03RelocatedInputTests(Optional ByRef passed As Long = 0,
     modTestShapeArchitecture.TestConfigureShapeFixture "HollowCentered"
     modTestShapeArchitecture.TestConfigureShapeFixture "TwoRectangles"
     names = Array("rngSystemSettings", "rngUnitSettings", "rngSignConventionSettings", _
-        "rngConcreteMaterialParameters", "rngSteelMaterialParameters", "rngCircleGeometry", _
+        "rngConcreteMaterialParameters", "rngSteelMaterialParameters", "rngHollowCircleGeometry", _
         "rngPointedSectionGeometry", "rngHollowRectangleGeometry", "rngRectanglesGeometry", _
         "rngPlotAnnotationSettings", "rngCalculationProfiles", "rngLoadCombinations")
     ReDim refs(0 To UBound(names))
@@ -282,7 +282,7 @@ Private Function TestRelocatedRecipeError(ByVal rangeName As String, ByRef reaso
     Dim settings As CSystemSettingsReader, units As CUnitSystem, definition As CSectionDefinition
     On Error GoTo Failed
     Select Case rangeName
-        Case "rngCircleGeometry": typeID = "Circle"
+        Case "rngHollowCircleGeometry": typeID = "HollowCircle"
         Case "rngPointedSectionGeometry": typeID = "PointedSection"
         Case "rngHollowRectangleGeometry": typeID = "HollowRectangle"
         Case "rngRectanglesGeometry": typeID = "Rectangles"
@@ -326,11 +326,11 @@ Private Function TestRelocatedFields(ByVal source As Object, ByVal rangeName As 
         Case "rngSteelMaterialParameters"
             fields.Add Array(TestCaptionRow(source, "Steel.E", 1), 2, "Steel.Esc")
             fields.Add Array(TestCaptionRow(source, "Steel.E", 1), 3, "Steel.Es")
-        Case "rngCircleGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry", "rngRectanglesGeometry"
+        Case "rngHollowCircleGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry", "rngRectanglesGeometry"
             Dim reader As CSectionInputReader, key As Variant, selected As Variant
             Set reader = TestFixtureInput(source.Value2)
             Select Case rangeName
-                Case "rngCircleGeometry": selected = Array("D")
+                Case "rngHollowCircleGeometry": selected = Array("D")
                 Case "rngPointedSectionGeometry": selected = Array("B", "H", "Left.R1")
                 Case "rngHollowRectangleGeometry": selected = Array("B", "H", "Xo")
                 Case Else: selected = Array("R", "H1", "B1")
@@ -339,7 +339,7 @@ Private Function TestRelocatedFields(ByVal source As Object, ByVal rangeName As 
                 fields.Add Array(reader.RowIndex("General", CStr(key)), reader.ColumnIndex("General", "val"), rangeName & "." & CStr(key))
             Next key
             Select Case rangeName
-                Case "rngCircleGeometry": key = "Circle"
+                Case "rngHollowCircleGeometry": key = "Circle"
                 Case "rngRectanglesGeometry": key = "R1.Left"
                 Case Else: key = "Left"
             End Select

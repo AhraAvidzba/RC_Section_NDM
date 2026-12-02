@@ -216,7 +216,7 @@ Public Function RunIndividualContourWorkbookTests() As String
                     TestFixtureInputCell(table, "General", CStr(key) & "R2").Value2 = 400#
                 Next key
             Case 6
-                tableName = "rngCircleGeometry": Set table = ThisWorkbook.Names(tableName).RefersToRange
+                tableName = "rngHollowCircleGeometry": Set table = ThisWorkbook.Names(tableName).RefersToRange
                 TestFixtureInputCell(table, "General", "D").Value2 = 2400#
             Case Else
                 tableName = "rngHollowRectangleGeometry": Set table = ThisWorkbook.Names(tableName).RefersToRange

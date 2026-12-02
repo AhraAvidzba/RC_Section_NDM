@@ -1,0 +1,407 @@
+[
+  {
+    "Path": "Directed01/Acceptance.json",
+    "SHA256": "9536ff2d80cf7407a472ccfbf866594b6b6e939051b55f3f21c2761a5eef06ce",
+    "Bytes": 3251
+  },
+  {
+    "Path": "Directed01/CircleOpening.png",
+    "SHA256": "72c563f316109e6982710b920b828bc9e3cf17ea62c4d91f07318f8df5d2e291",
+    "Bytes": 37721
+  },
+  {
+    "Path": "Directed01/HollowEdgeMatrix.txt",
+    "SHA256": "1b7aa4f118682b46727e1257e5660f660c6aec2765a8455db9540d61e97c8dc6",
+    "Bytes": 52
+  },
+  {
+    "Path": "Directed01/HollowMatrix.txt",
+    "SHA256": "1b7aa4f118682b46727e1257e5660f660c6aec2765a8455db9540d61e97c8dc6",
+    "Bytes": 52
+  },
+  {
+    "Path": "Directed01/Memory.json",
+    "SHA256": "a050aa85e04c56f0ca3cb8d85963d1ec07bf66be1697925b3de18c531e1ff096",
+    "Bytes": 111
+  },
+  {
+    "Path": "Directed01/modTestOptionalOpenings.RunDefaultGeometryInputTests.txt",
+    "SHA256": "39a12152032c0abee002b02188c9abb1fdc26146e7c71b083a063b064116773e",
+    "Bytes": 146
+  },
+  {
+    "Path": "Directed01/modTestOptionalOpenings.RunOptionalOpeningTests.txt",
+    "SHA256": "0e76dc18e3b99cc031540f318c8b2da9625bc53bc397cfa84c75b79883b625a3",
+    "Bytes": 9238
+  },
+  {
+    "Path": "Directed01/modTestOptionalOpenings.RunOptionalOpeningWorkbookTests.txt",
+    "SHA256": "e15318cd398f8db400683be6909ef41c98f89816de59bf87b1774b3188249f4d",
+    "Bytes": 9201
+  },
+  {
+    "Path": "Directed01/modTestRecipeAnnotations.RunArbitraryAnnotationGeometryTests.txt",
+    "SHA256": "d48c7c3a23b626790516a7d53d5bb0e1255d54dc5a79fdbd32d5cd6ee67df430",
+    "Bytes": 64
+  },
+  {
+    "Path": "Directed01/modTestRecipeOperations.RunRecipeOperationTests.txt",
+    "SHA256": "d43a6d615ec7e8e74ccf45ca0354173e49d2f903f4ea788c53900af14ebe044e",
+    "Bytes": 51
+  },
+  {
+    "Path": "Directed01/modTestSectionRecipes.RunCircleBindingTests.txt",
+    "SHA256": "d01ad634e72d9cd23b2846be14e04b52104f1f99ff123c0f76dd82cb27dea4ed",
+    "Bytes": 449301
+  },
+  {
+    "Path": "Directed01/modTestSectionRecipes.RunCircleRecipeInputTests.txt",
+    "SHA256": "9474bcc573cf437a4430dae113920fcdbdf349cab01c690e011df107455fad26",
+    "Bytes": 155
+  },
+  {
+    "Path": "Directed01/modTestSectionRecipes.RunHollowRecipeInputTests.txt",
+    "SHA256": "ae7b9870b05d5c4c567846d65cef6073854898d3380629cb936a2d45359005e4",
+    "Bytes": 1500
+  },
+  {
+    "Path": "Directed01/modTestSectionRecipes.RunRecipeRuleTests.txt",
+    "SHA256": "949385a2875aec43da2e159b618b086788afc5b1ba5ed01fcbedd33a0e3c8381",
+    "Bytes": 12067
+  },
+  {
+    "Path": "Directed01/Ownership.json",
+    "SHA256": "f6f6af1912d86384074f70c3804a46de1c073c50517dc291db89616d11dd9451",
+    "Bytes": 73
+  },
+  {
+    "Path": "Directed01/Preview.txt",
+    "SHA256": "21fb791e18703156798c30c9e304282de60b38af7991f202a64b68a28f2f9436",
+    "Bytes": 19735
+  },
+  {
+    "Path": "Directed01/Progress.json",
+    "SHA256": "fd7c0a3c4cb3a86a6c7c742bad2fa121cb18cc49ba5518679645b2670d1c2f2c",
+    "Bytes": 1508
+  },
+  {
+    "Path": "Directed01/Started.json",
+    "SHA256": "c17b02bd4146a3dee7295bbb0e43ff2e6abe029ca5670648be02154b5388c07f",
+    "Bytes": 311
+  },
+  {
+    "Path": "Directed02/Acceptance.json",
+    "SHA256": "d8f1010b74bae2985aac5d2f38f3d2721002413a98f06842102bc7953a969585",
+    "Bytes": 3269
+  },
+  {
+    "Path": "Directed02/CircleOpening.png",
+    "SHA256": "72c563f316109e6982710b920b828bc9e3cf17ea62c4d91f07318f8df5d2e291",
+    "Bytes": 37721
+  },
+  {
+    "Path": "Directed02/HollowEdgeMatrix.txt",
+    "SHA256": "eb1ed045b636d3435f8c31f5a8df4d916557303c02ac3524743bdf7a184cd027",
+    "Bytes": 3746342
+  },
+  {
+    "Path": "Directed02/HollowMatrix.txt",
+    "SHA256": "94f2ba97a5ffe8b6e20ec8d5dc425f60a620a2c126587d05ae2226201dc16ada",
+    "Bytes": 11740969
+  },
+  {
+    "Path": "Directed02/Memory.json",
+    "SHA256": "1a666d00a033b4f012901233ac961e3e083a550f6d3b23ddfa32d6e6e632e4ed",
+    "Bytes": 111
+  },
+  {
+    "Path": "Directed02/modTestOptionalOpenings.RunDefaultGeometryInputTests.txt",
+    "SHA256": "39a12152032c0abee002b02188c9abb1fdc26146e7c71b083a063b064116773e",
+    "Bytes": 146
+  },
+  {
+    "Path": "Directed02/modTestOptionalOpenings.RunOptionalOpeningTests.txt",
+    "SHA256": "0e76dc18e3b99cc031540f318c8b2da9625bc53bc397cfa84c75b79883b625a3",
+    "Bytes": 9238
+  },
+  {
+    "Path": "Directed02/modTestOptionalOpenings.RunOptionalOpeningWorkbookTests.txt",
+    "SHA256": "e15318cd398f8db400683be6909ef41c98f89816de59bf87b1774b3188249f4d",
+    "Bytes": 9201
+  },
+  {
+    "Path": "Directed02/modTestRecipeAnnotations.RunArbitraryAnnotationGeometryTests.txt",
+    "SHA256": "d48c7c3a23b626790516a7d53d5bb0e1255d54dc5a79fdbd32d5cd6ee67df430",
+    "Bytes": 64
+  },
+  {
+    "Path": "Directed02/modTestRecipeOperations.RunRecipeOperationTests.txt",
+    "SHA256": "d43a6d615ec7e8e74ccf45ca0354173e49d2f903f4ea788c53900af14ebe044e",
+    "Bytes": 51
+  },
+  {
+    "Path": "Directed02/modTestSectionRecipes.RunCircleBindingTests.txt",
+    "SHA256": "d01ad634e72d9cd23b2846be14e04b52104f1f99ff123c0f76dd82cb27dea4ed",
+    "Bytes": 449301
+  },
+  {
+    "Path": "Directed02/modTestSectionRecipes.RunCircleRecipeInputTests.txt",
+    "SHA256": "0223f4a6365deedcae17f58da896cd15279662c58aa7877e39676e300681fb1e",
+    "Bytes": 155
+  },
+  {
+    "Path": "Directed02/modTestSectionRecipes.RunHollowRecipeInputTests.txt",
+    "SHA256": "3d04c3040a9c237e198d1985cc7c5ad396d06e36cd00225e57bd9abdce49671d",
+    "Bytes": 542
+  },
+  {
+    "Path": "Directed02/modTestSectionRecipes.RunRecipeRuleTests.txt",
+    "SHA256": "949385a2875aec43da2e159b618b086788afc5b1ba5ed01fcbedd33a0e3c8381",
+    "Bytes": 12067
+  },
+  {
+    "Path": "Directed02/Ownership.json",
+    "SHA256": "b1e2cb688676872acabb54edc0047ab3df0c6ce9255bbcdc2b6a1853896d8676",
+    "Bytes": 72
+  },
+  {
+    "Path": "Directed02/Preview.txt",
+    "SHA256": "21fb791e18703156798c30c9e304282de60b38af7991f202a64b68a28f2f9436",
+    "Bytes": 19735
+  },
+  {
+    "Path": "Directed02/Progress.json",
+    "SHA256": "13fe953821244c03831c69184588ede4d4249d2b28709d1555b856a122ec20b5",
+    "Bytes": 1528
+  },
+  {
+    "Path": "Directed02/Started.json",
+    "SHA256": "f94d511be6d69c4c6a2faafac47613c3349bc1c44be53db6eae50f968415a8c1",
+    "Bytes": 324
+  },
+  {
+    "Path": "Directed03/Acceptance.json",
+    "SHA256": "d5ef1e7375e4d4fc6d4174aea54173ab8704e12092522decc2b5adc0bc492da1",
+    "Bytes": 3268
+  },
+  {
+    "Path": "Directed03/CircleOpening.png",
+    "SHA256": "72c563f316109e6982710b920b828bc9e3cf17ea62c4d91f07318f8df5d2e291",
+    "Bytes": 37721
+  },
+  {
+    "Path": "Directed03/HollowEdgeMatrix.txt",
+    "SHA256": "eb1ed045b636d3435f8c31f5a8df4d916557303c02ac3524743bdf7a184cd027",
+    "Bytes": 3746342
+  },
+  {
+    "Path": "Directed03/HollowMatrix.txt",
+    "SHA256": "94f2ba97a5ffe8b6e20ec8d5dc425f60a620a2c126587d05ae2226201dc16ada",
+    "Bytes": 11740969
+  },
+  {
+    "Path": "Directed03/Memory.json",
+    "SHA256": "07567ee2732b3cd877c6bb145b75506b9753130c10083b9409b0a1ac175f9dd4",
+    "Bytes": 111
+  },
+  {
+    "Path": "Directed03/modTestOptionalOpenings.RunDefaultGeometryInputTests.txt",
+    "SHA256": "39a12152032c0abee002b02188c9abb1fdc26146e7c71b083a063b064116773e",
+    "Bytes": 146
+  },
+  {
+    "Path": "Directed03/modTestOptionalOpenings.RunOptionalOpeningTests.txt",
+    "SHA256": "0e76dc18e3b99cc031540f318c8b2da9625bc53bc397cfa84c75b79883b625a3",
+    "Bytes": 9238
+  },
+  {
+    "Path": "Directed03/modTestOptionalOpenings.RunOptionalOpeningWorkbookTests.txt",
+    "SHA256": "e15318cd398f8db400683be6909ef41c98f89816de59bf87b1774b3188249f4d",
+    "Bytes": 9201
+  },
+  {
+    "Path": "Directed03/modTestRecipeAnnotations.RunArbitraryAnnotationGeometryTests.txt",
+    "SHA256": "d48c7c3a23b626790516a7d53d5bb0e1255d54dc5a79fdbd32d5cd6ee67df430",
+    "Bytes": 64
+  },
+  {
+    "Path": "Directed03/modTestRecipeOperations.RunRecipeOperationTests.txt",
+    "SHA256": "d43a6d615ec7e8e74ccf45ca0354173e49d2f903f4ea788c53900af14ebe044e",
+    "Bytes": 51
+  },
+  {
+    "Path": "Directed03/modTestSectionRecipes.RunCircleBindingTests.txt",
+    "SHA256": "d01ad634e72d9cd23b2846be14e04b52104f1f99ff123c0f76dd82cb27dea4ed",
+    "Bytes": 449301
+  },
+  {
+    "Path": "Directed03/modTestSectionRecipes.RunCircleRecipeInputTests.txt",
+    "SHA256": "0223f4a6365deedcae17f58da896cd15279662c58aa7877e39676e300681fb1e",
+    "Bytes": 155
+  },
+  {
+    "Path": "Directed03/modTestSectionRecipes.RunHollowRecipeInputTests.txt",
+    "SHA256": "3d04c3040a9c237e198d1985cc7c5ad396d06e36cd00225e57bd9abdce49671d",
+    "Bytes": 542
+  },
+  {
+    "Path": "Directed03/modTestSectionRecipes.RunRecipeRuleTests.txt",
+    "SHA256": "949385a2875aec43da2e159b618b086788afc5b1ba5ed01fcbedd33a0e3c8381",
+    "Bytes": 12067
+  },
+  {
+    "Path": "Directed03/Ownership.json",
+    "SHA256": "fcc1273c15e74856f6396ff3a064e9db6a13420582f6b1f51c735c198dbeed44",
+    "Bytes": 73
+  },
+  {
+    "Path": "Directed03/Preview.txt",
+    "SHA256": "21fb791e18703156798c30c9e304282de60b38af7991f202a64b68a28f2f9436",
+    "Bytes": 19735
+  },
+  {
+    "Path": "Directed03/Progress.json",
+    "SHA256": "05100d50edb6a0bf104847de0dc7ee32bf477fd742d34e244c5c44efa45fab07",
+    "Bytes": 1527
+  },
+  {
+    "Path": "Directed03/Started.json",
+    "SHA256": "4ed52487a4a4ea3c58819c476d3c838be6b7f72528bcd4cd0087de69088f81e4",
+    "Bytes": 324
+  },
+  {
+    "Path": "Matrices/Acceptance.json",
+    "SHA256": "5357b0fb57a32d73aa31767215e54a4a239258d13b993517a29dce1e34f02124",
+    "Bytes": 588
+  },
+  {
+    "Path": "Matrices/Baseline.modTestSectionRecipes.RunWorkbookRecipeInputTests.txt",
+    "SHA256": "f3aa62fb3345c3bf9a70531813d987b90f48b99da86036a97adeebbcb4d49aa2",
+    "Bytes": 21659
+  },
+  {
+    "Path": "Matrices/Baseline.modTestSectionRecipes.TestDumpCircleRecipeMatrix.txt",
+    "SHA256": "7c4576a476fe345dc7c4219b4cfb3fa9b92e4adfb0a4979b274808dfc060eb2d",
+    "Bytes": 10279352
+  },
+  {
+    "Path": "Matrices/Candidate.modTestSectionRecipes.RunWorkbookRecipeInputTests.txt",
+    "SHA256": "f3aa62fb3345c3bf9a70531813d987b90f48b99da86036a97adeebbcb4d49aa2",
+    "Bytes": 21659
+  },
+  {
+    "Path": "Matrices/Candidate.modTestSectionRecipes.TestDumpCircleRecipeMatrix.txt",
+    "SHA256": "3f658a82eb6082a60e90a4cda2216e0f3feeacfbe6721da1a6cb9ae40c4fce2b",
+    "Bytes": 10302536
+  },
+  {
+    "Path": "Matrices/Memory.json",
+    "SHA256": "259ca729220637c4b6f34fca3705ece94bd75038b8979a9bdbc2e14a17c9c96e",
+    "Bytes": 111
+  },
+  {
+    "Path": "Matrices/Ownership.json",
+    "SHA256": "9f436f34222314a8b12fb0c62f4f52ced14ed7fed955da08899efb620287fc08",
+    "Bytes": 73
+  },
+  {
+    "Path": "Matrices/PhysicalParity.json",
+    "SHA256": "94cb308d8468ecb002e3914043985a11f9f4462afdde5094ef76848af52f686b",
+    "Bytes": 88
+  },
+  {
+    "Path": "Visual/Help.png",
+    "SHA256": "bf629838a311ef3f5847f166e88b681a8fc5ca7ba80176c12c6ffeecee8fe135",
+    "Bytes": 143072
+  },
+  {
+    "Path": "Visual/HollowCircleHelp.pdf",
+    "SHA256": "f720a6577327ea782f3e05ff6540c9163891cff53770af3d8d2b25e96ba20bd6",
+    "Bytes": 121578
+  },
+  {
+    "Path": "Visual/HollowCircleSection.pdf",
+    "SHA256": "24e83cb495b768145af1a72d28270a03f1cd7fdea94de45b07638516aad8445b",
+    "Bytes": 253804
+  },
+  {
+    "Path": "Visual/Memory.json",
+    "SHA256": "2a6614e9ac012ce05762c829eaf7803e48d9805e8a2cc6bb2822a5eae413590d",
+    "Bytes": 111
+  },
+  {
+    "Path": "Visual/Ownership.json",
+    "SHA256": "17182fc938531a62264976eefe47351a77ff6f6d2d021b9494fff30b416b2a42",
+    "Bytes": 73
+  },
+  {
+    "Path": "Visual/Section.png",
+    "SHA256": "60199d38ff0644ecf3a54acaa34c7eb6ae146a0f882f38ccdc9a2e157ef98e0c",
+    "Bytes": 162053
+  },
+  {
+    "Path": "NativeAttempt/Command1.json",
+    "SHA256": "994f190b3531246380fec75172cfcca2b0a7d4e13962211f2aa9511df65199e5",
+    "Bytes": 23
+  },
+  {
+    "Path": "NativeAttempt/Memory.json",
+    "SHA256": "93051fc7a1a32fe15ffcae65ae8464b0cab34c4de3ee00907e1bd1050ac147e5",
+    "Bytes": 111
+  },
+  {
+    "Path": "NativeAttempt/Ready.json",
+    "SHA256": "7afbe87931f3388711d63c0fea1a01b2936060b1e3e3549e079678554f752000",
+    "Bytes": 374
+  },
+  {
+    "Path": "Procedure/InspectPackage.py",
+    "SHA256": "4bf4198caab3a97bee1b4cda1015746f15a8221fe25ea774de4050e21a95b1a7",
+    "Bytes": 1643
+  },
+  {
+    "Path": "Procedure/UpdatePackage.py",
+    "SHA256": "46953aa004df29c426710780aeb69d9b9574fa61a4e9b03fefc511ca5adc8d34",
+    "Bytes": 7414
+  },
+  {
+    "Path": "Procedure/UpdatePresentation.py",
+    "SHA256": "e4b189fcc201eadaab9a8fd11ed61cac2b9ad06f60dd38015779d07c1dc856d1",
+    "Bytes": 1376
+  },
+  {
+    "Path": "Procedure/CompileTestRepair.ps1",
+    "SHA256": "e8b729aa209e2095739c5e5fbc5e56640aa090550e6f8af7aeeb099595a39043",
+    "Bytes": 2840
+  },
+  {
+    "Path": "Procedure/TestMatrices.ps1",
+    "SHA256": "de10af62a38fc0f0fa51231e6d13ed6564d0986092487ea6214ffc687be83256",
+    "Bytes": 2808
+  },
+  {
+    "Path": "Procedure/TestVisual.ps1",
+    "SHA256": "d19480918debd581d65ee9f43ab3c85e4e6708b9c84eddd042012670c874ecea",
+    "Bytes": 3138
+  },
+  {
+    "Path": "Procedure/TestNativeSelectors.ps1",
+    "SHA256": "06916957519756584f8cc5c264b687ae73b067adb0535d232b348a21b21881af",
+    "Bytes": 4045
+  },
+  {
+    "Path": "Procedure/Install.ps1",
+    "SHA256": "f0075c225d6999c8f06a9306a1e2b3579eb7340ce109772463e567581b6be567",
+    "Bytes": 2803
+  },
+  {
+    "Path": "Procedure/InstallFinal.ps1",
+    "SHA256": "2990b4cee26c9cda81c92591e9cf6289825741f3c566c675ca572388b6b7258b",
+    "Bytes": 2813
+  },
+  {
+    "Path": "Procedure/FinalizeTestCatalog.py",
+    "SHA256": "627efc4d6f9a06402cc6e105d8b57532d9381114b3bd49d2aa11151a5daaf31b",
+    "Bytes": 1267
+  }
+]

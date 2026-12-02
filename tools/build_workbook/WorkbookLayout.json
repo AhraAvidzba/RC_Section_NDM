@@ -18,7 +18,7 @@
                       "Columns":  7
                   },
                   {
-                      "Name":  "rngCircleGeometry",
+                      "Name":  "rngHollowCircleGeometry",
                       "RefersTo":  "=Сечения!$A$3:$K$23",
                       "Sheet":  "Сечения",
                       "Address":  "$A$3:$K$23",
@@ -460,7 +460,7 @@
                                 ],
                        "Objects":  [
                                        {
-                                           "Name":  "Circle",
+                                           "Name":  "HollowCircle",
                                            "Type":  13,
                                            "ChartType":  null,
                                            "Left":  1098,

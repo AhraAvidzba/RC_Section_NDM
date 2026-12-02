@@ -5,7 +5,7 @@
 """
 HEADERS = {
  'CSectionRecipeRoundedTrapezoid': 'Учебный рецепт скруглённой трапеции через общий декларативный фасад',
- 'CSectionRecipeCircle': 'Декларативный рецепт круглого сечения и трёх арматурных рядов',
+ 'CSectionRecipeHollowCircle': 'Декларативный рецепт пустотелого круглого сечения с наружным и внутренним армированием',
  'CSectionRecipeRectangles': 'Декларативный рецепт Rectangle, LSection и TwoRectangles',
  'CSectionRecipePointedSection': 'Декларативный рецепт прямоугольника с независимыми скруглёнными сторонами',
  'CSectionRecipeHollowRectangle': 'Декларативный рецепт полого прямоугольника с конечными проекциями арматуры',

@@ -194,7 +194,7 @@ try {
         "rngSignConventionSettings",
         "rngPlotAnnotationSettings",
         "rngSystemSettings",
-        "rngCircleGeometry",
+        "rngHollowCircleGeometry",
         "rngPointedSectionGeometry",
         "rngHollowRectangleGeometry",
         "rngRectanglesGeometry",

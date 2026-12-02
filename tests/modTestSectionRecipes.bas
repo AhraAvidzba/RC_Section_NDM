@@ -33,7 +33,7 @@ Public Function RunWorkbookRecipeInputTests() As String
         For Each name In Array("Circle.Diameter", "Rectangles.B1", "PointedSection.B", "HollowRectangle.B")
             TestCheck "workbook.reader.noShapeKey." & CStr(fixture) & "." & CStr(name), Not settings.HasKey(CStr(name))
         Next name
-        Set changedName = ThisWorkbook.Names(IIf(rootName = "rngCircleGeometry", "rngHollowRectangleGeometry", "rngCircleGeometry"))
+        Set changedName = ThisWorkbook.Names(IIf(rootName = "rngHollowCircleGeometry", "rngHollowRectangleGeometry", "rngHollowCircleGeometry"))
         originalName = changedName.RefersTo: changedName.RefersTo = "=#REF!"
         Set builder = New CSectionBuilder: Set model = BuildWorkbookSectionModel(ThisWorkbook, settings, units, builder)
         TestCheck "workbook.inactiveName." & CStr(fixture), model.RebarCount > 0 And model.ConcreteCount > 0
@@ -69,25 +69,25 @@ Public Function RunWorkbookRecipeInputTests() As String
     modTestShapeArchitecture.TestConfigureShapeFixture "Circle"
     Set settings = New CSystemSettingsReader: settings.LoadFromWorkbook ThisWorkbook
     Set units = New CUnitSystem: units.LoadFromSettings settings
-    Set rootRange = ThisWorkbook.Names("rngCircleGeometry").RefersToRange
-    Set context = reader.Capture(ThisWorkbook, Array("rngCircleGeometry"), units): Set table = context.Table("rngCircleGeometry")
+    Set rootRange = ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange
+    Set context = reader.Capture(ThisWorkbook, Array("rngHollowCircleGeometry"), units): Set table = context.Table("rngHollowCircleGeometry")
     Set diameterCell = TestFixtureCircleFieldCell(ThisWorkbook, "Circle.Diameter")
     Set coverCell = TestFixtureCircleFieldCell(ThisWorkbook, "Rebar.AxisDistance")
     Application.Calculation = xlCalculationManual
     diameterCell.Value2 = 300#: coverCell.Formula = "=" & diameterCell.Address & "/4": coverCell.Calculate
     diameterCell.Value2 = 320#
     TestNear "workbook.manual.stale.fixture", CDbl(coverCell.Value2), 75#
-    Set context = reader.Capture(ThisWorkbook, Array("rngCircleGeometry"), units): Set table = context.Table("rngCircleGeometry")
-    TestNear "workbook.manual.capture.noHiddenCalculate", context.Reader("rngCircleGeometry").Length("Main", "Circle", "as"), 75#
+    Set context = reader.Capture(ThisWorkbook, Array("rngHollowCircleGeometry"), units): Set table = context.Table("rngHollowCircleGeometry")
+    TestNear "workbook.manual.capture.noHiddenCalculate", context.Reader("rngHollowCircleGeometry").Length("Main", "Circle", "as"), 75#
     TestNear "workbook.manual.capture.cacheUnchanged", CDbl(coverCell.Value2), 75#
     TestCheck "workbook.manual.capture.modeUnchanged", Application.Calculation = xlCalculationManual
     Application.Calculate ' Низкоуровневый API снимает готовый кэш; штатный Form/Calculate актуализирует весь граф до чтения.
-    Set context = reader.Capture(ThisWorkbook, Array("rngCircleGeometry"), units)
-    TestNear "workbook.manual.capture.afterExplicitCalculate", context.Reader("rngCircleGeometry").Length("Main", "Circle", "as"), 80#
-    names = registry.RecipeTableNames("Circle"): names(0) = "CHANGED_COPY"
-    names = registry.RecipeTableNames("Circle")
-    TestCheck "workbook.registry.metadata.copy", CStr(names(0)) = "rngCircleGeometry"
-    registry.RegisterRecipe "FixedMetadata", New CSectionRecipeCircle, Array()
+    Set context = reader.Capture(ThisWorkbook, Array("rngHollowCircleGeometry"), units)
+    TestNear "workbook.manual.capture.afterExplicitCalculate", context.Reader("rngHollowCircleGeometry").Length("Main", "Circle", "as"), 80#
+    names = registry.RecipeTableNames("HollowCircle"): names(0) = "CHANGED_COPY"
+    names = registry.RecipeTableNames("HollowCircle")
+    TestCheck "workbook.registry.metadata.copy", CStr(names(0)) = "rngHollowCircleGeometry"
+    registry.RegisterRecipe "FixedMetadata", New CSectionRecipeHollowCircle, Array()
     i = 0: names = registry.RecipeTableNames("FixedMetadata")
     For Each name In names: i = i + 1: Next name
     TestCheck "workbook.registry.emptyMetadata", i = 0
@@ -730,10 +730,10 @@ Private Function TestCircleInputCase(ByVal scenario As Long) As Boolean
             key = "Rebar.Diameter2": TestSetCircleInput key, 400# / units.InputLengthToInternal(1#)
             TestSetCircleInput "Rebar.Loc2row", "SideBySide"
     End Select
-    Set reader = New CSectionInputSnapshotReader: Set context = reader.Capture(ThisWorkbook, Array("rngCircleGeometry"), units)
-    Set table = context.Table("rngCircleGeometry")
+    Set reader = New CSectionInputSnapshotReader: Set context = reader.Capture(ThisWorkbook, Array("rngHollowCircleGeometry"), units)
+    Set table = context.Table("rngHollowCircleGeometry")
     If Len(key) > 0 Then expectedReference = TestFixtureCircleFieldCell(ThisWorkbook, key).Worksheet.Name & "!" & TestFixtureCircleFieldCell(ThisWorkbook, key).Address(False, False)
-    Set recipe = New CSectionRecipeCircle: Set definition = recipe.CreateDefinition(context)
+    Set recipe = New CSectionRecipeHollowCircle: Set definition = recipe.CreateDefinition(context)
     If scenario = 3 Then TestCircleInputCase = (definition.RuleCount = 0): Exit Function
     mesh.StepX = 40#: mesh.StepY = 30#: mesh.BoundarySubdivisions = 2: mesh.MaterialID = 1
     Set builder = New CSectionBuilder: Set model = builder.Build(definition, mesh)
@@ -945,7 +945,7 @@ End Function
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
 ' Собирает круг через общий реестр и снимок входных таблиц без отдельного тестового алгоритма геометрии.
 Private Function TestBuildCircleRecipe(ByVal settings As CSystemSettingsReader, ByVal units As CUnitSystem, ByVal builder As CSectionBuilder) As CSectionModel
-    Set TestBuildCircleRecipe = TestBuildRecipe("Circle", settings, units, builder)
+    Set TestBuildCircleRecipe = TestBuildRecipe("HollowCircle", settings, units, builder)
 End Function
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
@@ -1117,7 +1117,7 @@ Public Function RunRecipeAnnotationCountTests() As String
             TestSetCircleInput "Rebar.Loc3row", IIf(scenario = 4 Or scenario = 6, "SideBySide", "Stacked")
             ThisWorkbook.Worksheets("Config").Calculate
             settings.LoadFromWorkbook ThisWorkbook: units.LoadFromSettings settings
-            Set builder = New CSectionBuilder: Set model = TestBuildRecipe("Circle", settings, units, builder)
+            Set builder = New CSectionBuilder: Set model = TestBuildRecipe("HollowCircle", settings, units, builder)
             TestCheck "annotations.total.Circle.n" & CStr(number) & ".case" & CStr(scenario), TestAnnotatedBarCount(model.Annotations) = model.RebarCount
         Next scenario
     Next number
@@ -1289,7 +1289,7 @@ Private Function TestCircleBindingInputCase(ByVal diameter2 As Double, ByVal dia
     TestCircleBindingInputCase = valid
     Exit Function
 Rejected:
-    TestCircleBindingInputCase = Not valid And InStr(1, Err.Description, "rngCircleGeometry", vbBinaryCompare) > 0
+    TestCircleBindingInputCase = Not valid And InStr(1, Err.Description, "rngHollowCircleGeometry", vbBinaryCompare) > 0
 End Function
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
@@ -1344,8 +1344,8 @@ Private Function TestCircleBindingWorkbookRejected(ByVal key As String, ByVal di
     TestSetCircleInput "Rebar.Diameter2", 0#: TestSetCircleInput "Rebar.Diameter3", 0#
     TestSetCircleInput diameterKey, 12# / factor: TestSetCircleInput "Rebar.Loc2row", "Stacked": TestSetCircleInput "Rebar.Loc3row", "Stacked"
     TestSetCircleInput key, "bad"
-    Set reader = New CSectionInputSnapshotReader: Set context = reader.Capture(ThisWorkbook, Array("rngCircleGeometry"), units)
-    Set recipe = New CSectionRecipeCircle: Set definition = recipe.CreateDefinition(context)
+    Set reader = New CSectionInputSnapshotReader: Set context = reader.Capture(ThisWorkbook, Array("rngHollowCircleGeometry"), units)
+    Set recipe = New CSectionRecipeHollowCircle: Set definition = recipe.CreateDefinition(context)
     Exit Function
 Rejected:
     Dim reason As String
@@ -1356,7 +1356,7 @@ End Function
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
 ' НДС/несущая/трещины для фактической модели нового Circle.
 Public Function TestDumpCircleRecipeCalculations(Optional ByVal crackCode As String = "SP35") As String
-    TestDumpCircleRecipeCalculations = TestRecipeCalculations("Circle", Array("Circle"), crackCode)
+    TestDumpCircleRecipeCalculations = TestRecipeCalculations("HollowCircle", Array("Circle"), crackCode)
 End Function
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
@@ -1565,7 +1565,7 @@ End Function
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
 ' настоящий Excel PNG и структурный снимок схемы.
 Public Function TestDumpCircleRecipePreview(ByVal outputDirectory As String) As String
-    TestDumpCircleRecipePreview = TestRecipePreview("Circle", Array("Circle"), outputDirectory)
+    TestDumpCircleRecipePreview = TestRecipePreview("HollowCircle", Array("Circle"), outputDirectory)
 End Function
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
@@ -1653,7 +1653,7 @@ Public Function RunRecipeCaptionTests() As String
     For Each fixture In Array("Circle", "LSection", "RoundedSimple", "HollowCentered")
         TestFixtureRestoreInputs config, saved: modTestShapeArchitecture.TestConfigureShapeFixture CStr(fixture)
         Select Case CStr(fixture)
-            Case "Circle": typeID = "Circle"
+            Case "Circle": typeID = "HollowCircle"
             Case "LSection": typeID = "Rectangles"
             Case "RoundedSimple": typeID = "PointedSection"
             Case Else: typeID = "HollowRectangle"

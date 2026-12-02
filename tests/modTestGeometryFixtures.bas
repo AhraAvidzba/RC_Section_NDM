@@ -93,7 +93,7 @@ End Sub
 Public Function TestFixtureCircleDefinition(ByVal parameters As Variant) As CSectionDefinition
     Dim values As Variant, reader As CSectionInputReader, recipe As ISectionRecipe, keys As Variant, blocks As Variant
     Dim i As Long, value As Variant, row As String
-    values = TestFixtureRecipeValues("rngCircleGeometry")
+    values = TestFixtureRecipeValues("rngHollowCircleGeometry")
     Set reader = TestFixtureInput(values)
     values(reader.RowIndex("General", "Do"), reader.ColumnIndex("General", "val")) = 0#
     keys = Array("val", "as", "n", "d", "d2", "d3", "pos2", "pos3", "bind2", "bind3", "a2", "a3")
@@ -111,8 +111,8 @@ Public Function TestFixtureCircleDefinition(ByVal parameters As Variant) As CSec
         If i = 0 Then row = "D" Else row = "Circle"
         values(reader.RowIndex(CStr(blocks(i)), row), reader.ColumnIndex(CStr(blocks(i)), CStr(keys(i)))) = value
     Next i
-    Set recipe = New CSectionRecipeCircle
-    Set TestFixtureCircleDefinition = TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values)
+    Set recipe = New CSectionRecipeHollowCircle
+    Set TestFixtureCircleDefinition = TestFixtureRecipeDefinition(recipe, "rngHollowCircleGeometry", values)
 End Function
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
@@ -331,7 +331,7 @@ End Function
 ' смысловое имя поля Circle переводится в единственный действующий источник новой таблицы.
 Public Function TestFixtureCircleFieldCell(ByVal workbook As Object, ByVal key As String, Optional ByVal sourceTable As Object = Nothing) As Object
     Dim area As Object, column As String, block As String, row As String
-    If sourceTable Is Nothing Then Set area = workbook.Names("rngCircleGeometry").RefersToRange Else Set area = sourceTable
+    If sourceTable Is Nothing Then Set area = workbook.Names("rngHollowCircleGeometry").RefersToRange Else Set area = sourceTable
     block = "Main": row = "Circle"
     Select Case key
         Case "Circle.Diameter": block = "General": row = "D": column = "val"
@@ -496,7 +496,7 @@ Public Sub TestFixtureResetReinforcement(ByVal typeID As String)
     Set settings = New CSystemSettingsReader: settings.LoadFromWorkbook ThisWorkbook
     Set units = New CUnitSystem: units.LoadFromSettings settings: factor = units.InputLengthToInternal(1#)
     Select Case typeID
-        Case "Circle"
+        Case "HollowCircle"
             rows = Array( _
                 Array("Circle", 40#, 20#, 8#, 0#, 0#, Empty, 0#, "EachBar", "Stacked", Empty, 0#, "EachBar", "Stacked"))
         Case "Rectangles"

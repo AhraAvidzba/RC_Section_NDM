@@ -1,0 +1,10 @@
+{
+  "manifest.json": {
+    "Before": "41a26f07de4ddd12518758b5d80d9a3932a570a0b13934ad2a67c2678a8718f2",
+    "After": "6cc8dcabfca10cb22df89f3fabea869b478b19b0bf56bc50c80a154afc599bed"
+  },
+  "xl/worksheets/sheet4.xml": {
+    "Before": "06e08f05139d75a9154c46d0a6fd564557bcbb2daa4d067da4d1af0e95d0da4d",
+    "After": "2c48c3d9533e5d385517dca665aafde32025445619fd33d93955ff1613002fbc"
+  }
+}

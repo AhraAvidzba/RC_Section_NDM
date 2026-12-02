@@ -62,7 +62,7 @@ try{
    @{Block='Extra';Row='OpeningCircle';Column='d2';Calculation='G52'},@{Block='Extra';Row='OpeningCircle';Column='a2';Calculation='H52'},
    @{Block='Extra';Row='OpeningCircle';Column='d3';Calculation='I52'},@{Block='Extra';Row='OpeningCircle';Column='a3';Calculation='J52'}
   )
-  $circle=$book.Names.Item('rngCircleGeometry').RefersToRange
+  $circle=$book.Names.Item('rngHollowCircleGeometry').RefersToRange
   $seeds=Test-OpeningPresentationValues ($fields.Calculation)
   $calculation=$book.Worksheets.Item('Расчет')
   foreach($field in $fields){

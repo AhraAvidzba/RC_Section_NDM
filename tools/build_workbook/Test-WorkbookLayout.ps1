@@ -54,7 +54,7 @@ try{
   Check-Layout ($item.Name+'.ExcelTables') (($found.Tables | ConvertTo-Json -Compress) -ceq ($item.Tables | ConvertTo-Json -Compress)) $found.Tables $item.Tables
  }
  $headers=@()
- foreach($name in @('rngCircleGeometry','rngRectanglesGeometry','rngPointedSectionGeometry','rngHollowRectangleGeometry')){
+ foreach($name in @('rngHollowCircleGeometry','rngRectanglesGeometry','rngPointedSectionGeometry','rngHollowRectangleGeometry')){
   $table=$book.Names.Item($name).RefersToRange;$cell=$table.Worksheet.Cells.Item($table.Row-1,$table.Column)
   $text=[string]$cell.Value2;$start=$text.IndexOf('(Подробнее)')+1
   $ok=($cell.Interior.Color -eq $layout.SectionHeaders.Color -and $cell.RowHeight -eq $layout.SectionHeaders.Height -and $cell.Characters(1,1).Font.Size -eq $layout.SectionHeaders.FontSize -and $cell.Characters(1,1).Font.Bold)

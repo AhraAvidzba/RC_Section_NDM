@@ -173,9 +173,9 @@ Public Function RunTorsionConcreteWorkbookTests(ByVal storageMode As String) As 
     TestConcreteSet ThisWorkbook.Names("rngUnitSettings").RefersToRange, "Stress", "MPa"
     TestConcreteSet ThisWorkbook.Names("rngUnitSettings").RefersToRange, "Moment", "N*mm"
     modTestPerformance.TestConfigurePerformanceFixture "STRENGTH", 1, "Newton", "Circle", "Normal", "Yes"
-    Dim circleRange As Object: Set circleRange = ThisWorkbook.Names("rngCircleGeometry").RefersToRange
+    Dim circleRange As Object: Set circleRange = ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange
     Dim inputTable As New CSectionInputTable, keyed As New CSectionInputReader
-    inputTable.Initialize "rngCircleGeometry", circleRange.Value2: keyed.Initialize inputTable
+    inputTable.Initialize "rngHollowCircleGeometry", circleRange.Value2: keyed.Initialize inputTable
     circleRange.Cells(keyed.RowIndex("Main", "Circle"), keyed.ColumnIndex("Main", "n")).Value2 = 12
     circleRange.Cells(keyed.RowIndex("Main", "Circle"), keyed.ColumnIndex("Main", "as")).Value2 = 50#
     circleRange.Cells(keyed.RowIndex("Main", "Circle"), keyed.ColumnIndex("Main", "d")).Value2 = 20#

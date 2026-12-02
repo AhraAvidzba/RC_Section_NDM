@@ -243,7 +243,7 @@ Public Function TestRunApiInputAndDataExamples() As String
     TestCheck "table.text", table.Text(3, 2) = "Guide"
     Set context = New CSectionRecipeContext: context.Initialize units: context.AddTable table: context.Seal
     Set units = context.Units: TestNear "context.normalizedUnit", units.InputLengthToInternal(table.Number(2, 2)), 100#
-    Set registry = New CSectionTypeRegistry: Set recipe = registry.CreateRecipe("Circle")
+    Set registry = New CSectionTypeRegistry: Set recipe = registry.CreateRecipe("HollowCircle")
     TestCheck "registry.recipe", Not recipe Is Nothing
     Dim loopRole As ESectionLoopRole, distribution As ERebarDistribution, scope As ERebarDistributionScope, remainder As ERemainderPlacement
     loopRole = LoopOuter: distribution = ByCount: scope = PerPath: remainder = RemainderCenter

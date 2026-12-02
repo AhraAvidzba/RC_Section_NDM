@@ -73,7 +73,7 @@ function Get-ExpectedAlignment([object]$Book) {
         rngRectanglesGeometry = @(@(2,4,4),@(7,8,5),@(10,18,8),@(20,28,9))
     }
     $names = @('rngSystemSettings','rngUnitSettings','rngSignConventionSettings',
-        'rngCircleGeometry','rngRectanglesGeometry','rngPointedSectionGeometry','rngHollowRectangleGeometry',
+        'rngHollowCircleGeometry','rngRectanglesGeometry','rngPointedSectionGeometry','rngHollowRectangleGeometry',
         'rngConcreteMaterialParameters','rngSteelMaterialParameters','rngCalculationProfiles',
         'rngPlotAnnotationSettings','rngLoadCombinations','rngStabilityDurationLoads','rngSP35Table721')
     foreach ($name in $names) {

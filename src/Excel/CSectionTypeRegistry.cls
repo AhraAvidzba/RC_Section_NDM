@@ -21,7 +21,7 @@ Private mRecipes As Object, mRecipeTables As Object ' Рецепты по име
 Private Sub Class_Initialize()
     Set mRecipes = CreateObject("Scripting.Dictionary"): mRecipes.CompareMode = vbTextCompare
     Set mRecipeTables = CreateObject("Scripting.Dictionary"): mRecipeTables.CompareMode = vbTextCompare
-    RegisterRecipe "Circle", New CSectionRecipeCircle, Array("rngCircleGeometry")
+    RegisterRecipe "HollowCircle", New CSectionRecipeHollowCircle, Array("rngHollowCircleGeometry")
     RegisterRecipe "Rectangles", New CSectionRecipeRectangles, Array("rngRectanglesGeometry")
     RegisterRecipe "PointedSection", New CSectionRecipePointedSection, Array("rngPointedSectionGeometry")
     RegisterRecipe "HollowRectangle", New CSectionRecipeHollowRectangle, Array("rngHollowRectangleGeometry")

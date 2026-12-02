@@ -494,8 +494,8 @@ Public Sub TestConfigurePerformanceFixture(ByVal family As String, ByVal count A
     TestPerformanceSetting "Calculation.ZeroMomentPerDepth", "0"
     If shape <> "Saved" Then
         TestPerformanceSetting "Geometry.Source", "Generated"
-        TestPerformanceSetting "Geometry.Type", shape
-        If shape = "Circle" Then TestFixtureInputCell(ThisWorkbook.Names("rngCircleGeometry").RefersToRange, "General", "Do").Value2 = 0# ' Пакеты Circle используют сплошной круг.
+        If shape = "Circle" Then TestPerformanceSetting "Geometry.Type", "HollowCircle" Else TestPerformanceSetting "Geometry.Type", shape
+        If shape = "Circle" Then TestFixtureInputCell(ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange, "General", "Do").Value2 = 0# ' Пакеты Circle используют сплошной круг.
     End If
     Dim capacity As Boolean, crack As Boolean, stability As Boolean
     capacity = InStr(family, "CAPACITY") > 0 Or family = "MIXED"

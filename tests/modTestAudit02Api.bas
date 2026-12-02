@@ -1480,7 +1480,7 @@ Public Function RunIndependentRowOffsetWorkbookTests() As String
     TestConfigureOffsetWorkbook "Circle", "mm", 100#, 200#
     Set units = New CUnitSystem: units.InitializeDefaults
     Set target = TestOffsetWorkbookTable("Circle")
-    Set inputTable = New CSectionInputTable: inputTable.Initialize "rngCircleGeometry", target.Value2
+    Set inputTable = New CSectionInputTable: inputTable.Initialize "rngHollowCircleGeometry", target.Value2
     TestCheck "offset.input.direct.reader", inputTable.OptionalRowOffset(TestFixtureInput(target.Value2).RowIndex("Extra", "Circle"), TestFixtureInput(target.Value2).ColumnIndex("Extra", "a2"), units) = 100#
     Set cell = TestFixtureCircleFieldCell(ThisWorkbook, "Rebar.AxisOffset2")
     cell.Formula = "=" & TestFixtureCircleFieldCell(ThisWorkbook, "Circle.Diameter").Address() & "/10"
@@ -1547,7 +1547,7 @@ Private Sub TestConfigureOffsetWorkbook(ByVal fixture As String, ByVal unitName 
             TestFixtureInputCell(target, "Detail", "Ho").Value2 = 800# / factor: TestFixtureInputCell(target, "Detail", "Bo").Value2 = 800# / factor
     End Select
     Select Case fixture
-        Case "Circle": Set keyed = TestFixtureInput(TestFixtureRecipeValues("rngCircleGeometry"))
+        Case "Circle": Set keyed = TestFixtureInput(TestFixtureRecipeValues("rngHollowCircleGeometry"))
         Case "Rectangle": Set keyed = TestFixtureInput(TestFixtureRecipeValues("rngRectanglesGeometry"))
         Case "RoundedMixed": Set keyed = TestFixtureInput(TestFixtureRecipeValues("rngPointedSectionGeometry"))
         Case Else: Set keyed = TestFixtureInput(TestFixtureRecipeValues("rngHollowRectangleGeometry"))
@@ -1579,7 +1579,7 @@ End Sub
 Private Function TestOffsetWorkbookTable(ByVal fixture As String) As Object
     Dim name As String
     Select Case fixture
-        Case "Circle": name = "rngCircleGeometry"
+        Case "Circle": name = "rngHollowCircleGeometry"
         Case "Rectangle": name = "rngRectanglesGeometry"
         Case "RoundedMixed": name = "rngPointedSectionGeometry"
         Case Else: name = "rngHollowRectangleGeometry"
@@ -1592,7 +1592,7 @@ End Function
 Private Sub TestOffsetWorkbookRows(ByVal target As Object, ByVal fixture As String, ByRef main As Long, ByRef extra As Long)
     Dim keyed As CSectionInputReader, key As String, typeID As String
     Select Case fixture
-        Case "Circle": typeID = "Circle": key = "Circle"
+        Case "Circle": typeID = "HollowCircle": key = "Circle"
         Case "Rectangle": typeID = "Rectangles": key = "R1.Top"
         Case "RoundedMixed": typeID = "PointedSection": key = "Top"
         Case Else: typeID = "HollowRectangle": key = "Top"
@@ -1665,7 +1665,7 @@ Public Function TestDumpIndependentRowOffsetExamples(ByVal outputDirectory As St
         If index = 6 Then
             TestFixtureCircleFieldCell(ThisWorkbook, "Rebar.StartSetback").Value2 = 150#
             TestFixtureCircleFieldCell(ThisWorkbook, "Rebar.EndSetback").Value2 = 250#
-            TestFixtureInputCell(ThisWorkbook.Names("rngCircleGeometry").RefersToRange, "Main", "Circle", "endMode").Value2 = "IncludeBoth"
+            TestFixtureInputCell(ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange, "Main", "Circle", "endMode").Value2 = "IncludeBoth"
         End If
         If index = 4 Or index = 5 Then
             TestOffsetRebarCell(extra, 10).Value2 = "SideBySide": TestOffsetRebarCell(extra, 9).Value2 = "EverySecondBar"
@@ -1803,13 +1803,13 @@ Public Function RunCircleSetbackTests() As String
         TestFixtureCircleFieldCell(ThisWorkbook, "Rebar.Diameter3").Value2 = 0#
         TestFixtureCircleFieldCell(ThisWorkbook, "Rebar.StartSetback").Value2 = 0#
         TestFixtureCircleFieldCell(ThisWorkbook, "Rebar.EndSetback").Value2 = 0#
-        TestFixtureInputCell(ThisWorkbook.Names("rngCircleGeometry").RefersToRange, "Main", "Circle", "endMode").Value2 = "IncludeStart"
+        TestFixtureInputCell(ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange, "Main", "Circle", "endMode").Value2 = "IncludeStart"
         Set definition = TestReadOffsetWorkbookDefinition(): Set bars = TestFixtureLayout(definition)
         original = TestOffsetBarsSnapshot(bars)
         TestCheck "circle.setback.full.closed", definition.Path("Circle.Axis").IsClosed And bars.Count = 4
         TestCheck "circle.setback.full.first.top", Abs(bars.X(1)) < 0.0000001 And Abs(bars.Y(1) - 100#) < 0.0000001
         TestCheck "circle.setback.full.clockwise", Abs(bars.X(2) - 100#) < 0.0000001 And Abs(bars.Y(2)) < 0.0000001
-        TestFixtureInputCell(ThisWorkbook.Names("rngCircleGeometry").RefersToRange, "Main", "Circle", "endMode").Value2 = "IncludeBoth"
+        TestFixtureInputCell(ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange, "Main", "Circle", "endMode").Value2 = "IncludeBoth"
         TestCheck "circle.setback.full.bottom.left", Abs(bars.X(3)) < 0.0000001 And Abs(bars.Y(3) + 100#) < 0.0000001 And Abs(bars.X(4) + 100#) < 0.0000001 And Abs(bars.Y(4)) < 0.0000001
         For Each column In Array("Rebar.StartSetback", "Rebar.EndSetback")
             TestFixtureCircleFieldCell(ThisWorkbook, CStr(column)).Value2 = 50# * GEOM_PI / factor
@@ -1829,7 +1829,7 @@ Public Function RunCircleSetbackTests() As String
         TestCheck "circle.setback.end.only", Abs(bars.X(1)) < 0.0000001 And Abs(bars.Y(1) - 100#) < 0.0000001 And Abs(bars.X(4) + 100#) < 0.0000001
         TestFixtureCircleFieldCell(ThisWorkbook, "Rebar.StartSetback").Value2 = 0#
         TestFixtureCircleFieldCell(ThisWorkbook, "Rebar.EndSetback").Value2 = 0#
-        TestFixtureInputCell(ThisWorkbook.Names("rngCircleGeometry").RefersToRange, "Main", "Circle", "endMode").Value2 = "IncludeStart"
+        TestFixtureInputCell(ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange, "Main", "Circle", "endMode").Value2 = "IncludeStart"
         Set definition = TestReadOffsetWorkbookDefinition(): Set bars = TestFixtureLayout(definition)
         TestCheck "circle.setback.return.zero", TestOffsetBarsEqual(original, TestOffsetBarsSnapshot(bars))
         For Each column In Array("Rebar.StartSetback", "Rebar.EndSetback")

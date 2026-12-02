@@ -1,0 +1,7 @@
+{
+  "OnlyChangedPart": [
+    "xl/vbaProject.bin"
+  ],
+  "SHA256": "84E25C09F0110324F39FC5B7A68F11E25C90946FE6D674D898C348AB68E926D0",
+  "Reason": "Current Geometry.Type enumeration in the test module for input units."
+}

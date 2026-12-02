@@ -37,7 +37,7 @@ function Get-SystemSettingsCatalog {
         )},
         @{ Name = "GeometrySettings"; Title = "[Геометрия]"; Rows = @(
             @("Geometry.Source", "Generated", "-", "Generated - встроенная геометрия; AutoCAD - импорт Region и замкнутых 2D-полилиний или генерация бетона по точным контурам при пустом слое бетона. Геометрия AutoCAD всегда в мм."),
-            @("Geometry.Type", "Rectangles", "-", "Тип сечения для Geometry.Source = Generated. Поддерживается: PointedSection, HollowRectangle, Circle или Rectangles.")
+            @("Geometry.Type", "Rectangles", "-", "Тип сечения для Geometry.Source = Generated. Поддерживается: PointedSection, HollowRectangle, HollowCircle или Rectangles.")
         )},
         @{ Name = "MeshSettings"; Title = "[Сетка геометрии]"; Rows = @(
             @("Mesh.MinElementArea", "0.000001", "мм2", "Минимальная площадь бетонного элемента или стержня при формировании сечения. Части меньшей площади пропускаются, равной — сохраняются. Применяется к встроенным формам и импорту, включая части после обрезания. Ввод в INPUT Area; 0 отключает фильтр."),
@@ -298,7 +298,7 @@ function Get-ConfigNamedRangeNames {
         "rngSystemSettings",
         "rngUnitSettings",
         "rngSignConventionSettings",
-        "rngCircleGeometry",
+        "rngHollowCircleGeometry",
         "rngRectanglesGeometry",
         "rngPointedSectionGeometry",
         "rngHollowRectangleGeometry",
@@ -328,7 +328,7 @@ function Apply-ConfigNamedRangeBorders {
             # отдельно проверит обязательные имена книги.
             continue
         }
-        if($rangeName -in @('rngCircleGeometry','rngRectanglesGeometry','rngPointedSectionGeometry','rngHollowRectangleGeometry')){
+        if($rangeName -in @('rngHollowCircleGeometry','rngRectanglesGeometry','rngPointedSectionGeometry','rngHollowRectangleGeometry')){
             Format-GeometrySettingsTable $Workbook $rangeName $range
             continue
         }
@@ -526,7 +526,7 @@ function Get-SettingsInstructionCatalog {
     $references = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'NormativeHelpReferences.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     $expected = @('Units','SignConvention','LoadCombinations','StabilityLoads','SP35Table721',
         'ConcreteMaterialParameters','SteelMaterialParameters','CalculationProfiles','MaterialDiagramControlTables',
-        'PlotAnnotationSettings','DependentRebarRows','CircleGeometry','PointedSectionGeometry','HollowRectangleGeometry','RectanglesGeometry')
+        'PlotAnnotationSettings','DependentRebarRows','HollowCircleGeometry','PointedSectionGeometry','HollowRectangleGeometry','RectanglesGeometry')
     foreach ($section in (Get-SystemSettingsCatalog)) {
         foreach ($row in $section.Rows) { $key=[string]$row[0]; if ($key -and -not $key.StartsWith('[')) { $expected += $key } }
     }
@@ -2578,7 +2578,7 @@ function Add-SettingsInstructions {
         "Настройка расчетных профилей" = "CalculationProfiles"
         "Контрольные точки диаграмм" = "MaterialDiagramControlTables"
         "Настройки оформления схемы" = "PlotAnnotationSettings"
-        "Круглое сечение Circle" = "CircleGeometry"
+        "Пустотелое круглое сечение HollowCircle" = "HollowCircleGeometry"
         "Клиновидное сечение PointedSection" = "PointedSectionGeometry"
         "Пустотелый прямоугольник HollowRectangle" = "HollowRectangleGeometry"
         "Набор прямоугольников Rectangles (Г-сечение)" = "RectanglesGeometry"

@@ -98,19 +98,19 @@ Public Function RunRecipeTypeListTests() As String
     Next i
     If typeCell Is Nothing Then Err.Raise 5, "RunRecipeTypeListTests", "Geometry.Type отсутствует в тестовой книге."
     originalValidation = typeCell.Validation.Formula1: originalType = typeCell.Formula
-    originalCircle = ThisWorkbook.Names("rngCircleGeometry").RefersTo
+    originalCircle = ThisWorkbook.Names("rngHollowCircleGeometry").RefersTo
     ids = RegisteredSectionRecipeTypes: count = UBound(ids) - LBound(ids) + 1
     choices = Join(ids, ",")
     Application.Calculation = xlCalculationManual: Application.EnableEvents = False
     Application.ScreenUpdating = False: Application.DisplayAlerts = False
-    ThisWorkbook.Names("rngCircleGeometry").RefersTo = "=#REF!" ' Повреждённая таблица геометрии не нужна обновлению списка.
-    brokenCircle = ThisWorkbook.Names("rngCircleGeometry").RefersTo
+    ThisWorkbook.Names("rngHollowCircleGeometry").RefersTo = "=#REF!" ' Повреждённая таблица геометрии не нужна обновлению списка.
+    brokenCircle = ThisWorkbook.Names("rngHollowCircleGeometry").RefersTo
     typeCell.Validation.Delete: typeCell.Validation.Add xlValidateList, xlValidAlertStop, xlBetween, "stale choice"
     expected = config.Formula: modSectionRecipeSetup.UpdateSectionRecipeTypes
     TestCheck "types.config.allValuesPreserved", TestSameConfigOutsideTypeList(config, expected, Nothing)
     TestCheck "types.current.selection", TestSameConfigOutsideTypeList(config, saved(0), Nothing)
     TestCheck "types.sectionInputsPreserved", TestSameConfigOutsideTypeList(ThisWorkbook.Worksheets("Сечения").Range(CStr(saved(1))), saved(2), Nothing)
-    TestCheck "types.unrelated.name", ThisWorkbook.Names("rngCircleGeometry").RefersTo = brokenCircle
+    TestCheck "types.unrelated.name", ThisWorkbook.Names("rngHollowCircleGeometry").RefersTo = brokenCircle
     TestCheck "types.inline", Left$(typeCell.Validation.Formula1, 1) <> "="
     currentValidation = typeCell.Validation.Formula1 ' Excel может локализовать строку при чтении; отдельные пункты проверяются его собственным Validation.Value.
     TestCheck "types.dropdown", typeCell.Validation.Type = xlValidateList And typeCell.Validation.InCellDropdown
@@ -142,7 +142,7 @@ Failed:
     TestCheck "types.runtime; " & CStr(Err.Number) & "; " & Err.Description, False
 Restore:
     On Error Resume Next
-    If Len(originalCircle) > 0 Then ThisWorkbook.Names("rngCircleGeometry").RefersTo = originalCircle
+    If Len(originalCircle) > 0 Then ThisWorkbook.Names("rngHollowCircleGeometry").RefersTo = originalCircle
     If Not config Is Nothing And Not IsEmpty(saved) Then TestFixtureRestoreInputs config, saved
     If Not typeCell Is Nothing And Len(originalValidation) > 0 Then
         typeCell.Validation.Delete: typeCell.Validation.Add xlValidateList, xlValidAlertStop, xlBetween, originalValidation
@@ -529,7 +529,7 @@ Private Sub TestExplicitEndModes()
     starts = Array(120#, 180#, 120#, 200#): ends = Array(360#, 300#, 280#, 360#)
     singles = Array(240#, 240#, 120#, 360#)
     Dim modeNames As Variant: modeNames = Array("IncludeBoth", "ExcludeBoth", "IncludeStart", "IncludeEnd")
-    values = TestFixtureRecipeValues("rngCircleGeometry")
+    values = TestFixtureRecipeValues("rngHollowCircleGeometry")
     For mode = 0 To 3
         TestFixtureSetInput values, "Main", "Circle", "endMode", CStr(modeNames(mode))
         Set reader = TestFixtureInput(values)
@@ -690,7 +690,7 @@ Private Sub TestCircleSingleEndModes()
     expectedX = Array(100# / Sqr(2#), 100# / Sqr(2#), 0#, -100#, 0#)
     expectedY = Array(-100# / Sqr(2#), -100# / Sqr(2#), 100#, 0#, 100#)
     For mode = 0 To 4
-        values = TestFixtureRecipeValues("rngCircleGeometry")
+        values = TestFixtureRecipeValues("rngHollowCircleGeometry")
         TestFixtureSetInput values, "General", "Do", "val", 0# ' Проверяется сплошной круг с концевыми отступами.
         TestFixtureSetInput values, "General", "D", "val", 300#
         TestFixtureSetInput values, "Main", "Circle", "as", 50#
@@ -700,8 +700,8 @@ Private Sub TestCircleSingleEndModes()
         If mode < 4 Then TestFixtureSetInput values, "Main", "Circle", "s1", 50# * GEOM_PI
         TestFixtureSetInput values, "Extra", "Circle", "d2", 0#
         TestFixtureSetInput values, "Extra", "Circle", "d3", 0#
-        Set recipe = New CSectionRecipeCircle
-        Set layout = TestFixtureAnnotatedLayout(TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values))
+        Set recipe = New CSectionRecipeHollowCircle
+        Set layout = TestFixtureAnnotatedLayout(TestFixtureRecipeDefinition(recipe, "rngHollowCircleGeometry", values))
         TestCheck "endMode.circle.single.count." & CStr(mode), layout.Count = 1
         If layout.Count > 0 Then
             TestNear "endMode.circle.single.x." & CStr(mode), layout.X(1), CDbl(expectedX(mode))
@@ -724,8 +724,8 @@ Private Sub TestCircleClosedEndModes()
     For Each count In Array(1, 4, 5)
         For mode = 0 To 3
             values = TestCircleClosedValues(CStr(modes(mode)), CLng(count))
-            Set recipe = New CSectionRecipeCircle: Set executor = New CRebarRuleExecutor
-            Set layout = TestFixtureAnnotatedLayout(TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values), executor)
+            Set recipe = New CSectionRecipeHollowCircle: Set executor = New CRebarRuleExecutor
+            Set layout = TestFixtureAnnotatedLayout(TestFixtureRecipeDefinition(recipe, "rngHollowCircleGeometry", values), executor)
             wanted = CLng(count): If mode = 0 And wanted > 1 Then wanted = wanted - 1
             TestCheck "endMode.full.circle.count." & CStr(mode) & "." & CStr(count), layout.Count = wanted
             For i = 1 To layout.Count
@@ -756,8 +756,8 @@ Private Sub TestCircleClosedEndModes()
     TestFixtureSetInput values, "Extra", "Circle", "pos3", "Stacked"
     TestFixtureSetInput values, "Extra", "Circle", "a2", 0#
     TestFixtureSetInput values, "Extra", "Circle", "a3", 0#
-    Set executor = New CRebarRuleExecutor: Set recipe = New CSectionRecipeCircle
-    Set layout = TestFixtureAnnotatedLayout(TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values), executor, labels)
+    Set executor = New CRebarRuleExecutor: Set recipe = New CSectionRecipeHollowCircle
+    Set layout = TestFixtureAnnotatedLayout(TestFixtureRecipeDefinition(recipe, "rngHollowCircleGeometry", values), executor, labels)
     For i = 1 To layout.Count
         Select Case layout.Diameter(i)
             Case 20#: mainCount = mainCount + 1
@@ -784,16 +784,16 @@ Private Sub TestCircleClosedEndModes()
         Set diagnostic = executor.DiagnosticAt(i)
         If diagnostic.Code = "DEPENDENT_SOURCE_DUPLICATE_SKIPPED" Then
             diagnosticCount = diagnosticCount + 1
-            TestCheck "endMode.full.circle.dependent.diagnostic.source." & CStr(i), InStr(diagnostic.SourceReference, "rngCircleGeometry") > 0 And Len(diagnostic.RelatedEntityID) > 0
+            TestCheck "endMode.full.circle.dependent.diagnostic.source." & CStr(i), InStr(diagnostic.SourceReference, "rngHollowCircleGeometry") > 0 And Len(diagnostic.RelatedEntityID) > 0
         End If
     Next i
     TestCheck "endMode.full.circle.dependent.diagnostics", diagnosticCount = 2
     values = TestCircleClosedValues("ClosedUniform", 5): code = 0: reason = ""
     On Error Resume Next
-    Set layout = TestFixtureAnnotatedLayout(TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values))
+    Set layout = TestFixtureAnnotatedLayout(TestFixtureRecipeDefinition(recipe, "rngHollowCircleGeometry", values))
     code = Err.Number: reason = Err.Description: Err.Clear
     On Error GoTo 0
-    TestCheck "endMode.full.circle.removed.mode.rejected", code <> 0 And InStr(reason, "rngCircleGeometry[") > 0
+    TestCheck "endMode.full.circle.removed.mode.rejected", code <> 0 And InStr(reason, "rngHollowCircleGeometry[") > 0
     For kind = 0 To 2
         code = 0: Set layout = Nothing
         On Error Resume Next
@@ -813,7 +813,7 @@ End Sub
 ' Готовит явные исходные значения полной окружности радиуса100; дополнительные ряды выключены до специальных проверок.
 Private Function TestCircleClosedValues(ByVal mode As String, ByVal count As Long) As Variant
     Dim values As Variant
-    values = TestFixtureRecipeValues("rngCircleGeometry")
+    values = TestFixtureRecipeValues("rngHollowCircleGeometry")
     TestFixtureSetInput values, "General", "Do", "val", 0# ' Проверяется сплошной круг с концевыми отступами.
     TestFixtureSetInput values, "General", "D", "val", 300#
     TestFixtureSetInput values, "Main", "Circle", "as", 50#

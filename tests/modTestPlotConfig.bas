@@ -937,9 +937,9 @@ Private Sub TestAudit03AutoPlotContracts(ByRef stats As TUiTestStats)
     Set table = fixture.Names.Item("rngSystemSettings").RefersToRange
     TestAudit03SetPlotSetting table, "General.ExecutionReportEnabled", "No"
     TestAudit03SetPlotSetting table, "Geometry.Source", "Generated"
-    TestAudit03SetPlotSetting table, "Geometry.Type", "Circle"
-    TestFixtureInputCell(fixture.Names("rngCircleGeometry").RefersToRange, "General", "Do").Value2 = 0# ' Контроль устойчивости выполняется на сплошном круге.
-    TestAudit03SetPlotSetting table, "Geometry.Source", "Generated": TestAudit03SetPlotSetting table, "Geometry.Type", "Circle" ' Выполняем действительный stability-only запуск без НДС-состояний.
+    TestAudit03SetPlotSetting table, "Geometry.Type", "HollowCircle"
+    TestFixtureInputCell(fixture.Names("rngHollowCircleGeometry").RefersToRange, "General", "Do").Value2 = 0# ' Контроль устойчивости выполняется на сплошном круге.
+    TestAudit03SetPlotSetting table, "Geometry.Source", "Generated": TestAudit03SetPlotSetting table, "Geometry.Type", "HollowCircle" ' Выполняем действительный stability-only запуск без НДС-состояний.
     TestAudit03SetPlotSetting table, "Mesh.StepMode", "User"
     TestAudit03SetPlotSetting table, "Mesh.StepX", "100": TestAudit03SetPlotSetting table, "Mesh.StepY", "100"
     Set profiles = fixture.Names.Item("rngCalculationProfiles").RefersToRange

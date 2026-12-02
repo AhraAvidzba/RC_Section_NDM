@@ -1,0 +1,1215 @@
+{
+  "Status": "PASS",
+  "WorkbookSHA256": "84E25C09F0110324F39FC5B7A68F11E25C90946FE6D674D898C348AB68E926D0",
+  "Checks": {
+    "CanonicalRange": true,
+    "NoCircleRangeAlias": true,
+    "SectionCaption": true,
+    "RoutingType": true,
+    "RoutingRange": true,
+    "TypeLists": true,
+    "HelpCaption": true,
+    "HelpType": true,
+    "GuideClass": true,
+    "NoOldHelpType": true,
+    "NoOldRangeReferences": true,
+    "ShortDashes": true,
+    "NoOldPictureName.xl/drawings/drawing4.xml": true,
+    "NoOldPictureName.xl/drawings/drawing1.xml": true,
+    "NoOldPictureName.xl/drawings/drawing2.xml": true,
+    "NoOldPictureName.xl/drawings/drawing3.xml": true,
+    "ExactNewImage": true,
+    "SamePackageMembers": true,
+    "StylesUnchanged": true,
+    "SameCellAddresses": true,
+    "OnlyNamingTextOrFormulaChanges": true,
+    "LoadsAndResultsPreserved": true,
+    "SameSheetGeometry": true
+  },
+  "CellChanges": [
+    {
+      "Sheet": "Config",
+      "Cell": "D27",
+      "Before": {
+        "Type": "s",
+        "Value": "Тип сечения для Geometry.Source = Generated. Поддерживается: PointedSection, HollowRectangle, Circle или Rectangles.",
+        "Formula": null,
+        "Style": "31"
+      },
+      "After": {
+        "Type": "s",
+        "Value": "Тип сечения для Geometry.Source = Generated. Поддерживается: PointedSection, HollowRectangle, HollowCircle или Rectangles.",
+        "Formula": null,
+        "Style": "31"
+      }
+    },
+    {
+      "Sheet": "Сечения",
+      "Cell": "A2",
+      "Before": {
+        "Type": "s",
+        "Value": "Круглое сечение Circle (Подробнее)",
+        "Formula": null,
+        "Style": "98"
+      },
+      "After": {
+        "Type": "s",
+        "Value": "Пустотелое круглое сечение HollowCircle (Подробнее)",
+        "Formula": null,
+        "Style": "98"
+      }
+    },
+    {
+      "Sheet": "Справка",
+      "Cell": "A979",
+      "Before": {
+        "Type": "s",
+        "Value": "Откройте редактор VBA сочетанием Alt+F11, затем окно проекта сочетанием Ctrl+R. В папке Modules найдите modSectionRecipeApiGuide и блок «МИНИМАЛЬНЫЙ ПРИМЕР». Там приведён целый класс простого сечения, который удобно взять за основу. Штатные классы CSectionRecipeCircle и CSectionRecipeHollowRectangle показывают более сложные варианты.",
+        "Formula": null,
+        "Style": "80"
+      },
+      "After": {
+        "Type": "s",
+        "Value": "Откройте редактор VBA сочетанием Alt+F11, затем окно проекта сочетанием Ctrl+R. В папке Modules найдите modSectionRecipeApiGuide и блок «МИНИМАЛЬНЫЙ ПРИМЕР». Там приведён целый класс простого сечения, который удобно взять за основу. Штатные классы CSectionRecipeHollowCircle и CSectionRecipeHollowRectangle показывают более сложные варианты.",
+        "Formula": null,
+        "Style": "80"
+      }
+    },
+    {
+      "Sheet": "Справка",
+      "Cell": "A1144",
+      "Before": {
+        "Type": "s",
+        "Value": "Круглое сечение",
+        "Formula": null,
+        "Style": "65"
+      },
+      "After": {
+        "Type": "s",
+        "Value": "Пустотелое круглое сечение",
+        "Formula": null,
+        "Style": "65"
+      }
+    },
+    {
+      "Sheet": "Справка",
+      "Cell": "B1145",
+      "Before": {
+        "Type": "s",
+        "Value": "Для круглого сечения выберите Geometry.Type = Circle. В General задайте наружный диаметр D больше 0, диаметр отверстия Do и смещения его центра Xo вправо и Yo вверх относительно центра наружного круга. При Do = 0 строится сплошной круг; смещения и арматура отверстия не используются. Включённое отверстие должно целиком находиться внутри наружного круга.",
+        "Formula": null,
+        "Style": "53"
+      },
+      "After": {
+        "Type": "s",
+        "Value": "Для пустотелого круглого сечения выберите Geometry.Type = HollowCircle. В General задайте наружный диаметр D больше 0, диаметр отверстия Do и смещения его центра Xo вправо и Yo вверх относительно центра наружного круга. При Do = 0 строится сплошной круг; смещения и арматура отверстия не используются. Включённое отверстие должно целиком находиться внутри наружного круга.",
+        "Formula": null,
+        "Style": "53"
+      }
+    },
+    {
+      "Sheet": "Справка",
+      "Cell": "B1265",
+      "Before": {
+        "Type": "s",
+        "Value": "При Generated программа формирует бетон, арматуру, сетку и необязательные размерные подписи по параметрам выбранного типа на листе «Сечения». Тип задаётся Geometry.Type: Circle — круг, PointedSection — клиновидное сечение, HollowRectangle — пустотелый прямоугольник, Rectangles — один или два прямоугольника. Формирование запускается кнопкой «Сформировать сечение», а не сменой значения списка.",
+        "Formula": null,
+        "Style": "53"
+      },
+      "After": {
+        "Type": "s",
+        "Value": "При Generated программа формирует бетон, арматуру, сетку и необязательные размерные подписи по параметрам выбранного типа на листе «Сечения». Тип задаётся Geometry.Type: HollowCircle — пустотелый круг, PointedSection — клиновидное сечение, HollowRectangle — пустотелый прямоугольник, Rectangles — один или два прямоугольника. Формирование запускается кнопкой «Сформировать сечение», а не сменой значения списка.",
+        "Formula": null,
+        "Style": "53"
+      }
+    },
+    {
+      "Sheet": "Справка",
+      "Cell": "B1273",
+      "Before": {
+        "Type": "s",
+        "Value": "Доступны Circle, PointedSection, HollowRectangle и Rectangles. На листе «Сечения» каждому типу соответствует своя таблица с геометрией и армированием. При смене выбранного типа данные остальных сечений сохраняются. Оранжевым выделены доступные поля ввода, включая необязательные.",
+        "Formula": null,
+        "Style": "53"
+      },
+      "After": {
+        "Type": "s",
+        "Value": "Доступны HollowCircle, PointedSection, HollowRectangle и Rectangles. На листе «Сечения» каждому типу соответствует своя таблица с геометрией и армированием. При смене выбранного типа данные остальных сечений сохраняются. Оранжевым выделены доступные поля ввода, включая необязательные.",
+        "Formula": null,
+        "Style": "53"
+      }
+    },
+    {
+      "Sheet": "Справка",
+      "Cell": "B1681",
+      "Before": {
+        "Type": "s",
+        "Value": "Для Circle, Rectangles, PointedSection и HollowRectangle контур приходит из генератора вместе с прямыми участками и дугами. Дуги передаются как дуговые сегменты полилинии, а не как набор коротких линий.",
+        "Formula": null,
+        "Style": "53"
+      },
+      "After": {
+        "Type": "s",
+        "Value": "Для HollowCircle, Rectangles, PointedSection и HollowRectangle контур приходит из генератора вместе с прямыми участками и дугами. Дуги передаются как дуговые сегменты полилинии, а не как набор коротких линий.",
+        "Formula": null,
+        "Style": "53"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "BS7",
+      "Before": {
+        "Type": "inlineStr",
+        "Value": "Circle",
+        "Formula": null,
+        "Style": "198"
+      },
+      "After": {
+        "Type": "inlineStr",
+        "Value": "HollowCircle",
+        "Formula": null,
+        "Style": "198"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "BT7",
+      "Before": {
+        "Type": "inlineStr",
+        "Value": "rngCircleGeometry",
+        "Formula": null,
+        "Style": "199"
+      },
+      "After": {
+        "Type": "inlineStr",
+        "Value": "rngHollowCircleGeometry",
+        "Formula": null,
+        "Style": "199"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B28",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D28",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "H28",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "I28",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B29",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D29",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "H29",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "I29",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B30",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D30",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "H30",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "I30",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B31",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D31",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "H31",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "I31",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B32",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D32",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "H32",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "I32",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B33",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D33",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "H33",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "I33",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B34",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D34",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "H34",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "I34",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B35",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D35",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "H35",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "286"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "I35",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "265"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B39",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D39",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B40",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D40",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B41",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D41",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B42",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D42",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B43",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D43",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B44",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D44",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B45",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D45",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B46",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "285"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D46",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "287"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B51",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "356"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "356"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D51",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "332"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "332"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B52",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "356"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "356"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D52",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "332"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "332"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B53",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "356"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "356"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D53",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "332"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "332"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B54",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "356"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "356"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D54",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "332"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "332"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B55",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "356"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "356"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D55",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "332"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "332"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B56",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "356"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "356"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D56",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "332"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "332"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B57",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "356"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "356"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D57",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "332"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "332"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "B58",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "363"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "363"
+      }
+    },
+    {
+      "Sheet": "Расчет",
+      "Cell": "D58",
+      "Before": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "365"
+      },
+      "After": {
+        "Type": null,
+        "Value": "",
+        "Formula": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+        "Style": "365"
+      }
+    }
+  ]
+}

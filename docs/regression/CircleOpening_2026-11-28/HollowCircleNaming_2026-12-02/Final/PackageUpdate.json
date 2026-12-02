@@ -1,0 +1,406 @@
+{
+  "BaselineSHA256": "C9D74C4AA15AC97384454121C917BCB07A31D52E4634CAFCD5254051E72AC605",
+  "FreshSHA256": "ED539B2358C0C20922D318577C798A4D2BB145DA993AE44E65A5E0DF4021B863",
+  "TextChanges": [
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "Circle",
+      "New": "HollowCircle"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "rngCircleGeometry",
+      "New": "rngHollowCircleGeometry"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A1)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A2)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A3)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A4)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A5)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A6)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A7)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,4,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,4,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,3,0)+ROW(A8)-1,5,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A1)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A2)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A3)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A4)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A5)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A6)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A7)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,6,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,5,0)+ROW(A8)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A1)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A2)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A3)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A4)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A5)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A6)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A7)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1,1,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")",
+      "New": "IF(VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1 <= VLOOKUP($E$20,$BS$7:$BZ$10,8,0), INDEX((rngHollowCircleGeometry,rngRectanglesGeometry,rngPointedSectionGeometry,rngHollowRectangleGeometry),VLOOKUP($E$20,$BS$7:$BZ$10,7,0)+ROW(A8)-1,2,MATCH(VLOOKUP($E$20,$BS$7:$BZ$10,2,0),{\"rngHollowCircleGeometry\",\"rngRectanglesGeometry\",\"rngPointedSectionGeometry\",\"rngHollowRectangleGeometry\"},0)), \"\")"
+    },
+    {
+      "Part": "xl/worksheets/sheet4.xml",
+      "Old": "\"Circle,Rectangles,PointedSection,HollowRectangle\"",
+      "New": "\"HollowCircle,Rectangles,PointedSection,HollowRectangle\""
+    },
+    {
+      "Part": "xl/worksheets/sheet1.xml",
+      "Old": "\"Circle,Rectangles,PointedSection,HollowRectangle\"",
+      "New": "\"HollowCircle,Rectangles,PointedSection,HollowRectangle\""
+    },
+    {
+      "Part": "xl/sharedStrings.xml",
+      "Old": "Тип сечения для Geometry.Source = Generated. Поддерживается: PointedSection, HollowRectangle, Circle или Rectangles.",
+      "New": "Тип сечения для Geometry.Source = Generated. Поддерживается: PointedSection, HollowRectangle, HollowCircle или Rectangles."
+    },
+    {
+      "Part": "xl/sharedStrings.xml",
+      "Old": "Круглое сечение",
+      "New": "Пустотелое круглое сечение"
+    },
+    {
+      "Part": "xl/sharedStrings.xml",
+      "Old": "Для круглого сечения выберите Geometry.Type = Circle. В General задайте наружный диаметр D больше 0, диаметр отверстия Do и смещения его центра Xo вправо и Yo вверх относительно центра наружного круга. При Do = 0 строится сплошной круг; смещения и арматура отверстия не используются. Включённое отверстие должно целиком находиться внутри наружного круга.",
+      "New": "Для пустотелого круглого сечения выберите Geometry.Type = HollowCircle. В General задайте наружный диаметр D больше 0, диаметр отверстия Do и смещения его центра Xo вправо и Yo вверх относительно центра наружного круга. При Do = 0 строится сплошной круг; смещения и арматура отверстия не используются. Включённое отверстие должно целиком находиться внутри наружного круга."
+    },
+    {
+      "Part": "xl/sharedStrings.xml",
+      "Old": "При Generated программа формирует бетон, арматуру, сетку и необязательные размерные подписи по параметрам выбранного типа на листе «Сечения». Тип задаётся Geometry.Type: Circle — круг, PointedSection — клиновидное сечение, HollowRectangle — пустотелый прямоугольник, Rectangles — один или два прямоугольника. Формирование запускается кнопкой «Сформировать сечение», а не сменой значения списка.",
+      "New": "При Generated программа формирует бетон, арматуру, сетку и необязательные размерные подписи по параметрам выбранного типа на листе «Сечения». Тип задаётся Geometry.Type: HollowCircle — пустотелый круг, PointedSection — клиновидное сечение, HollowRectangle — пустотелый прямоугольник, Rectangles — один или два прямоугольника. Формирование запускается кнопкой «Сформировать сечение», а не сменой значения списка."
+    },
+    {
+      "Part": "xl/sharedStrings.xml",
+      "Old": "Доступны Circle, PointedSection, HollowRectangle и Rectangles. На листе «Сечения» каждому типу соответствует своя таблица с геометрией и армированием. При смене выбранного типа данные остальных сечений сохраняются. Оранжевым выделены доступные поля ввода, включая необязательные.",
+      "New": "Доступны HollowCircle, PointedSection, HollowRectangle и Rectangles. На листе «Сечения» каждому типу соответствует своя таблица с геометрией и армированием. При смене выбранного типа данные остальных сечений сохраняются. Оранжевым выделены доступные поля ввода, включая необязательные."
+    },
+    {
+      "Part": "xl/sharedStrings.xml",
+      "Old": "Для Circle, Rectangles, PointedSection и HollowRectangle контур приходит из генератора вместе с прямыми участками и дугами. Дуги передаются как дуговые сегменты полилинии, а не как набор коротких линий.",
+      "New": "Для HollowCircle, Rectangles, PointedSection и HollowRectangle контур приходит из генератора вместе с прямыми участками и дугами. Дуги передаются как дуговые сегменты полилинии, а не как набор коротких линий."
+    },
+    {
+      "Part": "xl/sharedStrings.xml",
+      "Old": "Откройте редактор VBA сочетанием Alt+F11, затем окно проекта сочетанием Ctrl+R. В папке Modules найдите modSectionRecipeApiGuide и блок «МИНИМАЛЬНЫЙ ПРИМЕР». Там приведён целый класс простого сечения, который удобно взять за основу. Штатные классы CSectionRecipeCircle и CSectionRecipeHollowRectangle показывают более сложные варианты.",
+      "New": "Откройте редактор VBA сочетанием Alt+F11, затем окно проекта сочетанием Ctrl+R. В папке Modules найдите modSectionRecipeApiGuide и блок «МИНИМАЛЬНЫЙ ПРИМЕР». Там приведён целый класс простого сечения, который удобно взять за основу. Штатные классы CSectionRecipeHollowCircle и CSectionRecipeHollowRectangle показывают более сложные варианты."
+    },
+    {
+      "Part": "xl/sharedStrings.xml",
+      "Old": "Круглое сечение Circle ",
+      "New": "Пустотелое круглое сечение HollowCircle "
+    },
+    {
+      "Part": "docProps/app.xml",
+      "Old": "rngCircleGeometry",
+      "New": "rngHollowCircleGeometry"
+    }
+  ],
+  "ImagePart": "xl/media/image1.png",
+  "ImageSHA256": "41BAEE305CC22672B846F1BBEB82A546B116EFD2C13A374A4CC6D014197C33C3",
+  "ChangedParts": [
+    "docProps/app.xml",
+    "xl/drawings/drawing2.xml",
+    "xl/media/image1.png",
+    "xl/sharedStrings.xml",
+    "xl/vbaProject.bin",
+    "xl/workbook.xml",
+    "xl/worksheets/sheet1.xml",
+    "xl/worksheets/sheet2.xml",
+    "xl/worksheets/sheet4.xml"
+  ],
+  "UnchangedParts": 136,
+  "CandidateSHA256": "4DAB8DDE61AEEA1135AC9F086491A305B65E50CC7A392BA2AEDF1FF0BD787CAB"
+}

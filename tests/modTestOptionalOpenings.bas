@@ -35,7 +35,7 @@ Public Function RunOptionalOpeningTests() As String
     Dim dx As Double, dy As Double, ray As Double, expected As Long, j As Long
     Dim found As Boolean, region As CConcreteRegion, query As CSectionGeometryQuery
     Dim requiredRow As Variant, inputReader As CSectionInputReader
-    Set recipe = New CSectionRecipeCircle
+    Set recipe = New CSectionRecipeHollowCircle
     For scenario = 0 To 3
         values = TestCircleValues()
         If scenario = 1 Then
@@ -47,7 +47,7 @@ Public Function RunOptionalOpeningTests() As String
             TestPut values, "General", "Xo", "val", CVErr(xlErrValue): TestPut values, "General", "Yo", "val", "bad"
             TestPut values, "Main", "OpeningCircle", "as", "bad": TestPut values, "Main", "OpeningCircle", "d", "bad"
         End If
-        Set definition = TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values)
+        Set definition = TestFixtureRecipeDefinition(recipe, "rngHollowCircleGeometry", values)
         Set builder = New CSectionBuilder: Set model = TestBuild(definition, builder)
         Set region = definition.ConcreteDomain: Set query = New CSectionGeometryQuery
         TestCheck "circle.loops." & scenario, region.LoopCount = IIf(scenario = 3, 1, 2)
@@ -92,22 +92,22 @@ Public Function RunOptionalOpeningTests() As String
         End If
     Next scenario
     values = TestCircleValues(): TestPut values, "General", "Do", "val", -1#
-    TestCheck "circle.negative.rejected", TestRejected(recipe, "rngCircleGeometry", values, "Do")
+    TestCheck "circle.negative.rejected", TestRejected(recipe, "rngHollowCircleGeometry", values, "Do")
     values = TestCircleValues(): TestPut values, "General", "Do", "val", 1100#
-    TestCheck "circle.oversized.rejected", TestRejected(recipe, "rngCircleGeometry", values)
+    TestCheck "circle.oversized.rejected", TestRejected(recipe, "rngHollowCircleGeometry", values)
     values = TestCircleValues(): TestPut values, "General", "Xo", "val", 350#
-    TestCheck "circle.tangent.rejected", TestRejected(recipe, "rngCircleGeometry", values)
+    TestCheck "circle.tangent.rejected", TestRejected(recipe, "rngHollowCircleGeometry", values)
     values = TestCircleValues(): TestPut values, "General", "Xo", "val", 400#
-    TestCheck "circle.intersection.rejected", TestRejected(recipe, "rngCircleGeometry", values)
+    TestCheck "circle.intersection.rejected", TestRejected(recipe, "rngHollowCircleGeometry", values)
     values = TestCircleValues(): TestPut values, "Main", "OpeningCircle", "d", 0#: TestPut values, "Main", "OpeningCircle", "as", "bad"
-    Set definition = TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values)
+    Set definition = TestFixtureRecipeDefinition(recipe, "rngHollowCircleGeometry", values)
     Set builder = New CSectionBuilder: Set model = TestBuild(definition, builder)
     TestCheck "circle.no.inner.row", model.RebarCount = 8 And TestAnnotation(model, "REBAR_Opening.Circle") = 0
     For Each requiredRow In Array(Array("General", "Xo"), Array("General", "Yo"), Array("Main", "OpeningCircle"), Array("Extra", "OpeningCircle"))
         values = TestCircleValues(): TestPut values, "General", "Do", "val", 0#
         Set inputReader = TestFixtureInput(values)
         values(inputReader.RowIndex(CStr(requiredRow(0)), CStr(requiredRow(1))), 1) = "Removed"
-        TestCheck "circle.disabled.required.row." & CStr(requiredRow(0)) & "." & CStr(requiredRow(1)), TestRejected(recipe, "rngCircleGeometry", values, CStr(requiredRow(1)))
+        TestCheck "circle.disabled.required.row." & CStr(requiredRow(0)) & "." & CStr(requiredRow(1)), TestRejected(recipe, "rngHollowCircleGeometry", values, CStr(requiredRow(1)))
     Next requiredRow
     TestCheck "point.zero.direction.rejected", TestPointProjectionRejected(False)
     TestCheck "point.normal.conflict.rejected", TestPointProjectionRejected(True)
@@ -162,7 +162,7 @@ End Sub
 Private Sub TestCircleExtra()
     Dim values As Variant, definition As CSectionDefinition, recipe As ISectionRecipe, builder As CSectionBuilder, model As CSectionModel
     Dim binding As Variant, location As Variant, i As Long, count As Long, owner As Long, radius As Double, expected As Long
-    Set recipe = New CSectionRecipeCircle
+    Set recipe = New CSectionRecipeHollowCircle
     Dim options As CRebarRuleOptions, cloned As CRebarRuleOptions
     Set options = New CRebarRuleOptions: options.ProjectTowardPoint = True
     options.ProjectionPointX = 100#: options.ProjectionPointY = -60#
@@ -174,7 +174,7 @@ Private Sub TestCircleExtra()
             TestPut values, "Extra", "OpeningCircle", "d2", 12#: TestPut values, "Extra", "OpeningCircle", "d3", 10#
             TestPut values, "Extra", "OpeningCircle", "bind2", binding: TestPut values, "Extra", "OpeningCircle", "bind3", "EachBar"
             TestPut values, "Extra", "OpeningCircle", "pos2", location: TestPut values, "Extra", "OpeningCircle", "pos3", "Stacked"
-            Set definition = TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values)
+            Set definition = TestFixtureRecipeDefinition(recipe, "rngHollowCircleGeometry", values)
             Set builder = New CSectionBuilder: Set model = TestBuild(definition, builder)
             expected = IIf(binding = "EverySecondBar", 4, 8): count = 0
             For i = 1 To builder.Rules.PositionCount
@@ -220,7 +220,7 @@ End Function
 ' Возвращает независимый числовой ввод круга в миллиметрах, с одним наружным и внутренним рядом.
 Private Function TestCircleValues() As Variant
     Dim values As Variant
-    values = TestFixtureRecipeValues("rngCircleGeometry")
+    values = TestFixtureRecipeValues("rngHollowCircleGeometry")
     TestPut values, "General", "D", "val", 1000#: TestPut values, "General", "Do", "val", 300#
     TestPut values, "General", "Xo", "val", 0#: TestPut values, "General", "Yo", "val", 0#
     TestPut values, "Main", "Circle", "as", 50#: TestPut values, "Main", "Circle", "d", 20#: TestPut values, "Main", "Circle", "n", 8
@@ -294,7 +294,7 @@ Public Function RunOptionalOpeningWorkbookTests() As String
     calcFields = Array("E20", "G28", "G29", "G30", "G31", "G40", "H40")
     For i = 0 To 6: savedCalc(i) = calc.Range(CStr(calcFields(i))).Formula: Next i
     events = Application.EnableEvents: Application.EnableEvents = False
-    calc.Range("E20").Value2 = "Circle"
+    calc.Range("E20").Value2 = "HollowCircle"
     calc.Range("G28").Value2 = 1000#: calc.Range("G29").Value2 = 300#
     calc.Range("G30").Value2 = 100#: calc.Range("G31").Value2 = -60#
     calc.Range("G40").Value2 = 40#: calc.Range("H40").Value2 = 16#
@@ -304,13 +304,13 @@ Public Function RunOptionalOpeningWorkbookTests() As String
     TestCheck "workbook.calc.Yo", calc.Range("B31").Value2 = "Yo"
     TestCheck "workbook.calc.inner.main", calc.Range("B40").Value2 = "OpeningCircle"
     TestCheck "workbook.calc.inner.extra", calc.Range("B52").Value2 = "OpeningCircle"
-    Set inputReader = TestFixtureInput(ThisWorkbook.Names("rngCircleGeometry").RefersToRange.Value2)
+    Set inputReader = TestFixtureInput(ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange.Value2)
     TestNear "workbook.link.Do", inputReader.Number("General", "Do"), 300#
     TestNear "workbook.link.Xo", inputReader.Number("General", "Xo"), 100#
     TestNear "workbook.link.Yo", inputReader.Number("General", "Yo"), -60#
     TestNear "workbook.link.inner.as", inputReader.Number("Main", "OpeningCircle", "as"), 40#
     TestNear "workbook.link.inner.d", inputReader.Number("Main", "OpeningCircle", "d"), 16#
-    Set recipe = New CSectionRecipeCircle
+    Set recipe = New CSectionRecipeHollowCircle
     For Each unitName In Array("mm", "cm", "m")
         ThisWorkbook.Names("rngUnitSettings").RefersToRange.Cells(2, 2).Value2 = unitName
         ThisWorkbook.Names("rngUnitSettings").RefersToRange.Cells(2, 3).Value2 = unitName
@@ -326,7 +326,7 @@ Public Function RunOptionalOpeningWorkbookTests() As String
                 values(inputReader.RowIndex("Main", CStr(key)), inputReader.ColumnIndex("Main", CStr(column))) = inputReader.Number("Main", CStr(key), CStr(column)) / factor
             Next column
         Next key
-        Set definition = TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values, units)
+        Set definition = TestFixtureRecipeDefinition(recipe, "rngHollowCircleGeometry", values, units)
         TestNear "units.area." & unitName, definition.ConcreteDomain.Area, GEOM_PI * (500# ^ 2 - 150# ^ 2)
         Set builder = New CSectionBuilder: Set model = TestBuild(definition, builder)
         Set properties = New CSectionPropertiesCalculator: properties.PrepareSnapshot model
@@ -389,7 +389,7 @@ Public Function TestOptionalOpeningPreview(ByVal directory As String) As String
     values = TestCircleValues(): TestPut values, "General", "Xo", "val", 100#: TestPut values, "General", "Yo", "val", -60#
     TestPut values, "Extra", "OpeningCircle", "d2", 12#: TestPut values, "Extra", "OpeningCircle", "pos2", "Stacked"
     TestPut values, "Extra", "OpeningCircle", "bind2", "EachBar"
-    Set recipe = New CSectionRecipeCircle: Set definition = TestFixtureRecipeDefinition(recipe, "rngCircleGeometry", values)
+    Set recipe = New CSectionRecipeHollowCircle: Set definition = TestFixtureRecipeDefinition(recipe, "rngHollowCircleGeometry", values)
     Set builder = New CSectionBuilder: Set model = TestBuild(definition, builder)
     TestOptionalOpeningPreview = modTestShapeArchitecture.TestPreparedPreviewSnapshot("CircleOpening", model, directory)
 End Function

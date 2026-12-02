@@ -2,7 +2,7 @@ VERSION 1.0 CLASS
 BEGIN
   MultiUse = -1  'True
 END
-Attribute VB_Name = "CSectionRecipeCircle"
+Attribute VB_Name = "CSectionRecipeHollowCircle"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = False
@@ -10,9 +10,10 @@ Attribute VB_Exposed = False
 Option Explicit
 
 ' ==========================================================================
-' Круглое бетонное сечение с арматурой
+' Пустотелое круглое бетонное сечение с арматурой
 ' ==========================================================================
 ' Класс читает размеры бетона и армирование из блоков General, Main и Extra таблицы круга на листе «Сечения».
+' Do = 0 задаёт сплошной круг; смещения и армирование отключённого отверстия не используются.
 ' Основной ряд арматуры располагается по окружности на расстоянии as от края бетона. Второй и
 ' третий ряды привязаны к стержням первого ряда и могут находиться рядом с ними или глубже.
 '
@@ -52,11 +53,11 @@ Private Function ISectionRecipe_CreateDefinition(ByVal context As CSectionRecipe
     On Error GoTo InvalidGeometry
     Dim reader As CSectionInputReader, facade As CSectionDefinitionBuilder
     Dim diameter As Double, rebar As TCircleRebar, opening As TCircleOpening
-    Set reader = context.Reader("rngCircleGeometry") ' Находим поля таблицы по ключам и используем единицы ввода.
+    Set reader = context.Reader("rngHollowCircleGeometry") ' Находим поля таблицы по ключам и используем единицы ввода.
     diameter = reader.PositiveLength("General", "D")
     ReadRebarInputs reader, diameter, rebar ' Читаем только параметры включённых рядов.
     ReadOpeningInputs reader, rebar, opening ' Нулевое отверстие не требует смещений и внутренней арматуры.
-    Set facade = New CSectionDefinitionBuilder: facade.Initialize "Circle" ' Создаём сборщик описания сечения.
+    Set facade = New CSectionDefinitionBuilder: facade.Initialize "HollowCircle" ' Создаём сборщик описания сечения.
     AddGeometry facade, diameter ' Добавляем круговую границу бетона.
     If opening.Diameter > 0# Then AddOpeningGeometry facade, opening
     AddReinforcement facade, diameter, rebar ' Создаём линии арматуры и задаём правила размещения стержней.
@@ -69,7 +70,7 @@ Private Function ISectionRecipe_CreateDefinition(ByVal context As CSectionRecipe
     Set ISectionRecipe_CreateDefinition = facade.Finish ' Завершаем и возвращаем проверенное описание сечения.
     Exit Function
 InvalidGeometry:
-    SectionRecipeGeometryError "CSectionRecipeCircle", opening.Source
+    SectionRecipeGeometryError "CSectionRecipeHollowCircle", opening.Source
 End Function
 
 ' Читает только включённое отверстие и диаметр его ряда. as нужен при активной проекции.

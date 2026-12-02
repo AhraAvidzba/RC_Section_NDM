@@ -1,0 +1,24 @@
+{
+  "Status": "PASS_DIRECTED_SCOPE",
+  "RecipeLogicOnlyNamingChanges": true,
+  "WorkbookSHA256": "84E25C09F0110324F39FC5B7A68F11E25C90946FE6D674D898C348AB68E926D0",
+  "ExportSHA256": "CAE19C1047129DEF722F064C25863B987D4841D77E2AAFFFB63292666BA9F739",
+  "CircleCases": 28,
+  "CirclePhysicalRows": 15524,
+  "HollowCases": 22,
+  "HollowPhysicalRows": 39722,
+  "DirectedExecutions": 12,
+  "MatrixExecutions": 4,
+  "PackageChecks": 147,
+  "PreservationChecks": 23,
+  "FinalTestCatalogOnlySourceChange": [
+    "modTestWorkbookInterface"
+  ],
+  "ReusedPhysicalAndVisualEvidence": "Finalization changed only xl/vbaProject.bin; physical runtime sources unchanged; all non-VBA package parts are identical to the compared and visually reviewed candidate.",
+  "NativeLists": "User explicitly will verify Geometry.Type and illustration selector later (2026-12-02). No native UI PASS claimed.",
+  "Visual": "Native Excel PDF exports inspected: title fits, new image has the correct proportions, Help text is complete.",
+  "HistoricalRuns": "Existing full-run evidence is unchanged. No new full run.",
+  "PrimaryArchiveFiles": 81,
+  "DWGSHA256": "ACF20B59DC188876E94FDAA3E35363FA19403B68DAADF41184438E9FD044D83B",
+  "IllustrationSHA256": "41BAEE305CC22672B846F1BBEB82A546B116EFD2C13A374A4CC6D014197C33C3"
+}

@@ -28,7 +28,7 @@ Public Function RunAudit03GeneralGeometryConfigTests(Optional ByRef passed As Lo
     Set system = ThisWorkbook.Names.Item("rngSystemSettings").RefersToRange
     Set unitsRange = ThisWorkbook.Names.Item("rngUnitSettings").RefersToRange
     Set profiles = ThisWorkbook.Names.Item("rngCalculationProfiles").RefersToRange
-    Set circleRange = ThisWorkbook.Names.Item("rngCircleGeometry").RefersToRange
+    Set circleRange = ThisWorkbook.Names.Item("rngHollowCircleGeometry").RefersToRange
     savedSystem = system.Formula: savedUnits = unitsRange.Formula
     savedProfiles = profiles.Formula: savedCircle = circleRange.Formula
     originalName = ThisWorkbook.Names.Item("rngSystemSettings").RefersTo
@@ -93,7 +93,7 @@ Private Sub TestConfigureGeneralFixture(ByVal system As Object, ByVal unitsRange
         unitsRange.Cells(row, 2).Value2 = value: unitsRange.Cells(row, 4).Value2 = value
     Next row
     TestSetValue system, "Geometry.Source", "Generated"
-    TestSetValue system, "Geometry.Type", "Circle"
+    TestSetValue system, "Geometry.Type", "HollowCircle"
     TestSetValue system, "Mesh.MinElementArea", 0# ' Сценарии геометрии и перевода единиц сравнивают одну сетку без независимого отбора по площади.
     TestSetValue system, "Mesh.CellGeometry", "Adaptive" ' Проверки глубины 1/4 относятся к адаптивной квадратуре; пользовательское значение по умолчанию проверяется отдельно.
     TestSetValue system, "Mesh.StepMode", "User"
@@ -140,7 +140,7 @@ Private Sub TestCheckGeometryAndMesh(ByRef stats As TGeneralConfigStats, ByVal s
         TestFixtureInputCell(hollowRange, "General", CStr(keys(i))).Value2 = values(i)
     Next i
     TestFixtureResetReinforcement "HollowRectangle"
-    For Each shape In Array("Circle", "Rectangles", "PointedSection", "HollowRectangle")
+    For Each shape In Array("HollowCircle", "Rectangles", "PointedSection", "HollowRectangle")
         TestSetValue system, "Geometry.Type", CStr(shape)
         Set model = TestBuildModel(stats)
         prefix = "generalGeometry.Geometry.Type." & CStr(shape)
@@ -152,7 +152,7 @@ Private Sub TestCheckGeometryAndMesh(ByRef stats As TGeneralConfigStats, ByVal s
         firstArea = TestConcreteArea(model)
         TestLogLine stats, "GENERAL_MODEL: " & prefix & "|count=" & CStr(model.ConcreteCount) & "|area=" & TestNumberText(firstArea)
     Next shape
-    TestSetValue system, "Geometry.Type", "Circle"
+    TestSetValue system, "Geometry.Type", "HollowCircle"
     Dim baseline As CSectionModel, changed As CSectionModel, key As Variant
     Set baseline = TestBuildModel(stats)
     For Each key In Array("Mesh.StepX", "Mesh.StepY")

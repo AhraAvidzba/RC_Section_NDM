@@ -154,7 +154,7 @@ Public Function TestDumpRecipeRuleContracts(Optional ByVal includePaths As Boole
             Select Case CStr(fixture)
                 Case "Circle"
                     TestConfigureCircleRuleContract scenario
-                    typeID = "Circle"
+                    typeID = "HollowCircle"
                 Case "Rectangle", "LSection", "TwoRectangles"
                     modTestShapeArchitecture.TestConfigureRectanglesScenario CStr(fixture), scenario
                     typeID = "Rectangles"
@@ -255,7 +255,7 @@ Private Sub TestConfigureCircleRuleContract(ByVal scenario As Long)
     Set units = New CUnitSystem
     units.LoadFromSettings settings
     factor = units.InputLengthToInternal(1#)
-    Set table = ThisWorkbook.Names("rngCircleGeometry").RefersToRange
+    Set table = ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange
     Dim fields As Variant, field As Variant, inputCell As Object
     fields = Array("Rebar.Diameter2", "Rebar.Diameter3", "Rebar.Loc2row", "Rebar.Loc3row", "Rebar.Bind2row", "Rebar.Bind3row")
     For Each field In fields

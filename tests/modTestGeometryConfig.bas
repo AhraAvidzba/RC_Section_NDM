@@ -171,10 +171,10 @@ Public Function RunAudit03CircleConfigTests(Optional ByRef passed As Long = 0, _
     Dim savedSystem As Variant, savedCircle As Variant, savedUnits As Variant
     On Error GoTo FailedRun
     Set systemRange = ThisWorkbook.Names.Item("rngSystemSettings").RefersToRange
-    Set circleRange = ThisWorkbook.Names.Item("rngCircleGeometry").RefersToRange
+    Set circleRange = ThisWorkbook.Names.Item("rngHollowCircleGeometry").RefersToRange
     Set unitRange = ThisWorkbook.Names.Item("rngUnitSettings").RefersToRange
     savedSystem = systemRange.Formula: savedCircle = circleRange.Formula: savedUnits = unitRange.Formula
-    TestSetKey systemRange, "Geometry.Type", "Circle"
+    TestSetKey systemRange, "Geometry.Type", "HollowCircle"
     unitRange.Cells(2, 2).Value2 = "mm"
     TestConfigureCircle circleRange
     TestCheckCircleEffects stats, circleRange
@@ -218,7 +218,7 @@ Public Function RunAudit03ShapeConfigTests(Optional ByRef passed As Long = 0, _
     On Error GoTo FailedRun
     Set systemRange = ThisWorkbook.Names.Item("rngSystemSettings").RefersToRange
     Set unitRange = ThisWorkbook.Names.Item("rngUnitSettings").RefersToRange
-    Set circleRange = ThisWorkbook.Names.Item("rngCircleGeometry").RefersToRange
+    Set circleRange = ThisWorkbook.Names.Item("rngHollowCircleGeometry").RefersToRange
     savedSystem = systemRange.Formula: savedUnits = unitRange.Formula: savedCircle = circleRange.Formula
     For Each rangeName In Array("rngRectanglesGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry")
         Set shapeRanges(index) = ThisWorkbook.Names.Item(CStr(rangeName)).RefersToRange
@@ -235,7 +235,7 @@ Public Function RunAudit03ShapeConfigTests(Optional ByRef passed As Long = 0, _
         TestCheckShapeEffects stats, target, shapeName
         TestCheckShapeInactiveModes stats, target, shapeName
         TestCheckShapeUnits stats, target, unitRange, shapeName
-        TestSetKey systemRange, "Geometry.Type", "Circle"
+        TestSetKey systemRange, "Geometry.Type", "HollowCircle"
         TestCheckShapeInactive stats, target, shapeName
     Next index
     TestSetKey systemRange, "Geometry.Type", "HollowRectangle"
@@ -333,7 +333,7 @@ Public Function RunAudit03CircleRebarInputTests(Optional ByRef passed As Long = 
     Dim names As Variant, keys As Variant, key As Variant, bad As Variant, badValues As Variant
     Dim i As Long, cases As Long, cell As Object, savedKey As Variant, label As Object
     Dim baseline As Variant, prefix As String, offKey As Variant, offValue As Variant, ignored As Variant
-    names = Array("rngSystemSettings", "rngUnitSettings", "rngCircleGeometry", "rngRectanglesGeometry")
+    names = Array("rngSystemSettings", "rngUnitSettings", "rngHollowCircleGeometry", "rngRectanglesGeometry")
     keys = Array("Circle.Diameter", "Rebar.AxisDistance", "Rebar.Count", "Rebar.Diameter", _
         "Rebar.Diameter2", "Rebar.Diameter3", "Rebar.Loc2row", "Rebar.Loc3row")
     On Error GoTo FailedRun
@@ -342,7 +342,7 @@ Public Function RunAudit03CircleRebarInputTests(Optional ByRef passed As Long = 
         saved(i) = ranges(i).Formula
     Next i
     TestSetKey ranges(0), "Geometry.Source", "Generated"
-    TestSetKey ranges(0), "Geometry.Type", "Circle"
+    TestSetKey ranges(0), "Geometry.Type", "HollowCircle"
     ranges(1).Cells(2, 2).Value2 = "mm"
     TestConfigureCircle ranges(2)
     baseline = TestRequiredGeometryRouteSnapshot("Circle", "Rebars")
@@ -635,11 +635,11 @@ End Sub
 Private Sub TestCheckShapeInactive(ByRef stats As TGeometryConfigStats, ByVal target As Object, ByVal shapeName As String)
     Dim item As Variant, baseline As Variant
     TestConfigureShape target, shapeName
-    TestConfigureCircle ThisWorkbook.Names("rngCircleGeometry").RefersToRange
+    TestConfigureCircle ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange
     baseline = TestShapeSnapshot(TestReadShape())
     For Each item In TestShapeFields(shapeName)
         TestConfigureShape target, shapeName
-        TestConfigureCircle ThisWorkbook.Names("rngCircleGeometry").RefersToRange
+        TestConfigureCircle ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange
         target.Cells(CLng(item(1)), CLng(item(2))).Value2 = item(4)
         TestCheck stats, "shapeConfig." & CStr(item(0)) & ".inactive.type", TestSameShape(baseline, TestShapeSnapshot(TestReadShape()))
     Next item
@@ -929,9 +929,9 @@ Public Function RunAudit03RequiredGeometryInputTests(Optional ByRef passed As Lo
     Dim i As Long, j As Long, item As Variant, route As Variant, bad As Variant
     Dim cell As Object, baseline As Variant, current As Variant, description As String
     Dim errorNumber As Long, prefix As String, caseIndex As Long
-    names = Array("rngSystemSettings", "rngUnitSettings", "rngCircleGeometry", _
+    names = Array("rngSystemSettings", "rngUnitSettings", "rngHollowCircleGeometry", _
         "rngRectanglesGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry")
-    shapes = Array("Circle", "Rectangles", "PointedSection", "HollowRectangle")
+    shapes = Array("HollowCircle", "Rectangles", "PointedSection", "HollowRectangle")
     On Error GoTo FailedRun
     For i = 0 To 5
         Set ranges(i) = ThisWorkbook.Names.Item(CStr(names(i))).RefersToRange
@@ -941,7 +941,7 @@ Public Function RunAudit03RequiredGeometryInputTests(Optional ByRef passed As Lo
     For i = 0 To 3
         shape = CStr(shapes(i))
         TestSetKey ranges(0), "Geometry.Type", shape
-        If shape = "Circle" Then
+        If shape = "HollowCircle" Then
             TestConfigureCircle ranges(i + 2)
             Set cell = TestRequiredGeometryKeyCell(ranges(i + 2), "Circle.Diameter")
             fields = Array(Array("Circle.Diameter", cell.Row - ranges(i + 2).Row + 1, cell.Column - ranges(i + 2).Column + 1, CDbl(cell.Value2)))
@@ -1134,7 +1134,7 @@ Private Sub TestCheckRequiredGeometryCommon(ByRef stats As TGeometryConfigStats,
     Dim key As Variant, bad As Variant, cell As Object, savedValue As Variant
     Dim settings As CSystemSettingsReader, units As CUnitSystem, model As CSectionModel
     Dim errorNumber As Long, description As String, prefix As String, caseIndex As Long
-    TestSetKey systemRange, "Geometry.Type", "Circle": TestSetKey systemRange, "Geometry.Source", "Generated"
+    TestSetKey systemRange, "Geometry.Type", "HollowCircle": TestSetKey systemRange, "Geometry.Source", "Generated"
     TestSetKey systemRange, "Mesh.StepMode", "User" ' Ручные шаги проверяются как активные входы; внешний тест возвращает исходные формулы, включая режим Auto.
     TestSetKey systemRange, "Mesh.CellGeometry", "Adaptive" ' Число уровней границы — активный обязательный вход Adaptive; внешний suite восстанавливает исходный режим сетки.
     TestConfigureCircle circleRange
@@ -1211,7 +1211,7 @@ Public Function RunAudit03RebarFieldConfigTests(Optional ByRef passed As Long = 
     Dim names As Variant, shapes As Variant, shape As String, face As Variant, field As Variant
     Dim i As Long, cases As Long, target As Object
     names = Array("rngSystemSettings", "rngUnitSettings", "rngRectanglesGeometry", _
-        "rngPointedSectionGeometry", "rngHollowRectangleGeometry", "rngCircleGeometry")
+        "rngPointedSectionGeometry", "rngHollowRectangleGeometry", "rngHollowCircleGeometry")
     shapes = Array("Rectangles", "PointedSection", "HollowRectangle")
     On Error GoTo FailedRun
     For i = 0 To 5

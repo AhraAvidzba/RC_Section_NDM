@@ -16,7 +16,7 @@ $sourceHash=(Get-FileHash -LiteralPath $source).Hash
 Copy-Item -LiteralPath $source -Destination $baseline
 Copy-Item -LiteralPath $source -Destination $candidate
 Copy-Item -LiteralPath (Join-Path $root 'workbook/output/VBA_All_Code.txt') -Destination (Join-Path $directory 'BaselineVBA.txt')
-$keys=@('DependentRebarRows','CircleGeometry','PointedSectionGeometry','HollowRectangleGeometry','RectanglesGeometry')
+$keys=@('DependentRebarRows','HollowCircleGeometry','PointedSectionGeometry','HollowRectangleGeometry','RectanglesGeometry')
 $definitions=@(Get-SettingsInstructionCatalog | Where-Object {$_.Key -in $keys})
 if ($definitions.Count -ne 5) {throw 'Expected common help and four section entries.'}
 $definitions | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $directory 'Catalog.json') -Encoding UTF8

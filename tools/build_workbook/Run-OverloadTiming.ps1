@@ -56,7 +56,7 @@ try {
         }
     }
     if($UserCircleCase -or $CircleFixture){
-        $circle=$book.Names.Item('rngCircleGeometry').RefersToRange
+        $circle=$book.Names.Item('rngHollowCircleGeometry').RefersToRange
         $circleValues=[ordered]@{}
         $requested=@{'Circle.Diameter'=300;'Rebar.Count'=8;'Rebar.Diameter'=20;'Rebar.Diameter2'=0;'Rebar.Diameter3'=0}
         for($row=2;$row -le $circle.Rows.Count;$row++){

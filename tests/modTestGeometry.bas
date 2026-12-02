@@ -3025,7 +3025,7 @@ Private Sub TestAudit03CircleCountGuard(ByRef stats As TTestStats)
         On Error GoTo 0
         prefix = "audit03.circle.countGuard." & CStr(scenario)
         TestAssertTrue stats, prefix & ".countReason", errorNumber = vbObjectError + 5530
-        TestAssertTrue stats, prefix & ".table", InStr(1, errorDescription, "rngCircleGeometry", vbBinaryCompare) > 0
+        TestAssertTrue stats, prefix & ".table", InStr(1, errorDescription, "rngHollowCircleGeometry", vbBinaryCompare) > 0
         TestAssertTrue stats, prefix & ".key", InStr(1, errorDescription, "количество", vbTextCompare) > 0
         TestAssertClose stats, prefix & ".beforeCoordinates", CDbl(builder.CreatedPositions), 0#, 0#
         TestAppendLine stats, "CIRCLE_COUNT_ERROR: rows=" & CStr(scenario) & "; number=" & CStr(errorNumber) & "; " & errorDescription
@@ -3041,7 +3041,7 @@ End Sub
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
 ' Проверяет адресный контекст невозможного дополнительного ряда через
-' настоящий reader и временно перемещенный rngCircleGeometry. Геометрический
+' настоящий reader и временно перемещенный rngHollowCircleGeometry. Геометрический
 ' код отказа сохраняется; после ошибки тот же builder строит допустимый ряд.
 Public Function RunAudit03CirclePlacementAddressTests() As String
     Dim stats As TTestStats
@@ -3061,9 +3061,9 @@ Private Sub TestAudit03CirclePlacementAddresses(ByRef stats As TTestStats)
     Dim prefix As String, number As Long, reason As String, axis As Object, diameter As Object
     On Error GoTo FailedRun
     Set config = ThisWorkbook.Worksheets("Config").UsedRange: saved = TestFixtureSaveInputs(config)
-    geometryRef = ThisWorkbook.Names("rngCircleGeometry").RefersTo
+    geometryRef = ThisWorkbook.Names("rngHollowCircleGeometry").RefersTo
     modTestShapeArchitecture.TestConfigureShapeFixture "Circle"
-    Set geometry = ThisWorkbook.Names("rngCircleGeometry").RefersToRange
+    Set geometry = ThisWorkbook.Names("rngHollowCircleGeometry").RefersToRange
     Set previousSheet = ThisWorkbook.ActiveSheet: alerts = Application.DisplayAlerts
     Set sheet = ThisWorkbook.Worksheets.Add
     Set units = New CUnitSystem: units.InitializeDefaults
@@ -3073,7 +3073,7 @@ Private Sub TestAudit03CirclePlacementAddresses(ByRef stats As TTestStats)
         ' Проверяем перенос адресов; ключи фиксируем уже вычисленным снимком,
         ' чтобы относительная формула Extra не ссылалась на старое место Main.
         targetGeometry.Value2 = geometry.Value2
-        ThisWorkbook.Names("rngCircleGeometry").RefersTo = "='" & sheet.Name & "'!" & targetGeometry.Address
+        ThisWorkbook.Names("rngHollowCircleGeometry").RefersTo = "='" & sheet.Name & "'!" & targetGeometry.Address
         TestFixtureCircleFieldCell(ThisWorkbook, "Circle.Diameter").Value2 = 300#
         Set axis = TestFixtureCircleFieldCell(ThisWorkbook, "Rebar.AxisDistance"): axis.Value2 = 20#
         TestFixtureCircleFieldCell(ThisWorkbook, "Rebar.Diameter").Value2 = 20#
@@ -3087,7 +3087,7 @@ Private Sub TestAudit03CirclePlacementAddresses(ByRef stats As TTestStats)
                 Set diameter = TestFixtureCircleFieldCell(ThisWorkbook, "Rebar.Diameter" & CStr(extraRow))
                 diameter.Value2 = 1000#: Set layout = Nothing: number = 0: reason = ""
                 On Error Resume Next
-                Set layout = TestFixtureAnnotatedLayout(TestFixtureWorkbookDefinition("Circle", ThisWorkbook, units), builder)
+                Set layout = TestFixtureAnnotatedLayout(TestFixtureWorkbookDefinition("HollowCircle", ThisWorkbook, units), builder)
                 number = Err.Number: reason = Err.Description: Err.Clear
                 On Error GoTo FailedRun
                 prefix = "audit03.circle.placementAddress." & CStr(position) & "." & CStr(extraRow) & "." & CStr(location)
@@ -3100,7 +3100,7 @@ Private Sub TestAudit03CirclePlacementAddresses(ByRef stats As TTestStats)
                 TestAssertTrue stats, prefix & ".action", InStr(1, reason, "уменьшите", vbTextCompare) > 0
                 TestAppendLine stats, "CIRCLE_PLACEMENT_ERROR: " & prefix & "; " & reason
                 diameter.Value2 = 10#
-                Set layout = TestFixtureAnnotatedLayout(TestFixtureWorkbookDefinition("Circle", ThisWorkbook, units), builder)
+                Set layout = TestFixtureAnnotatedLayout(TestFixtureWorkbookDefinition("HollowCircle", ThisWorkbook, units), builder)
                 TestAssertTrue stats, prefix & ".recovery", layout.Count = 8 * extraRow
             Next location
         Next extraRow
@@ -3111,7 +3111,7 @@ FailedRun:
     TestAppendLine stats, "FAIL: audit03.circle.placementAddress.runtime; " & CStr(Err.Number) & "; " & Err.Description
 Restore:
     On Error Resume Next
-    If Len(geometryRef) > 0 Then ThisWorkbook.Names("rngCircleGeometry").RefersTo = geometryRef
+    If Len(geometryRef) > 0 Then ThisWorkbook.Names("rngHollowCircleGeometry").RefersTo = geometryRef
     If Not config Is Nothing And IsArray(saved) Then TestFixtureRestoreInputs config, saved
     If Not previousSheet Is Nothing Then previousSheet.Activate
     Application.DisplayAlerts = False

@@ -32,7 +32,7 @@ Public Function TestDumpZeroContourParity() As String
     For Each fixture In Array("Circle", "Rectangle", "LSection", "RoundedMixed", "HollowOffset")
         For scenario = 0 To 3
             modTestShapeArchitecture.TestConfigureShapeFixture CStr(fixture)
-            For Each tableName In Array("rngCircleGeometry", "rngRectanglesGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry")
+            For Each tableName In Array("rngHollowCircleGeometry", "rngRectanglesGeometry", "rngPointedSectionGeometry", "rngHollowRectangleGeometry")
                 Set area = ThisWorkbook.Names(CStr(tableName)).RefersToRange: Set keyed = TestFixtureInput(area.Value2)
                 For Each key In keyed.RowKeys("Extra")
                     TestFixtureInputCell(area, "Extra", CStr(key), "a2").Value2 = 0#

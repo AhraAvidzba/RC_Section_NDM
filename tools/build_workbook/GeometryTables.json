@@ -1,8 +1,8 @@
 [
   {
-    "RangeName": "rngCircleGeometry",
-    "Type": "Circle",
-    "Title": "Круглое сечение Circle",
+    "RangeName": "rngHollowCircleGeometry",
+    "Type": "HollowCircle",
+    "Title": "Пустотелое круглое сечение HollowCircle",
     "Blocks": [
       {
         "Key": "General",

@@ -31,7 +31,7 @@ try {
     if($sheet.Rows.Item('2:85').Hidden -ne $true -or $sheet.Rows.Item(($config+1).ToString()+':'+$last).Hidden -ne $false){throw 'Workbook_Open did not set Help defaults.'}
     $setting=$book.Worksheets.Item('Config').Cells.Find('General.ReformatResultsEnabled',$book.Worksheets.Item('Config').Cells.Item(1,1),-4163,1)
     $links=@($book.Worksheets.Item('Config').Cells.Item($setting.Row,5).Hyperlinks.Item(1))
-    foreach($name in @('rngCircleGeometry','rngRectanglesGeometry','rngPointedSectionGeometry','rngHollowRectangleGeometry')){
+    foreach($name in @('rngHollowCircleGeometry','rngRectanglesGeometry','rngPointedSectionGeometry','rngHollowRectangleGeometry')){
         $range=$book.Names.Item($name).RefersToRange
         $links+=,$range.Worksheet.Cells.Item($range.Row-1,$range.Column).Hyperlinks.Item(1)
     }
