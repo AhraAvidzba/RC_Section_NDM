@@ -89,6 +89,7 @@ Private mCrackAllowable As Double ' Допустимая ширина раскр
 Private mCrackStandardCode As String ' Общий выбор SP63/SP35, независимый от Stability.Code.
 Private mCrackSP35GroupGap As Double, mCrackSP35RowTolerance As Double ' Допуск объединения стержней в группу и допуск разделения рядов, мм.
 Private mCrackSP35NeighborRatioLimit As Double ' Порог t/L для бокового ограничения ближайшим соседом.
+Private mCrackSP35NeighborSearchDepth As Double ' Глубина отбора кандидатов в боковые соседи, мм.
 Private mCrackSP35DiameterMode As String, mCrackSP35RadiusMode As String, mCrackSP35RebarProfile As String ' Выбор диаметра группы, радиуса взаимодействия и профиля арматуры для трещин СП 35.
 Private mCrackPsiMode As String ' User, Auto или AlwaysCalc: как определять psi_s для нормальных трещин.
 Private mCrackSigmaSCrcAveragingMode As String ' Как усреднять sigma_s,crc при уточнении psi_s по PostCrackState.
@@ -169,6 +170,7 @@ Private Sub Class_Initialize()
     mCrackStandardCode = "SP63"
     mCrackSP35GroupGap = 10#: mCrackSP35RowTolerance = 50#
     mCrackSP35NeighborRatioLimit = 0.2
+    mCrackSP35NeighborSearchDepth = 1000#
     mCrackSP35DiameterMode = "Max": mCrackSP35RadiusMode = "6d": mCrackSP35RebarProfile = "Periodic"
     mCrackPsiMode = "AlwaysCalc"
     mCrackSigmaSCrcAveragingMode = "AllSelected"
@@ -281,6 +283,7 @@ Public Sub ApplySettings(ByVal settings As CSystemSettingsReader, Optional ByVal
         mCrackSP35GroupGap = settings.GetRequiredDouble("SLS.Crack.SP35.GroupGapTolerance")
         mCrackSP35RowTolerance = settings.GetRequiredDouble("SLS.Crack.SP35.RowTolerance")
         mCrackSP35NeighborRatioLimit = settings.GetRequiredDouble("SLS.Crack.SP35.NeighborRatioLimit")
+        mCrackSP35NeighborSearchDepth = settings.GetRequiredDouble("SLS.Crack.SP35.NeighborSearchDepth")
         mCrackSP35DiameterMode = settings.GetRequiredChoice("SLS.Crack.SP35.RadiusDiameterMode", Array("Max", "Min", "Average"))
         mCrackSP35RadiusMode = settings.GetRequiredChoice("SLS.Crack.SP35.InteractionRadiusMode", Array("3d", "5d", "6d"))
         mCrackSP35RebarProfile = settings.GetRequiredChoice("SLS.Crack.SP35.RebarProfile", Array("Periodic", "Smooth"))
@@ -342,6 +345,8 @@ Public Sub ApplySettings(ByVal settings As CSystemSettingsReader, Optional ByVal
             mCrackSP35GroupGap = units.InputLengthToInternal(mCrackSP35GroupGap)
             conversionKey = "SLS.Crack.SP35.RowTolerance"
             mCrackSP35RowTolerance = units.InputLengthToInternal(mCrackSP35RowTolerance)
+            conversionKey = "SLS.Crack.SP35.NeighborSearchDepth"
+            mCrackSP35NeighborSearchDepth = units.InputLengthToInternal(mCrackSP35NeighborSearchDepth)
         End If
         conversionKey = "Stability.ElementLength"
         mStabilityElementLength = units.InputLengthToInternal(mStabilityElementLength)
@@ -1692,6 +1697,7 @@ Private Sub ConfigureCrackCalculator(ByVal crack As CCrackWidthCalculator)
     crack.SP35GroupGapTolerance = mCrackSP35GroupGap
     crack.SP35RowTolerance = mCrackSP35RowTolerance
     crack.SP35NeighborRatioLimit = mCrackSP35NeighborRatioLimit
+    crack.SP35NeighborSearchDepth = mCrackSP35NeighborSearchDepth
     crack.SP35RadiusDiameterMode = mCrackSP35DiameterMode
     crack.SP35InteractionRadiusMode = mCrackSP35RadiusMode
     crack.SP35RebarProfile = mCrackSP35RebarProfile

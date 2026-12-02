@@ -1,0 +1,415 @@
+{
+  "ArchiveSHA256": "1CAB0E08E3512F477EA0043A850C86166D54F7032E789DFA8C5125B43769DA96",
+  "Files": [
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Build01.log",
+      "SHA256": "26AA290115EC7D376BFFFF6A8D1C87F844C91B5FE7C0E550E13D91ECEB5F3120",
+      "Bytes": 1291
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Build02.log",
+      "SHA256": "92D2E98C062CE21BDD97EC624D1370E68C174008A1F64AB7F587899B518BBC3A",
+      "Bytes": 182
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/BuildMemory.json",
+      "SHA256": "6B948A2380FF601F393C5045C25B3BA38CAA8A7EF3E3ECCDD3444C6A511F080E",
+      "Bytes": 99
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/BuildMemory02.json",
+      "SHA256": "CD5145A3CEECC85C84323FD44E0FF6E5BE480A39D99C51FEB8B248912AE4860E",
+      "Bytes": 99
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/CompileTestRepair.log",
+      "SHA256": "747573D740E0FD62381F278A1B16EBDF066E62196FDB77F20A6775CCBC4113E8",
+      "Bytes": 22
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/CompileTestRepair.ps1",
+      "SHA256": "AB04D00119F6A0212404A3F00870281918963BC241F0C1EFF4674657C2F60BA0",
+      "Bytes": 2894
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/CompileTestRepair04.log",
+      "SHA256": "747573D740E0FD62381F278A1B16EBDF066E62196FDB77F20A6775CCBC4113E8",
+      "Bytes": 22
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Directed01.log",
+      "SHA256": "1C67D6D9E209909A1EA21717E63A36B370638E3628B0A22BB30478511179D92D",
+      "Bytes": 1485
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Directed02.log",
+      "SHA256": "1343DF5A6A695EE43ADDDACBA66F893F678E27C6D3338F9D1C6489F0578B7898",
+      "Bytes": 619
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/InstallAttempt01.json",
+      "SHA256": "1908ABCDF536971FCCD46D6934AC346D3E31DA91FCB221CA051F6F707655E4FE",
+      "Bytes": 239
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/InstallFinal.ps1",
+      "SHA256": "B1EC937E4D91346FDD0B387847AB71DD10EF18876B2DC1FD642A829CD2D74984",
+      "Bytes": 3041
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/InstallProof.json",
+      "SHA256": "A9298EE9F83FB2F0D4F6A15E695D7ED984A4CBF593B6A42331029CAD4DF40EA0",
+      "Bytes": 397
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/PhysicsAcceptance.json",
+      "SHA256": "B058AA96BE90BC2388E808C6D1EB5A96DB871B2BA0F6597521E747B3A0375730",
+      "Bytes": 668
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/RunDirected.ps1",
+      "SHA256": "ABB851FEC49CBEDCCE730BD788107FBC27E0AAA2E739365E285EC46162F0F300",
+      "Bytes": 6322
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/SaveEvidence.py",
+      "SHA256": "17DB36AE6A209987663A879911881F131AAE8C1B027D14CEFE778298C32F71ED",
+      "Bytes": 9996
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/SP35DepthProbeTest.bas",
+      "SHA256": "38888F75EA79D469A83FC9070E4F00D8B9F46CAFAE20DC20C913AB51D04697D4",
+      "Bytes": 3982
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/TaskState.json",
+      "SHA256": "F02CC29BA49938F57CD74359DD18EAD77F052CA0C63CEF8189EFC658E79B1A8C",
+      "Bytes": 416
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/TestVisual.ps1",
+      "SHA256": "40BF464A2677BB3771B3E768BA00C49118A620F8CAC640AFC9FE71A2907586C6",
+      "Bytes": 3569
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/UpdateCandidate.py",
+      "SHA256": "6C58F35589F05FF07C3C9F2D9C4233020B1220B59660726E6AE3982DB7FD6CAB",
+      "Bytes": 7350
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/UpdateHelpSources.py",
+      "SHA256": "65B58222B4460C769561D2D574E179B5FF8EBC8031D8B8F58A68FDFA2FD5C726",
+      "Bytes": 1963
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/VerifyPackage.py",
+      "SHA256": "B5A2D2AC6C4AC5025DBF3B092A9416AA1BAA3A87B07CDE49B53B9283B43D88B5",
+      "Bytes": 6181
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/VerifyPhysics.py",
+      "SHA256": "0EA9A821919E6F4685A94AB7EC46603F8D0660A5A5BF9DE8B7F40296BA5C1B59",
+      "Bytes": 2256
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual02.log",
+      "SHA256": "56B2C7F7E1E60E85B74FADE9B97E8FA389AB1094F3495C696D05F2A11E39B358",
+      "Bytes": 14
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual03.log",
+      "SHA256": "56B2C7F7E1E60E85B74FADE9B97E8FA389AB1094F3495C696D05F2A11E39B358",
+      "Bytes": 14
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Candidate01/PackageUpdate.json",
+      "SHA256": "4E7EEDFAAFBFD7CC99BAB7EB5A43ECE49F0CD395FC4732DDBCED44D76AB663FF",
+      "Bytes": 5043
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Candidate02/PackageCheck.json",
+      "SHA256": "33D205DF48E9F2A6D584ABA3BCB2D97B8B0F1D9898F858F34C5A9611C543865A",
+      "Bytes": 18514
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Candidate02/PackageUpdate.json",
+      "SHA256": "797BBBFC1A134D730B37ADFE67419C00960F1981AB9A8BC001693992909F1998",
+      "Bytes": 367
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Fresh01/BuildFailed_20261202_163929.json",
+      "SHA256": "1D95706D7E4B7FA70CA24356E26F4F1876D3AE6BD0EF9085F7AF1A15D8CE8E90",
+      "Bytes": 1834
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Fresh01/BuildOwnership.json",
+      "SHA256": "AF431FAC3BC0BCB900E4D813180031113FE0D362F502DDDB0CE964BDAFA95362",
+      "Bytes": 332
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Fresh02/BuildOwnership.json",
+      "SHA256": "00BDBB0D968411B3662EFDF28B097E8B81C57CB9B071963B9FD98E0E8359C111",
+      "Bytes": 332
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Fresh03/Memory.json",
+      "SHA256": "DFA1CE8C40A51894F7F0D90E575F4C23FFCD4B7742DA58C5423C17850187E6ED",
+      "Bytes": 111
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Fresh03/Ownership.json",
+      "SHA256": "23D3BBE975990708BDAA0359253527E0FF26F4F1F768727E1A16166ADF86B729",
+      "Bytes": 72
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Fresh04/Memory.json",
+      "SHA256": "D916B999D42569F7F8BF296FACC36A99A378959D677990FB25DCEFD3BCDD567F",
+      "Bytes": 111
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Fresh04/Ownership.json",
+      "SHA256": "0AF2B533C749C78569E37A45044549D4DE510A49980E9EE22FA162BAE4FF4D95",
+      "Bytes": 73
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Scheme/formula_001_sp35_NeighborSettings.png",
+      "SHA256": "A4079B3E165B856D2AFDA136753A17DD53217930C5206B02DA4A742D21F55A28",
+      "Bytes": 35691
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual02/Memory.json",
+      "SHA256": "64210150C967A9C92BE4441A43A4A8E4C36E8F1E15D79003ED691DB71DC04250",
+      "Bytes": 111
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual02/NativeProof.json",
+      "SHA256": "2D3EA1F2386E0C04D792F00A27E2C4F0ADA33055893AF08053062F7911C27E66",
+      "Bytes": 214
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual02/Ownership.json",
+      "SHA256": "6417F9DEC7BBE3A79968863A9D7A6D29A9299CC14E9D59F0C18D80ACE343643F",
+      "Bytes": 73
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual02/Scheme.pdf",
+      "SHA256": "C904E655C96651CA5E2283404BDB6A5FD3DB67BD09E05F834B8A2A56E263634A",
+      "Bytes": 33849
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual02/Scheme.png",
+      "SHA256": "AB57B8F425DCAEA7928F0FC137FFA1F41592D7690A38CDF86F527004D2484E86",
+      "Bytes": 55301
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual02/Setting.pdf",
+      "SHA256": "64B007B5BA1E80A155833F393205FFFBAAF6C81B0F55D5FA24A52425AAC133DA",
+      "Bytes": 6759
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual02/Setting.png",
+      "SHA256": "D0FFC89B158AEDE2B0D28186A57CA7DB7F5434D7E36215A2ECCC7B23DE9051B1",
+      "Bytes": 14556
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual03/Memory.json",
+      "SHA256": "F8486508B05397F88933F84BA1482C9242B3359DA9EF55F418C26EF10CAD7BDE",
+      "Bytes": 111
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual03/NativeProof.json",
+      "SHA256": "2D3EA1F2386E0C04D792F00A27E2C4F0ADA33055893AF08053062F7911C27E66",
+      "Bytes": 214
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual03/Ownership.json",
+      "SHA256": "73B28909C32C34EE871633A88AB1BE3A1DB934803DF84E82E2F7A8755D6A31EF",
+      "Bytes": 73
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual03/Scheme.pdf",
+      "SHA256": "7FC5C7B0D5389375F7A4E6BDF0D541731EB08DFD4B7CBAAE12EE53AB4069DDBB",
+      "Bytes": 115030
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual03/Scheme.png",
+      "SHA256": "2814ABD371A26B061DAF6F811702A86A9FBAF849A447FC6EDAF4FC00F91B2E85",
+      "Bytes": 102711
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual03/Setting.pdf",
+      "SHA256": "861240FADDE2C56162D1ADC88AA08DFD508F8F6026E814CDB2ECE88F2FA5E644",
+      "Bytes": 58155
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Visual03/Setting.png",
+      "SHA256": "C2364AB816AC9A4F5CD6A20A4D46D929477A95D19E3DA1A1B6F19B127BB6D69C",
+      "Bytes": 89466
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Fresh01/FormulaImages/formula_037_sp35_NeighborSettings.png",
+      "SHA256": "87C4C743ADDC69DF402982445E21915027C7F50890FC3BAC23A07769FB27B063",
+      "Bytes": 36811
+    },
+    {
+      "Path": "outputs/SP35NeighborDepth_2026-12-02/Fresh02/FormulaImages/formula_037_sp35_NeighborSettings.png",
+      "SHA256": "87C4C743ADDC69DF402982445E21915027C7F50890FC3BAC23A07769FB27B063",
+      "Bytes": 36811
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/VbaEquality02.json",
+      "SHA256": "3FF2666E9688A96F7904EC272B95E31837E257B13F7C45BADCF572552F1D4030",
+      "Bytes": 98436
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed01/Acceptance.json",
+      "SHA256": "2AC13443C873AED09B8C1F0EF9B2E223D96A9096D7393AA5F4D0B7277BDC3C38",
+      "Bytes": 2937
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed01/Baseline.Saved17.h1000.txt",
+      "SHA256": "E8A8A88D804C0792F7860E2A8E9153C0A7347331BCB52195218E771466F1B851",
+      "Bytes": 3674
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed01/Candidate.Saved17.h0.txt",
+      "SHA256": "34D9526F400C395C81CA35E9C7A08354E4EBC87AE54223E97CBABC140FFA4F0A",
+      "Bytes": 5332
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed01/Candidate.Saved17.h1000.txt",
+      "SHA256": "E8A8A88D804C0792F7860E2A8E9153C0A7347331BCB52195218E771466F1B851",
+      "Bytes": 3674
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed01/Candidate.Saved17.h1000000000.txt",
+      "SHA256": "E8A8A88D804C0792F7860E2A8E9153C0A7347331BCB52195218E771466F1B851",
+      "Bytes": 3674
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed01/Candidate.Saved17.h70.txt",
+      "SHA256": "2FDB0127506878E354ACC5AED0BCE8B665A92C471B20E8611221AA584DAB9990",
+      "Bytes": 4152
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed01/Memory.json",
+      "SHA256": "0AE22B179AFB6B8A73E71BC3E1C2ED154EE209FD3507E70B21FB312A0EAEB8B9",
+      "Bytes": 111
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed01/Ownership.json",
+      "SHA256": "2CBC2F22F5AE4B53AF435877A006C79FB844F92103CAB6456C1999554B2675C9",
+      "Bytes": 73
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed01/RunSP35EndToEndTests.txt",
+      "SHA256": "01F047CC79B0341B332CE44471D8DD038174468352872F4685C17C18A76ADFD7",
+      "Bytes": 13133
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed01/RunSP35FormulaTests.txt",
+      "SHA256": "1903AA82CC70D0F1AB7ACCC8B7D3F61BD57BB084DB63B049EEC8067F970FE2A3",
+      "Bytes": 1154
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed01/RunSP35NeighborDepthSettingsTests.txt",
+      "SHA256": "BF6534CCD19EEBBFA64C152897DAF60155FCBD5B0D85ABC9D8E2088924ED2D38",
+      "Bytes": 1409
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed01/RunSP35NeighborSettingsTests.txt",
+      "SHA256": "BEBAF30488BABFB56409D9BC60FF89687930F4850C0E6C4AFD5CC3DEEE138670",
+      "Bytes": 746
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed01/RunSP35PipelineTests.txt",
+      "SHA256": "07A3D108BE10077453275CC2D5F8FB06B5A74325887A7ED1CFED167016544200",
+      "Bytes": 1625
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed01/RunSP35PreparationTests.txt",
+      "SHA256": "90CFF03F6F75378CD26A8A86635D120715DAC6F208B39D14CD142EEE3A6D00E2",
+      "Bytes": 35319
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed01/VBA_All_Code.txt",
+      "SHA256": "4D6A7A6C3AD93C90BDA3B7D6A4442016624EEEF661494488C3F0AD9B86A08FB3",
+      "Bytes": 10021679
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed02/Acceptance.json",
+      "SHA256": "AAFE335D82BD8D895AC41EB676BB5E4F159EA8C1CCAD0EF5701FF197B225CAE8",
+      "Bytes": 2925
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed02/Baseline.Saved17.h1000.txt",
+      "SHA256": "E8A8A88D804C0792F7860E2A8E9153C0A7347331BCB52195218E771466F1B851",
+      "Bytes": 3674
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed02/Candidate.Saved17.h0.txt",
+      "SHA256": "34D9526F400C395C81CA35E9C7A08354E4EBC87AE54223E97CBABC140FFA4F0A",
+      "Bytes": 5332
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed02/Candidate.Saved17.h1000.txt",
+      "SHA256": "E8A8A88D804C0792F7860E2A8E9153C0A7347331BCB52195218E771466F1B851",
+      "Bytes": 3674
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed02/Candidate.Saved17.h1000000000.txt",
+      "SHA256": "E8A8A88D804C0792F7860E2A8E9153C0A7347331BCB52195218E771466F1B851",
+      "Bytes": 3674
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed02/Candidate.Saved17.h70.txt",
+      "SHA256": "2FDB0127506878E354ACC5AED0BCE8B665A92C471B20E8611221AA584DAB9990",
+      "Bytes": 4152
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed02/Memory.json",
+      "SHA256": "0C049B44AF56AA7C90AF1B115058D371A70FE49140E58E21FCE66E7C1BB04AB9",
+      "Bytes": 111
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed02/Ownership.json",
+      "SHA256": "9A9937099E2DE2279E469B34AC3495BBC1C3BF77DCFC9A50EC65BDB4D159C1F0",
+      "Bytes": 73
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed02/RunSP35EndToEndTests.txt",
+      "SHA256": "01F047CC79B0341B332CE44471D8DD038174468352872F4685C17C18A76ADFD7",
+      "Bytes": 13133
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed02/RunSP35FormulaTests.txt",
+      "SHA256": "1903AA82CC70D0F1AB7ACCC8B7D3F61BD57BB084DB63B049EEC8067F970FE2A3",
+      "Bytes": 1154
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed02/RunSP35NeighborDepthSettingsTests.txt",
+      "SHA256": "FB9047B88F4987BA8FE4843C6860B01F83E63D5B624D46175D593B922E7D8093",
+      "Bytes": 1478
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed02/RunSP35NeighborSettingsTests.txt",
+      "SHA256": "BEBAF30488BABFB56409D9BC60FF89687930F4850C0E6C4AFD5CC3DEEE138670",
+      "Bytes": 746
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed02/RunSP35PipelineTests.txt",
+      "SHA256": "07A3D108BE10077453275CC2D5F8FB06B5A74325887A7ED1CFED167016544200",
+      "Bytes": 1625
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed02/RunSP35PreparationTests.txt",
+      "SHA256": "90CFF03F6F75378CD26A8A86635D120715DAC6F208B39D14CD142EEE3A6D00E2",
+      "Bytes": 35319
+    },
+    {
+      "Path": "docs/regression/CircleOpening_2026-11-28/SP35NeighborDepth_2026-12-02/Directed02/VBA_All_Code.txt",
+      "SHA256": "6E23899C23788BB378F5A4306177F99F61927619C9EEA66170FF562D6AB543D2",
+      "Bytes": 10022920
+    }
+  ]
+}

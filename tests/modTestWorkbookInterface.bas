@@ -6383,7 +6383,7 @@ Private Sub TestAudit03RescaleInputTables(ByVal lengthFactor As Double, ByVal st
                         "Mesh.StepX", "Mesh.StepY", "Load.ReferenceOffsetX", "Load.ReferenceOffsetY", _
                         "Stability.ElementLength", "Stability.AccidentalEccentricityUser1", _
                         "Stability.AccidentalEccentricityUser2", "SLS.Crack.Allowable", "Plot.ResultLabelSpacing", _
-                        "SLS.Crack.SP35.GroupGapTolerance", "SLS.Crack.SP35.RowTolerance"
+                        "SLS.Crack.SP35.GroupGapTolerance", "SLS.Crack.SP35.RowTolerance", "SLS.Crack.SP35.NeighborSearchDepth"
                     TestAudit03DivideNumericInput target.Cells(row, 2), lengthFactor
             End Select
         Next row

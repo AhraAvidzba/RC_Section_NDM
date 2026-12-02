@@ -928,6 +928,8 @@ Public Function RunSP35PreparationTests() As String
     TestProjectedLateralSpacing
     TestLateralMaterialBoundary
     TestNeighborRatioBoundaries
+    TestNeighborDepthBoundaries
+    TestNeighborDepthReadyPipeline
     TestIndivisibleGroupMembership
     TestPreparationToleranceBoundaries
     GoTo Finished
@@ -937,6 +939,104 @@ Finished:
     mReport = mReport & "TOTAL_SP35_PREPARATION: passed=" & CStr(mPassed) & "; failed=" & CStr(mFailed) & vbCrLf
     RunSP35PreparationTests = mReport
 End Function
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Проверяет полосу ±h независимо от рядов: ближайшая вне полосы группа
+' не задаёт боковую границу, но может входить в конечную область взаимодействия.
+Private Sub TestNeighborDepthBoundaries()
+    Dim section As CSectionModel, data As CSP35CrackData, wide As CSP35CrackData, angle As Variant
+    Dim depth As Variant, rowTolerance As Variant, prefix As String, rows As Variant, i As Long, included As Boolean
+    Dim expected As Double, number As Long, region As CConcreteRegion
+    For Each angle In Array(0#, 0.47, -0.81)
+        Set section = TestRectangularSection(CDbl(angle))
+        TestAddBar section, 0#, 250#, 20#, CDbl(angle)
+        TestAddBar section, -100#, 290#, 20#, CDbl(angle)
+        TestAddBar section, 100#, 230#, 20#, CDbl(angle)
+        TestAddBar section, -30#, 170#, 20#, CDbl(angle)
+        Set data = New CSP35CrackData: Set wide = New CSP35CrackData
+        wide.Prepare section, -0.0002, 0.000002 * Cos(CDbl(angle)), -0.000002 * Sin(CDbl(angle)), _
+            TestLinearSteel(), 0#, 10#, "Max", "6d", False, 0.2, neighborSearchDepth:=1E+9
+        TestCheckNear "SP35.depth.wide.nearestFullDistance." & CStr(angle), wide.CandidateRightDistance(1), 15#
+        For Each rowTolerance In Array(0#, 50#, 200#)
+            For Each depth In Array(0#, 50#, 1000#, 1E+9)
+                data.Prepare section, -0.0002, 0.000002 * Cos(CDbl(angle)), -0.000002 * Sin(CDbl(angle)), _
+                    TestLinearSteel(), 0#, CDbl(rowTolerance), "Max", "6d", False, 0.2, neighborSearchDepth:=CDbl(depth)
+                prefix = "SP35.depth." & CStr(angle) & "." & CStr(rowTolerance) & "." & CStr(depth)
+                TestCheck prefix & ".groupsUnchanged", data.GroupCount = 4 And data.BarGroup(4) = 4
+                TestCheckNear prefix & ".stored", data.NeighborSearchDepth, CDbl(depth)
+                expected = 50#: If CDbl(depth) = 0# Then expected = 120#
+                TestCheckNear prefix & ".towardNL", data.CandidateLeftDistance(1), expected
+                expected = 50#: If CDbl(depth) = 0# Then expected = 120#
+                If CDbl(depth) > 50# Then expected = 15#
+                TestCheckNear prefix & ".awayFromNL", data.CandidateRightDistance(1), expected
+                If CDbl(depth) = 50# Then
+                    rows = data.CandidateRows(1): included = False
+                    For i = LBound(rows, 1) To UBound(rows, 1)
+                        If CLng(rows(i, 1)) = 4 Then included = True
+                    Next i
+                    TestCheck prefix & ".excludedNeighborStillInArea", included
+                End If
+            Next depth
+        Next rowTolerance
+    Next angle
+    Set section = TestRectangularSection
+    TestAddBar section, 0#, 250#, 20#: TestAddBar section, -100#, 250#, 20#: TestAddBar section, 100#, 250#, 20#
+    data.Prepare section, -0.0002, 0.000002, 0#, TestLinearSteel(), 0#, 10#, "Max", "6d", False, neighborSearchDepth:=0#
+    TestCheckNear "SP35.depth.zero.sameLineLeft", data.CandidateLeftDistance(1), 50#
+    TestCheckNear "SP35.depth.zero.sameLineRight", data.CandidateRightDistance(1), 50#
+    For Each depth In Array(49.9, 50#, 50.1)
+        Set section = TestRectangularSection
+        TestAddBar section, 0#, 250#, 20#: TestAddBar section, -100#, 300#, 20#: TestAddBar section, 100#, 200#, 20#
+        data.Prepare section, -0.0002, 0.000002, 0#, TestLinearSteel(), 0#, 10#, "Max", "6d", False, neighborSearchDepth:=CDbl(depth)
+        expected = 50#: If CDbl(depth) < 50# Then expected = 120#
+        TestCheckNear "SP35.depth.limit.minus." & CStr(depth), data.CandidateLeftDistance(1), expected
+        TestCheckNear "SP35.depth.limit.plus." & CStr(depth), data.CandidateRightDistance(1), expected
+    Next depth
+    data.Prepare section, 0.0005, 0#, 0#, TestLinearSteel(), 0#, 10#, "Max", "6d", True, neighborSearchDepth:=0#
+    TestCheck "SP35.depth.central.singleCandidate", data.CandidateCount = 1 And data.GroupCount = 3
+    TestCheckNear "SP35.depth.central.wholeConcrete", data.CandidateRegion(1).Area, 160000#
+    On Error Resume Next
+    data.Prepare section, -0.0002, 0.000002, 0#, TestLinearSteel(), 0#, 10#, "Max", "6d", False, neighborSearchDepth:=-1#
+    number = Err.Number: Err.Clear
+    On Error GoTo 0
+    TestCheck "SP35.depth.negativeRejectedAndCleared", number <> 0 And data.GroupCount = 0 And data.CandidateCount = 0
+End Sub
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Сопоставляет формулу при полном охвате полосой и при h = 0/50 мм.
+' Ширина получает одну и ту же готовую плоскость без повторного решения НДС.
+Private Sub TestNeighborDepthReadyPipeline()
+    Dim section As CSectionModel, provider As CMaterialModelProvider, state As CSectionStateResult
+    Dim load As CSectionLoadState, width As CCrackWidthCalculator, depth As Variant, data As CSP35CrackData
+    Dim baseline As CCrackWidthResult, result As CCrackWidthResult, candidate As Long
+    Set section = TestRectangularSection
+    TestAddBar section, 0#, 250#, 20#: TestAddBar section, -100#, 290#, 20#
+    TestAddBar section, 100#, 230#, 20#: TestAddBar section, -30#, 170#, 20#
+    Set provider = TestPipelineProvider: Set state = TestReadyPlane(section, provider, -0.0002, 0.000002, 0#)
+    Set load = New CSectionLoadState: load.Initialize state.TargetN, state.TargetMx, state.TargetMy, 0#, 0#
+    For Each depth In Array(1000#, 1E+9, 0#, 50#)
+        Set width = New CCrackWidthCalculator: width.StandardCode = "SP35": width.AllowableCrackWidth = 1#
+        If CDbl(depth) <> 1000# Then width.SP35NeighborSearchDepth = CDbl(depth)
+        width.Calculate state, section, provider, TestPipelineSpec(), TestMissingFormation(), load
+        Set result = New CCrackWidthResult: result.InitializeFromCalculator width, width.ResultMeta, "SP35_DEPTH_TEST"
+        Set data = result.SP35Data
+        TestCheck "SP35.depthPipeline.calculated." & CStr(depth), result.ResultMeta.Calculated
+        TestCheckNear "SP35.depthPipeline.forwarded." & CStr(depth), data.NeighborSearchDepth, CDbl(depth)
+        TestCheck "SP35.depthPipeline.noSolver." & CStr(depth), state.SolverCallCount = 0
+        If CDbl(depth) = 1000# Then Set baseline = result
+        If CDbl(depth) = 1E+9 Then
+            TestCheckNear "SP35.depthPipeline.wide.width", result.CrackWidth, baseline.CrackWidth
+            TestCheck "SP35.depthPipeline.wide.status", result.ResultMeta.InternalStatus = baseline.ResultMeta.InternalStatus
+            For candidate = 1 To data.CandidateCount
+                TestCheckNear "SP35.depthPipeline.wide.left." & CStr(candidate), data.CandidateLeftDistance(candidate), baseline.SP35Data.CandidateLeftDistance(candidate)
+                TestCheckNear "SP35.depthPipeline.wide.right." & CStr(candidate), data.CandidateRightDistance(candidate), baseline.SP35Data.CandidateRightDistance(candidate)
+                TestCheckNear "SP35.depthPipeline.wide.area." & CStr(candidate), data.CandidateRegion(candidate).Area, baseline.SP35Data.CandidateRegion(candidate).Area
+                TestCheckNear "SP35.depthPipeline.wide.sum." & CStr(candidate), data.CandidateBetaDiameterSum(candidate), baseline.SP35Data.CandidateBetaDiameterSum(candidate)
+                TestCheckNear "SP35.depthPipeline.wide.candidateWidth." & CStr(candidate), data.CandidateCrackWidth(candidate), baseline.SP35Data.CandidateCrackWidth(candidate)
+            Next candidate
+        End If
+    Next depth
+End Sub
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
 ' боковая граница проходит между стержнями исходной пары.
@@ -1050,6 +1150,121 @@ Restore:
 End Function
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Проверяет чтение h, реальные адреса ошибок, неактивную методику и перевод
+' мм/см/м. Готовая плоскость НДС позволяет проверить передачу h без нового решения.
+Public Function RunSP35NeighborDepthSettingsTests() As String
+    mPassed = 0: mFailed = 0: mReport = vbNullString
+    On Error GoTo Failed
+    Dim original As String, sheet As Object, source As Object, values As Variant, sourceRow As Long, row As Long
+    Dim settings As CSystemSettingsReader, width As CCrackWidthCalculator, units As CUnitSystem
+    Dim value As Variant, number As Long, description As String, key As String, address As String, oldAddress As String
+    Dim index As Long, prefix As String, section As CSectionModel, provider As CMaterialModelProvider
+    Dim state As CSectionStateResult, load As CSectionLoadState, unit As Variant, factor As Double
+    Dim originalUnits As String, unitRange As Object, unitValues As Variant, unitRow As Long
+    key = "SLS.Crack.SP35.NeighborSearchDepth"
+    original = ThisWorkbook.Names.Item("rngSystemSettings").RefersTo
+    originalUnits = ThisWorkbook.Names.Item("rngUnitSettings").RefersTo
+    unitValues = ThisWorkbook.Names.Item("rngUnitSettings").RefersToRange.Value2
+    values = ThisWorkbook.Names.Item("rngSystemSettings").RefersToRange.Value2
+    Set sheet = ThisWorkbook.Worksheets.Add: sheet.Name = "_SP35DepthSettingsTest"
+    Set unitRange = sheet.Cells(2, 20).Resize(UBound(unitValues, 1), UBound(unitValues, 2))
+    unitRange.Value2 = unitValues
+    ThisWorkbook.Names.Item("rngUnitSettings").RefersTo = "='" & sheet.Name & "'!" & unitRange.Address
+    For row = 2 To unitRange.Rows.Count
+        If CStr(unitRange.Cells(row, 1).Value2) = "Length" Then unitRow = row: Exit For
+    Next row
+    TestCheck "SP35.depthSetting.unitTable", unitRow > 0
+    If unitRow = 0 Then GoTo Restore
+    Set source = sheet.Cells(20, 3).Resize(UBound(values, 1) + 2, UBound(values, 2))
+    source.Resize(UBound(values, 1), UBound(values, 2)).Value2 = values
+    ThisWorkbook.Names.Item("rngSystemSettings").RefersTo = "='" & sheet.Name & "'!" & source.Address
+    SetWorkbookTestSetting source, "SLS.Crack.Code", "SP35"
+    For row = 2 To source.Rows.Count
+        If CStr(source.Cells(row, 1).Value2) = key Then sourceRow = row: Exit For
+    Next row
+    TestCheck "SP35.depthSetting.registered", sourceRow > 0
+    If sourceRow = 0 Then GoTo Restore
+    address = source.Cells(sourceRow, 2).Address(False, False)
+    index = 0
+    For Each value In Array(0#, 50#, 1000#, 1E+9, -0.01, vbNullString, "wrong", CVErr(2042))
+        index = index + 1: prefix = "SP35.depthSetting." & CStr(index)
+        source.Cells(sourceRow, 2).Value2 = value
+        On Error Resume Next
+        Set settings = New CSystemSettingsReader: settings.LoadFromWorkbook ThisWorkbook
+        If Err.Number = 0 Then
+            Set width = New CCrackWidthCalculator: width.ApplySettings settings
+        End If
+        number = Err.Number: description = Err.Description: Err.Clear
+        On Error GoTo Failed
+        If index <= 4 Then
+            TestCheck prefix & ".accepted", number = 0
+        Else
+            TestCheck prefix & ".rejected", number <> 0
+            TestCheck prefix & ".key", InStr(description, key) > 0
+            TestCheck prefix & ".address", InStr(description, address) > 0 And InStr(description, sheet.Name) > 0
+        End If
+    Next value
+    SetWorkbookTestSetting source, "SLS.Crack.Code", "SP63"
+    SetWorkbookTestSetting source, key, "wrong"
+    Set settings = New CSystemSettingsReader: settings.LoadFromWorkbook ThisWorkbook
+    Set width = New CCrackWidthCalculator: width.ApplySettings settings
+    TestCheck "SP35.depthSetting.inactiveIgnored", True
+    source.Cells(sourceRow, 2).Value2 = CVErr(2042)
+    Set settings = New CSystemSettingsReader: settings.LoadFromWorkbook ThisWorkbook
+    Set width = New CCrackWidthCalculator: width.ApplySettings settings
+    TestCheck "SP35.depthSetting.inactiveExcelErrorIgnored", True
+    SetWorkbookTestSetting source, "SLS.Crack.Code", "SP35"
+    Set section = TestRectangularSection
+    TestAddBar section, 0#, 250#, 20#: TestAddBar section, -100#, 290#, 20#: TestAddBar section, -30#, 170#, 20#
+    Set provider = TestPipelineProvider: Set state = TestReadyPlane(section, provider, -0.0002, 0.000002, 0#)
+    Set load = New CSectionLoadState: load.Initialize state.TargetN, state.TargetMx, state.TargetMy, 0#, 0#
+    For Each unit In Array("mm", "cm", "m")
+        factor = 1#: If CStr(unit) = "cm" Then factor = 10#
+        If CStr(unit) = "m" Then factor = 1000#
+        unitRange.Cells(unitRow, 2).Value2 = CStr(unit)
+        SetWorkbookTestSetting source, key, 50# / factor
+        SetWorkbookTestSetting source, "SLS.Crack.SP35.GroupGapTolerance", 0#
+        SetWorkbookTestSetting source, "SLS.Crack.SP35.RowTolerance", 10# / factor
+        Set settings = New CSystemSettingsReader: settings.LoadFromWorkbook ThisWorkbook
+        Set units = New CUnitSystem: units.LoadFromSettings settings
+        Set width = New CCrackWidthCalculator: width.ApplySettings settings, units
+        width.Calculate state, section, provider, TestPipelineSpec(), TestMissingFormation(), load
+        TestCheck "SP35.depthSetting.units.calculated." & CStr(unit), Not width.SP35Data Is Nothing
+        TestCheckNear "SP35.depthSetting.units.internalMM." & CStr(unit), width.SP35Data.NeighborSearchDepth, 50#
+        TestCheckNear "SP35.depthSetting.units.boundary." & CStr(unit), width.SP35Data.CandidateRightDistance(1), 50#
+        TestCheck "SP35.depthSetting.units.readyNDS." & CStr(unit), state.Converged And state.SolverCallCount = 0
+    Next unit
+    SetWorkbookTestSetting source, key, "wrong": oldAddress = address
+    source.Cut sheet.Cells(20, 10)
+    Set source = ThisWorkbook.Names.Item("rngSystemSettings").RefersToRange
+    address = source.Cells(sourceRow, 2).Address(False, False)
+    On Error Resume Next
+    Set settings = New CSystemSettingsReader: settings.LoadFromWorkbook ThisWorkbook
+    Set width = New CCrackWidthCalculator: width.ApplySettings settings
+    number = Err.Number: description = Err.Description: Err.Clear
+    On Error GoTo Failed
+    TestCheck "SP35.depthSetting.movedAddress", number <> 0 And InStr(description, address) > 0 And InStr(description, oldAddress) = 0
+    source.Cells(sourceRow, 1).Value2 = "REMOVED_DEPTH_TEST"
+    On Error Resume Next
+    Set settings = New CSystemSettingsReader: settings.LoadFromWorkbook ThisWorkbook
+    Set width = New CCrackWidthCalculator: width.ApplySettings settings
+    number = Err.Number: description = Err.Description: Err.Clear
+    On Error GoTo Failed
+    TestCheck "SP35.depthSetting.missingRequired", number <> 0 And InStr(description, key) > 0
+    GoTo Restore
+Failed:
+    TestCheck "depthSetting.runtime: " & CStr(Err.Number) & "; " & Err.Description, False
+Restore:
+    On Error Resume Next
+    If Len(original) > 0 Then ThisWorkbook.Names.Item("rngSystemSettings").RefersTo = original
+    If Len(originalUnits) > 0 Then ThisWorkbook.Names.Item("rngUnitSettings").RefersTo = originalUnits
+    If Not sheet Is Nothing Then sheet.Delete
+    On Error GoTo 0
+    mReport = mReport & "TOTAL_SP35_DEPTH_SETTINGS: passed=" & CStr(mPassed) & "; failed=" & CStr(mFailed) & vbCrLf
+    RunSP35NeighborDepthSettingsTests = mReport
+End Function
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
 ' повторяет текущие сочетания в памяти и независимо проверяет
 ' проекции боковых границ. Сохраняет центры/ряды групп для разбора конкретной
 ' области пользователя; Config и Results не изменяются.
@@ -1097,7 +1312,8 @@ Public Function RunSP35CurrentProjectionTests() As String
                         left = data.CandidateSideRadius(candidate): right = left
                         nearestLeft = 1E+100: nearestRight = 1E+100: spacingLeft = 0#: spacingRight = 0#
                         For j = 1 To data.GroupCount
-                            If j <> anchor Then
+                            If j <> anchor And Abs(data.NormalX * (data.GroupX(j) - data.GroupX(anchor)) + _
+                                    data.NormalY * (data.GroupY(j) - data.GroupY(anchor))) <= data.NeighborSearchDepth + 0.000001 Then
                                 spacing = tx * (data.GroupX(j) - data.GroupX(anchor)) + ty * (data.GroupY(j) - data.GroupY(anchor))
                                 distance = Sqr((data.GroupX(j) - data.GroupX(anchor)) ^ 2 + (data.GroupY(j) - data.GroupY(anchor)) ^ 2)
                                 If spacing < -0.000001 And distance < nearestLeft Then

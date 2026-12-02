@@ -1,0 +1,67 @@
+﻿{
+    "Status":  "PASS",
+    "CandidateSHA256":  "7E2DA91993A9926A5D567CA378EB122C4796C3CA734B8B80A5AAE3A74D4F18E8",
+    "Checks":  [
+                   {
+                       "Macro":  "modTestSP35CrackWidth.RunSP35PreparationTests",
+                       "Label":  "RunSP35PreparationTests",
+                       "Passed":  true,
+                       "Seconds":  0.80908039999999992
+                   },
+                   {
+                       "Macro":  "modTestSP35CrackWidth.RunSP35PipelineTests",
+                       "Label":  "RunSP35PipelineTests",
+                       "Passed":  true,
+                       "Seconds":  0.5521356
+                   },
+                   {
+                       "Macro":  "modTestSP35CrackWidth.RunSP35FormulaTests",
+                       "Label":  "RunSP35FormulaTests",
+                       "Passed":  true,
+                       "Seconds":  0.004423
+                   },
+                   {
+                       "Macro":  "modTestSP35CrackWidth.RunSP35NeighborSettingsTests",
+                       "Label":  "RunSP35NeighborSettingsTests",
+                       "Passed":  true,
+                       "Seconds":  0.3158766
+                   },
+                   {
+                       "Macro":  "modTestSP35CrackWidth.RunSP35NeighborDepthSettingsTests",
+                       "Label":  "RunSP35NeighborDepthSettingsTests",
+                       "Passed":  true,
+                       "Seconds":  1.4469216
+                   },
+                   {
+                       "Macro":  "modTestSP35CrackWidth.RunSP35EndToEndTests",
+                       "Label":  "RunSP35EndToEndTests",
+                       "Passed":  true,
+                       "Seconds":  7.8101348999999995
+                   },
+                   {
+                       "Macro":  "SP35DepthProbeTest.TestSavedCase",
+                       "Label":  "Candidate.Saved17.h1000",
+                       "Passed":  true
+                   },
+                   {
+                       "Macro":  "SP35DepthProbeTest.TestSavedCase",
+                       "Label":  "Candidate.Saved17.h1000000000",
+                       "Passed":  true
+                   },
+                   {
+                       "Macro":  "SP35DepthProbeTest.TestSavedCase",
+                       "Label":  "Candidate.Saved17.h70",
+                       "Passed":  true
+                   },
+                   {
+                       "Macro":  "SP35DepthProbeTest.TestSavedCase",
+                       "Label":  "Candidate.Saved17.h0",
+                       "Passed":  true
+                   },
+                   {
+                       "Macro":  "SP35DepthProbeTest.TestSavedCase",
+                       "Label":  "Baseline.Saved17.h1000",
+                       "Passed":  true
+                   }
+               ]
+}

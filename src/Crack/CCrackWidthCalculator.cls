@@ -33,6 +33,7 @@ Private Sub Class_Initialize()
     mWork.StandardCode = "SP63"
     mWork.SP35GroupGapTolerance = 10#: mWork.SP35RowTolerance = 50#
     mWork.SP35NeighborRatioLimit = 0.2
+    mWork.SP35NeighborSearchDepth = 1000#
     mWork.SP35RadiusDiameterMode = "Max": mWork.SP35InteractionRadiusMode = "6d"
     mWork.SP35RebarProfile = "Periodic"
     mWork.AllowableCrackWidth = 0.3
@@ -187,6 +188,7 @@ Public Sub ApplySettings(ByVal settings As CSystemSettingsReader, Optional ByVal
         mWork.SP35GroupGapTolerance = settings.GetRequiredDouble("SLS.Crack.SP35.GroupGapTolerance")
         mWork.SP35RowTolerance = settings.GetRequiredDouble("SLS.Crack.SP35.RowTolerance")
         mWork.SP35NeighborRatioLimit = settings.GetRequiredDouble("SLS.Crack.SP35.NeighborRatioLimit")
+        mWork.SP35NeighborSearchDepth = settings.GetRequiredDouble("SLS.Crack.SP35.NeighborSearchDepth")
         mWork.SP35RadiusDiameterMode = settings.GetRequiredChoice("SLS.Crack.SP35.RadiusDiameterMode", Array("Max", "Min", "Average"))
         mWork.SP35InteractionRadiusMode = settings.GetRequiredChoice("SLS.Crack.SP35.InteractionRadiusMode", Array("3d", "5d", "6d"))
         mWork.SP35RebarProfile = settings.GetRequiredChoice("SLS.Crack.SP35.RebarProfile", Array("Periodic", "Smooth"))
@@ -207,6 +209,7 @@ Public Sub ApplySettings(ByVal settings As CSystemSettingsReader, Optional ByVal
         If mWork.StandardCode = "SP35" Then
             mWork.SP35GroupGapTolerance = units.InputLengthToInternal(mWork.SP35GroupGapTolerance)
             mWork.SP35RowTolerance = units.InputLengthToInternal(mWork.SP35RowTolerance)
+            mWork.SP35NeighborSearchDepth = units.InputLengthToInternal(mWork.SP35NeighborSearchDepth)
         End If
     End If
     ValidateSettings settings
@@ -348,6 +351,7 @@ End Sub
 Private Sub ValidateSP35Settings(ByVal settings As CSystemSettingsReader)
     If mWork.SP35GroupGapTolerance < 0# Then RaiseInvalidSetting 3787, "SLS.Crack.SP35.GroupGapTolerance", "Чистый зазор не может быть отрицательным.", "Введите неотрицательную длину в единицах INPUT Length.", settings
     If mWork.SP35RowTolerance < 0# Then RaiseInvalidSetting 3788, "SLS.Crack.SP35.RowTolerance", "Допуск ряда не может быть отрицательным.", "Введите неотрицательную длину в единицах INPUT Length.", settings
+    If mWork.SP35NeighborSearchDepth < 0# Then RaiseInvalidSetting 3793, "SLS.Crack.SP35.NeighborSearchDepth", "Глубина поиска боковых соседей не может быть отрицательной.", "Введите неотрицательную длину в единицах INPUT Length.", settings
     If mWork.SP35NeighborRatioLimit < 0# Or mWork.SP35NeighborRatioLimit > 1# Then _
         RaiseInvalidSetting 3792, "SLS.Crack.SP35.NeighborRatioLimit", "Порог отношения t/L должен быть от 0 до 1.", "Введите число от 0 до 1; начальное значение 0.2.", settings
     Select Case LCase$(Trim$(mWork.SP35RadiusDiameterMode))
@@ -593,6 +597,11 @@ End Property
 ' Безразмерный порог t/L, не допуск группировки рядов.
 Public Property Let SP35NeighborRatioLimit(ByVal value As Double)
     mWork.SP35NeighborRatioLimit = value
+End Property
+
+' Задаёт глубину отбора боковых соседей в мм; группировка и состав готовой области проверяются отдельно.
+Public Property Let SP35NeighborSearchDepth(ByVal value As Double)
+    mWork.SP35NeighborSearchDepth = value
 End Property
 
 

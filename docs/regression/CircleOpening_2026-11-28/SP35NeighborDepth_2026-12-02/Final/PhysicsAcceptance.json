@@ -1,0 +1,30 @@
+{
+  "Status": "PASS",
+  "BaselineAndDefaultAndHugeExactlyEqual": true,
+  "ExactPhysicalRecords": 93,
+  "ReadyNDSUnchangedAt0And70": true,
+  "R4": {
+    "h70": {
+      "TowardR5": 62.9514936241622,
+      "TowardR3": 69.1949607406725,
+      "ExpectedFromIndependentProjection": [
+        62.951493624162,
+        69.19496074067254
+      ],
+      "R22RemainsInArea": true
+    },
+    "h0": {
+      "Left": 240,
+      "Right": 240
+    },
+    "h1000": {
+      "Left": 62.9514936241622,
+      "Right": 12.9409269600862
+    }
+  },
+  "NormalOffsets": {
+    "R3": 12.107476239764893,
+    "R5": 58.70944685872639,
+    "R22": 96.59259618446373
+  }
+}

@@ -841,7 +841,7 @@ Private Function TestResultFingerprint(ByVal result As CCombinationResult, ByVal
         text = text & TestRegionFingerprint(width.InteractionRegion)
         Set data = width.SP35Data
         If Not data Is Nothing Then
-            text = text & TestScalarFieldsFingerprint(data, "CandidateCount GroupCount NormalX NormalY NeutralProjection GroupGapTolerance RowTolerance NeighborRatioLimit RadiusDiameterMode InteractionRadiusMode CentralTension SectionRevision")
+            text = text & TestScalarFieldsFingerprint(data, "CandidateCount GroupCount NormalX NormalY NeutralProjection GroupGapTolerance RowTolerance NeighborRatioLimit NeighborSearchDepth RadiusDiameterMode InteractionRadiusMode CentralTension SectionRevision")
             For j = 1 To data.GroupCount
                 text = text & TestDoubleBits(data.GroupX(j)) & TestDoubleBits(data.GroupY(j)) & TestDoubleBits(data.GroupArea(j)) & _
                     TestDoubleBits(data.GroupBeta(j)) & CStr(data.GroupRow(j)) & TestArrayFingerprint(data.GroupMembers(j))

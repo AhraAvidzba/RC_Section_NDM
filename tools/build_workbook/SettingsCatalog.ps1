@@ -94,7 +94,7 @@ function Get-SystemSettingsCatalog {
             @("Stability.SP35.PhiP", "1", "-", "Коэффициент φ_p. Для ненапрягаемой арматуры в текущей постановке обычно принимается 1."),
             @("Stability.SP35.NOverNcrLimit", "0.7", "-", "Контрольное ограничение N/N_cr для ветви СП 35 с коэффициентом η; в Results выводится запас Stability.SP35.NOverNcrLimit·N_cr/N.")
         )},
-        @{ Name = "OutputSettings"; Title = "[Трещины]"; Rows = @(
+        @{ Name = "OutputSettings"; Title = "[Трещины]"; GapAfter = 0; Rows = @(
             @("[Общие настройки]", "", "-", ""),
             @("SLS.Crack.Code", "SP35", "-", "Методика ширины нормальных трещин: SP63 или SP35. Обе используют готовое текущее НДС; выбор не связан с Stability.Code."),
             @("SLS.Crack.Allowable", "0.3", "мм", "Допустимая ширина раскрытия a_crc,ult, задается пользователем по нормам и условиям эксплуатации."),
@@ -111,12 +111,13 @@ function Get-SystemSettingsCatalog {
             @("SLS.Crack.SigmaSCrcAveragingMode", "AllSelected", "-", "Как усреднять только σ_s,crc: AllSelected - учитывать все выбранные стержни со знаком; TensionOnly - сжатые принимать как 0."),
             @("SLS.Crack.PsiS", "1", "-", "Пользовательское значение ψ_s, если SLS.Crack.PsiMode = User."),
             @("[SP35]", "", "-", ""),
-            @("SLS.Crack.SP35.GroupGapTolerance", "10", "мм", "Принято в программе: Максимальное расстояние между поверхностями растянутых арматурных стержней для их объединения в группу; ввод в INPUT Length."),
-            @("SLS.Crack.SP35.RowTolerance", "50", "мм", "Принято в программе: Разнесение центров групп одного ряда по нормали к НЛ. Не выбирает боковых соседей. Ряд 1 - наружный, номера растут к НЛ. Начальное значение 50 мм; ввод в INPUT Length."),
-            @("SLS.Crack.SP35.NeighborRatioLimit", "0.2", "-", "Принято в программе: Порог t/L между рассматриваемой группой растянутых арматурных стержней и ближайшей группой стержней слева/справа вдоль НЛ. Ниже порога - полный r; при равенстве/выше - min(r; t/2). L - расстояние между центрами групп, t - расстояние между их проекциями на НЛ."),
-            @("SLS.Crack.SP35.RadiusDiameterMode", "Max", "-", "Принято в программе: Max/Min/Average выбирает диаметр только для радиусов зоны. Сумма βnd всегда использует реальные диаметры всех стержней."),
-            @("SLS.Crack.SP35.InteractionRadiusMode", "6d", "-", "Радиус взаимодействия по СП 35: 3d, 5d или 6d. Один вариант применяется в боковом направлении и к нейтральной линии."),
-            @("SLS.Crack.SP35.RebarProfile", "Periodic", "-", "Профиль арматуры для размерного коэффициента раскрытия ψ по СП 35: Periodic - периодический; Smooth - гладкий.")
+            @("SLS.Crack.SP35.GroupGapTolerance", "10", "мм", "Объединять стержни в группу, если зазор между их поверхностями не больше этого значения; INPUT Length."),
+            @("SLS.Crack.SP35.RowTolerance", "50", "мм", "Допустимый разнос центров групп одного ряда поперёк нейтральной линии; INPUT Length. На поиск боковых соседей не влияет."),
+            @("SLS.Crack.SP35.NeighborRatioLimit", "0.2", "-", "Порог t/L для найденного соседа: ниже - полный r, иначе - min(r; t/2). t - расстояние проекций на НЛ, L - между центрами."),
+            @("SLS.Crack.SP35.RadiusDiameterMode", "Max", "-", "Диаметр для радиуса r: Max - наибольший, Min - наименьший, Average - средний. В сумме βnd используются реальные диаметры."),
+            @("SLS.Crack.SP35.InteractionRadiusMode", "6d", "-", "Радиус r равен 3d, 5d или 6d. Задаёт боковые границы области и её границу в сторону нейтральной линии."),
+            @("SLS.Crack.SP35.RebarProfile", "Periodic", "-", "Periodic - периодическая арматура, Smooth - гладкая. Профиль используется при вычислении раскрытия трещины."),
+            @("SLS.Crack.SP35.NeighborSearchDepth", "1000", "мм", "Поиск боковых соседей в полосе ±h от линии через центр группы, параллельной НЛ; INPUT Length. h=50: по 50 с обеих сторон; 0: только линия. Нет соседа — полный r.")
         )},
         @{ Name = "AutoCADSettings"; Title = "[AutoCAD]"; Rows = @(
             @("[Общие настройки]", "", "", ""),
@@ -1917,6 +1918,68 @@ function New-SP35GuideScheme {
     }
 }
 
+# Показывает три независимых настройки на общей схеме центров групп.
+# Полоса h отбирает соседей, RowTolerance собирает ряды, q выбирает правило границы.
+function New-SP35NeighborSettingsScheme {
+    if (-not (Initialize-FormulaImageRenderer)) { return $null }
+    $bitmap = New-Object System.Drawing.Bitmap(1100, 620)
+    $g = [System.Drawing.Graphics]::FromImage($bitmap)
+    $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+    $g.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+    $g.Clear([System.Drawing.Color]::White)
+    $font = New-Object System.Drawing.Font('Arial', 18)
+    $bold = New-Object System.Drawing.Font('Arial', 18, ([System.Drawing.FontStyle]::Bold))
+    $pen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(45, 55, 60), 2)
+    $teal = New-Object System.Drawing.Pen([System.Drawing.Color]::Teal, 2)
+    $purple = New-Object System.Drawing.Pen([System.Drawing.Color]::Purple, 2)
+    $dashed = New-Object System.Drawing.Pen([System.Drawing.Color]::Gray, 2)
+    $dashed.DashStyle = [System.Drawing.Drawing2D.DashStyle]::Dash
+    $fill = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(224, 245, 239))
+    try {
+        $g.DrawString('Настройки СП 35: ряды, поиск соседей и боковая граница', $bold, [System.Drawing.Brushes]::Black, 30, 12)
+        $g.FillRectangle($fill, 70, 180, 640, 180)
+        foreach ($y in @(180, 360)) { $g.DrawLine($teal, 70, $y, 710, $y) }
+        $g.DrawLine($dashed, 70, 270, 710, 270)
+        $g.DrawString('Линия через A, параллельная НЛ', $font, [System.Drawing.Brushes]::Black, 75, 287)
+        foreach ($point in @(@(380,270,'A'), @(650,210,'B'), @(120,250,'D'))) {
+            $g.FillEllipse([System.Drawing.Brushes]::Black, $point[0]-7, $point[1]-7, 14, 14)
+            $g.DrawString($point[2], $bold, [System.Drawing.Brushes]::Black, $point[0]+10, $point[1]-32)
+        }
+        $g.DrawEllipse($pen, 253, 443, 14, 14)
+        $g.DrawLine($pen, 253, 443, 267, 457)
+        $g.DrawLine($pen, 267, 443, 253, 457)
+        $g.DrawString('C: вне полосы, не задаёт боковую границу', $font, [System.Drawing.Brushes]::Black, 285, 434)
+        $g.DrawLine($pen, 380, 270, 650, 210)
+        $g.DrawString('L', $bold, [System.Drawing.Brushes]::Black, 500, 207)
+        $g.DrawLine($pen, 515, 180, 515, 270)
+        $g.DrawString('Граница t/2', $font, [System.Drawing.Brushes]::Black, 445, 143)
+        $g.DrawLine($dashed, 650, 210, 650, 270)
+        $g.DrawLine($pen, 380, 335, 650, 335)
+        foreach ($x in @(380,650)) { $g.DrawLine($pen, $x, 328, $x, 342) }
+        $g.DrawString('t = 180 мм', $font, [System.Drawing.Brushes]::Black, 435, 365)
+        $g.DrawLine($teal, 825, 180, 825, 360)
+        foreach ($y in @(180,270,360)) { $g.DrawLine($teal, 815, $y, 835, $y) }
+        $g.DrawString('h = 60 мм', $font, [System.Drawing.Brushes]::Teal, 850, 196)
+        $g.DrawString('h = 60 мм', $font, [System.Drawing.Brushes]::Teal, 850, 305)
+        $g.DrawString('NeighborSearchDepth', $bold, [System.Drawing.Brushes]::Teal, 700, 117)
+        $g.DrawString('Полоса по 60 мм с каждой стороны линии', $font, [System.Drawing.Brushes]::Teal, 70, 80)
+        $g.DrawLine($purple, 740, 210, 740, 270)
+        foreach ($y in @(210,270)) { $g.DrawLine($purple, 730, $y, 750, $y) }
+        $g.DrawString('40 мм', $font, [System.Drawing.Brushes]::Purple, 750, 235)
+        $g.DrawString('RowTolerance = 50 мм: A, B и D — один ряд (разнос 40 мм)', $font, [System.Drawing.Brushes]::Purple, 70, 525)
+        $g.DrawLine($dashed, 70, 495, 710, 495)
+        $g.DrawString('НЛ', $bold, [System.Drawing.Brushes]::Black, 720, 475)
+        $g.DrawString('NeighborRatioLimit = q: t/L ≈ 0,98; при q = 0,2 и r = 120 мм граница t/2 = 90 мм', $font, [System.Drawing.Brushes]::Black, 30, 565)
+        $path = New-FormulaImagePath 'sp35_NeighborSettings'
+        $bitmap.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
+        return @{ Path = $path; WidthPoints = 660; HeightPoints = 372 }
+    }
+    finally {
+        $g.Dispose(); $bitmap.Dispose(); $font.Dispose(); $bold.Dispose()
+        $pen.Dispose(); $teal.Dispose(); $purple.Dispose(); $dashed.Dispose(); $fill.Dispose()
+    }
+}
+
 # Объясняет СП 35 от общей формулы к подготовленным группам и области.
 # Нормативные правила отделены от программных допусков и геометрического
 # обобщения NDM; все формулы используют уже найденное текущее НДС.
@@ -1943,7 +2006,7 @@ function Add-SP35CrackWidthMethodologyGuide {
 
     $row = Add-GuideTitle $Sheet $row "3. Группирование растянутой арматуры" 13
     $row = Add-GuideParagraph $Sheet $row "Отбираются стержни с положительными напряжением и деформацией в текущем НДС. Пользовательская система знаков нагрузок на отбор не влияет."
-    $row = Add-GuideParagraph $Sheet $row "Группа содержит один или несколько растянутых стержней, объединенных по расстоянию между поверхностями. Предельный зазор задается SLS.Crack.SP35.GroupGapTolerance в INPUT Length; значение новой книги - 10 мм."
+    $row = Add-GuideParagraph $Sheet $row "Группа содержит один или несколько растянутых стержней, объединенных по расстоянию между поверхностями. Предельный зазор задается SLS.Crack.SP35.GroupGapTolerance в INPUT Length; по умолчанию — 10 мм."
     $row = Add-GuideParagraph $Sheet $row "Если стержни 1 и 2 связаны по зазору, а стержни 2 и 3 также связаны, все три образуют одну группу 1-2-3. Сжатые стержни в группировании не участвуют. Ненулевой допуск зазора — допущение [NDM], а не требование СП." -RowCount 1
     $row = Add-GuideFractionFormula $Sheet $row "s_{12} = L_{12} -" "d_1 + d_2" "2" ""
     $row = Add-GuideParagraph $Sheet $row "s_12 - зазор между поверхностями; L_12 - расстояние между центрами; d_1 и d_2 - диаметры стержней. Индексы 1 и 2 относятся к стержням, не к рядам."
@@ -1976,7 +2039,9 @@ function Add-SP35CrackWidthMethodologyGuide {
     $row = Add-GuideParagraph $Sheet $row "r_бок - исходное расстояние для определения боковых границ площади взаимодействия от центра рассматриваемой группы; k - множитель 3, 5 или 6; d_бок - принятый диаметр стержней этой группы."
     $row = Add-GuideParagraph $Sheet $row "Множитель выбирается на Config настройкой SLS.Crack.SP35.InteractionRadiusMode: 3d, 5d или 6d. Диаметр выбирается там же настройкой SLS.Crack.SP35.RadiusDiameterMode: Max - наибольший, Min - наименьший, Average - среднее арифметическое диаметров. Эти два выбора используются и сбоку, и в сторону НЛ."
     $row = Add-GuideParagraph $Sheet $row "По СП 35: Пункт 7.110 устанавливает 6d в общем случае и 3d для непрямоугольного сечения с равномерной арматурой по контуру. 5d относится к пучкам и канатам, не поддерживаемым этой версией. Выбор режима требует проверки его нормативной применимости."
-    $row = Add-GuideParagraph $Sheet $row "Слева и справа вдоль НЛ отдельно выбирается ближайшая растянутая группа арматурных стержней по полному расстоянию L между центрами, независимо от принадлежности к ряду."
+    $row = Add-GuideParagraph $Sheet $row "Сначала настройка SLS.Crack.SP35.NeighborSearchDepth задаёт полосу поиска: от линии через центр рассматриваемой группы, параллельной НЛ, откладывается h в обе стороны по нормали. При h = 0 подходят только центры на этой линии с малым геометрическим допуском. Ввод — неотрицательная длина в INPUT Length; по умолчанию 1000 мм. Это ограничение поиска программы, отдельного значения h СП 35 не устанавливает."
+    $row = Add-GuideParagraph $Sheet $row "Пример: при h = 50 мм сосед с центром на 40 мм ближе к НЛ или на 40 мм дальше от неё подходит, а с отступом 60 мм — нет. При h = 0 и отсутствии соседей на самой линии с обеих сторон остаётся полный r_бок. Большое h, охватывающее все группы, допускает всех исходных соседей."
+    $row = Add-GuideParagraph $Sheet $row "Слева и справа вдоль НЛ из подходящих кандидатов отдельно выбирается ближайшая растянутая группа по полному расстоянию L между центрами, независимо от принадлежности к ряду. Глубина поиска не меняет исходные группы и не исключает стержни из готовой области: её состав определяется по центрам групп после построения границ."
     $row = Add-GuideCompositeFormula $Sheet $row @(
         @{ Kind = "Text"; Text = "L = " },
         @{ Kind = "Radical"; Radicand = "(x_2-x_1)^2 + (y_2-y_1)^2" }
@@ -2004,6 +2069,7 @@ function Add-SP35CrackWidthMethodologyGuide {
     $row = Add-GuideParagraph $Sheet $row "r_НЛ - расстояние от опорного ряда к НЛ; d_ряд выбирается по всем его стержням согласно SLS.Crack.SP35.RadiusDiameterMode. Множитель k общий с боковыми границами."
     $row = Add-GuideParagraph $Sheet $row "Граница ограничивается НЛ. Опорный ряд определяется в боковом участке бетона; после построения конечной площади состав входящих групп повторно проверяется по их центрам. Ограничение нейтральной осью — СП 35, п. 7.110."
     $row = Add-GuideFormulaPicture $Sheet $row (New-SP35GuideScheme 'Rows') "Ряды нумеруются от бетона к НЛ; r откладывается от выбранного опорного ряда."
+    $row = Add-GuideFormulaPicture $Sheet $row (New-SP35NeighborSettingsScheme) "RowTolerance задаёт разнос центров в одном ряду; NeighborSearchDepth — полосу ±h для отбора боковых соседей; NeighborRatioLimit — порог q для t/L выбранного соседа. Программные правила построения области."
     $row = Add-GuideParagraph $Sheet $row "Методическое пояснение: Примеры областей показаны на рисунке 4.42 Методического пособия 2017 года, раздел 4.2.3. Правило переноса отсчета на предпоследний ряд приведено в самом СП 35."
 
     $row = Add-GuideTitle $Sheet $row "8. Площадь бетона и радиус армирования" 13
@@ -3723,7 +3789,7 @@ function Apply-SystemSettingsLayout {
             }
             $row++
         }
-        $row++
+        if ($section.ContainsKey('GapAfter')) { $row += [int]$section.GapAfter } else { $row++ }
     }
 
     $settingsRange = $Sheet.Range($Sheet.Cells.Item(3, 1), $Sheet.Cells.Item($row - 2, 5))

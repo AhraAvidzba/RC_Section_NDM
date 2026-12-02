@@ -46,6 +46,7 @@ Private mReferenceRow() As Long, mRowCount() As Long ' Номер определ
 Private mNx As Double, mNy As Double, mNeutralN As Double ' Единичная нормаль Nx, Ny без размерности и координата нейтральной линии вдоль неё, мм.
 Private mGapTolerance As Double, mRowTolerance As Double ' Допуск объединения стержней в группу и допуск разделения рядов, мм.
 Private mNeighborRatioLimit As Double ' Порог проекции t / полного расстояния L ближайшего соседа.
+Private mNeighborSearchDepth As Double ' Глубина отбора кандидатов в боковые соседи, мм.
 Private mDiameterMode As String, mRadiusMode As String ' Способы выбора диаметра группы и радиуса взаимодействия.
 Private mCentralTension As Boolean ' Признак центрального растяжения, при котором нет нейтральной линии.
 Private mFrozen As Boolean ' После выдачи готового результата повторная подготовка или изменение данных запрещены.
@@ -59,13 +60,14 @@ Public Sub Prepare(ByVal section As CSectionModel, ByVal epsilon0 As Double, ByV
         ByVal steelMaterial As Object, ByVal groupGapTolerance As Double, ByVal rowTolerance As Double, _
         ByVal diameterMode As String, ByVal radiusMode As String, ByVal centralTension As Boolean, _
         Optional ByVal neighborRatioLimit As Double = 0.2, _
-        Optional ByVal geometryQuery As CSectionGeometryQuery = Nothing)
+        Optional ByVal geometryQuery As CSectionGeometryQuery = Nothing, Optional ByVal neighborSearchDepth As Double = 1000#)
     AssertWritable
     ResetData
     If section Is Nothing Then InvalidData "Не передана модель сечения для СП 35."
     If steelMaterial Is Nothing Then InvalidData "Не передана диаграмма арматуры текущего НДС."
     If groupGapTolerance < 0# Or rowTolerance < 0# Then InvalidData "Допуски групп и рядов СП 35 должны быть неотрицательными."
     If neighborRatioLimit < 0# Or neighborRatioLimit > 1# Then InvalidData "Порог отношения t/L для СП 35 должен быть от 0 до 1."
+    If neighborSearchDepth < 0# Then InvalidData "Глубина поиска боковых соседей должна быть неотрицательной."
     Select Case diameterMode
         Case "Max", "Min", "Average"
         Case Else: InvalidData "RadiusDiameterMode СП 35 должен быть Max, Min или Average."
@@ -81,6 +83,7 @@ Public Sub Prepare(ByVal section As CSectionModel, ByVal epsilon0 As Double, ByV
     Set mDomain = mQuery.ConcreteDomain
     mGapTolerance = groupGapTolerance: mRowTolerance = rowTolerance
     mNeighborRatioLimit = neighborRatioLimit
+    mNeighborSearchDepth = neighborSearchDepth
     mDiameterMode = diameterMode: mRadiusMode = radiusMode: mCentralTension = centralTension
     If section.RebarCount = 0 Then Exit Sub
     Dim gradient As Double
@@ -138,7 +141,7 @@ Private Sub ResetData()
     Erase mSideDiameter: Erase mRowDiameter: Erase mSideRadius: Erase mNormalRadius
     Erase mLeftDistance: Erase mRightDistance
     Erase mReferenceRow: Erase mRowCount
-    mNx = 0#: mNy = 0#: mNeutralN = 0#: mCentralTension = False
+    mNx = 0#: mNy = 0#: mNeutralN = 0#: mCentralTension = False: mNeighborSearchDepth = 0#
 End Sub
 
 ' Строит связные компоненты по чистому зазору, включая транзитивную A-B-C
@@ -322,14 +325,16 @@ End Sub
 
 ' На каждой стороне выбирает ближайшую группу по полному расстоянию L.
 ' При t/L ниже порога остается весь радиус r; иначе граница не дальше t/2.
-' Совпадающие проекции не являются левым/правым соседом. RowTolerance,
-' контуры и отверстия не участвуют в выборе и не сдвигают готовые границы.
+' Совпадающие проекции не являются левым/правым соседом. RowTolerance на выбор не влияет.
+' Кандидаты лежат в полосе ±h от линии через центр группы, параллельной НЛ;
+' при h = 0 остаются только центры на этой линии с геометрическим допуском.
+' Контуры и отверстия не участвуют в выборе и не сдвигают готовые границы.
 Private Sub SideDistances(ByVal anchor As Long, ByVal radius As Double, ByRef left As Double, ByRef right As Double)
     Dim i As Long, spacing As Double, distanceSquared As Double, leftSquared As Double, rightSquared As Double
     Dim leftSpacing As Double, rightSpacing As Double
     left = radius: right = radius: leftSquared = 1E+100: rightSquared = 1E+100
     For i = 1 To mGroupCount
-        If i <> anchor Then
+        If i <> anchor And Abs(mGroupN(i) - mGroupN(anchor)) <= mNeighborSearchDepth + LENGTH_TOL Then ' Полоса ограничивает только выбор бокового соседа, а не состав групп в готовой области.
             spacing = mGroupT(i) - mGroupT(anchor)
             distanceSquared = (mGroupX(i) - mGroupX(anchor)) ^ 2 + (mGroupY(i) - mGroupY(anchor)) ^ 2
             If spacing < -LENGTH_TOL And distanceSquared < leftSquared Then
@@ -585,6 +590,11 @@ End Property
 ' Порог проекции t / полного расстояния L ближайшего соседа.
 Public Property Get NeighborRatioLimit() As Double
     NeighborRatioLimit = mNeighborRatioLimit
+End Property
+
+' Возвращает глубину отбора кандидатов в боковые соседи, мм.
+Public Property Get NeighborSearchDepth() As Double
+    NeighborSearchDepth = mNeighborSearchDepth
 End Property
 ' Выбранный способ определения диаметра для радиуса взаимодействия СП35.
 Public Property Get RadiusDiameterMode() As String

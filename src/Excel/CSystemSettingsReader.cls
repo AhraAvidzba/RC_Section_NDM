@@ -222,7 +222,7 @@ Private Sub AppendSettingsRange(ByVal settingsRange As Object, Optional ByVal ra
             Else
                 sourceValue = vbNullString
             End If
-            If Left$(keyValue, 5) = "Plot." Or Left$(keyValue, 7) = "Output." Or Left$(keyValue, 8) = "Torsion." Or keyValue = "Mesh.StepX" Or keyValue = "Mesh.StepY" Then ' Неиспользуемые параметры T, Preview, Worst и Auto не проверяются; ошибка активного поля выдаётся при его запросе.
+            If Left$(keyValue, 5) = "Plot." Or Left$(keyValue, 7) = "Output." Or Left$(keyValue, 8) = "Torsion." Or keyValue = "Mesh.StepX" Or keyValue = "Mesh.StepY" Or keyValue = "SLS.Crack.SP35.NeighborSearchDepth" Then ' Ошибки необязательных для текущего режима полей выдаются только при запросе активного параметра, включая глубину поиска СП 35.
                 AppendDeferredInputValue data, keyValue, rowIndex, 2, sourceValue
             Else
                 AppendSetting keyValue, _

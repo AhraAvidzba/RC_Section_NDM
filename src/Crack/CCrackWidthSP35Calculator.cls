@@ -27,7 +27,7 @@ Friend Sub CalculateSP35(ByRef work As TCrackWidthWork, ByVal currentState As CS
     Set work.SP35Data = New CSP35CrackData
     work.SP35Data.Prepare section, currentState.Epsilon0, currentState.KappaX, currentState.KappaY, steelMaterial, _
         work.SP35GroupGapTolerance, work.SP35RowTolerance, work.SP35RadiusDiameterMode, work.SP35InteractionRadiusMode, central, _
-        work.SP35NeighborRatioLimit, work.GeometryQuery
+        work.SP35NeighborRatioLimit, work.GeometryQuery, work.SP35NeighborSearchDepth
     work.CentralTensionBranch = central
     Dim i As Long, radius As Double, psiCm As Double, width As Double, region As CConcreteRegion
     For i = 1 To work.SP35Data.CandidateCount ' Геометрия и состав арматуры уже подготовлены; формулы получают площадь, реальные диаметры, напряжение и Es.

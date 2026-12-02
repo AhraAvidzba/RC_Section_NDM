@@ -63,6 +63,7 @@ Public Type TCrackWidthWork
     SP35GroupGapTolerance As Double ' Чистый зазор объединения реальных стержней, мм.
     SP35RowTolerance As Double ' Максимальная ширина ряда по нормали к Н.О., мм.
     SP35NeighborRatioLimit As Double ' Безразмерный порог t/L, не допуск группировки рядов.
+    SP35NeighborSearchDepth As Double ' Глубина отбора кандидатов в боковые соседи, мм; состав исходных групп не меняет.
     SP35RadiusDiameterMode As String ' Max/Min/Average только для геометрических радиусов.
     SP35InteractionRadiusMode As String ' 3d/5d/6d: нормативный множитель диаметра.
     SP35RebarProfile As String ' Periodic/Smooth выбирает формулу psi СП 35.

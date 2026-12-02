@@ -1,0 +1,939 @@
+{
+  "Status": "PASS",
+  "WorkbookSHA256": "7E2DA91993A9926A5D567CA378EB122C4796C3CA734B8B80A5AAE3A74D4F18E8",
+  "CheckCount": 233,
+  "Checks": [
+    {
+      "Name": "NewSetting.Key",
+      "Passed": true
+    },
+    {
+      "Name": "NewSetting.Default",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Default",
+      "Passed": true
+    },
+    {
+      "Name": "NewSetting.InputUnitFormula",
+      "Passed": true
+    },
+    {
+      "Name": "Comment.SymmetricBand",
+      "Passed": true
+    },
+    {
+      "Name": "NewSetting.InputOrange",
+      "Passed": true
+    },
+    {
+      "Name": "NewSetting.Centered",
+      "Passed": true
+    },
+    {
+      "Name": "NewSetting.NoWrap",
+      "Passed": true
+    },
+    {
+      "Name": "SP35Comment.GroupGapTolerance",
+      "Passed": true
+    },
+    {
+      "Name": "SP35Comment.RowTolerance",
+      "Passed": true
+    },
+    {
+      "Name": "SP35Comment.NeighborRatioLimit",
+      "Passed": true
+    },
+    {
+      "Name": "SP35Comment.RadiusDiameterMode",
+      "Passed": true
+    },
+    {
+      "Name": "SP35Comment.InteractionRadiusMode",
+      "Passed": true
+    },
+    {
+      "Name": "SP35Comment.RebarProfile",
+      "Passed": true
+    },
+    {
+      "Name": "UserSheetExact.Results",
+      "Passed": true
+    },
+    {
+      "Name": "UserSheetExact.Расчет",
+      "Passed": true
+    },
+    {
+      "Name": "WorkbookNamesExact",
+      "Passed": true
+    },
+    {
+      "Name": "Config.OtherCellsExact",
+      "Passed": true
+    },
+    {
+      "Name": "Section.CellsAndFormattingExact",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E5",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E6",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E7",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E8",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E9",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E13",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E14",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E15",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E16",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E18",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E19",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E20",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E22",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E23",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E26",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E27",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E30",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E31",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E32",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E33",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E34",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E35",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E39",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E40",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E41",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E42",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E43",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E44",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E46",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E50",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E51",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E53",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E55",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E56",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E57",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E58",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E59",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E60",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E64",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E65",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E66",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E67",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E68",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E69",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E70",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E71",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E72",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E73",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E74",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E75",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E77",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E78",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E79",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E81",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E82",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E86",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E87",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E88",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E89",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E91",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E92",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E93",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E94",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E95",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E96",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E97",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E98",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E99",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E101",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E102",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E103",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E104",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E105",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E106",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E110",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E111",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E112",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E113",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E115",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E116",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E117",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E118",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E119",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E120",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E121",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E122",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E123",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E124",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E125",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E126",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E127",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E128",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E129",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E130",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E131",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E134",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E135",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E136",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E137",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E138",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E139",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E140",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E141",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E142",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E143",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E144",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E145",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E146",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E147",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E148",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E149",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E150",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E151",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E152",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E153",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E154",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E155",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.L105",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.L106",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.L107",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.L109",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.L110",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.L111",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.L112",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.L113",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.L114",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.L116",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.L117",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.L118",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.L119",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.L121",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.L122",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.U69",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.H102",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M19",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M20",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M21",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M22",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M23",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M27",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M28",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M29",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M30",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M31",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M32",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M33",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.H2",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.H11",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.H17",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.H25",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.H35",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.H69",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M126",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M127",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M128",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M129",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M130",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M131",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M132",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M133",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M134",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M135",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M136",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M137",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M138",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M139",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.M140",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.H124",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.AB57",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.P69",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.AB1",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Config.E107",
+      "Passed": true
+    },
+    {
+      "Name": "NewSetting.OwnHelpLink",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Сечения.A2",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Сечения.A26",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Сечения.A65",
+      "Passed": true
+    },
+    {
+      "Name": "HelpLink.Сечения.A98",
+      "Passed": true
+    },
+    {
+      "Name": "Help.NoBookVersionLanguage",
+      "Passed": true
+    },
+    {
+      "Name": "Help.Example",
+      "Passed": true
+    },
+    {
+      "Name": "Help.NormativeAssumptionExplicit",
+      "Passed": true
+    },
+    {
+      "Name": "Help.SchemeEmbedded",
+      "Passed": true
+    },
+    {
+      "Name": "Help.FormulaImages107",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngBatchSummary",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngCalculationProfiles",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngConcreteMaterialParameters",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngCrackSummaryAnchor",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngHollowCircleGeometry",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngHollowRectangleGeometry",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngLoadCombinations",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngNDMElementGeometry",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngNDMElementResultIndex",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngNDMElementResults",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngNDMMaterialDiagrams",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngNDMSectionAnnotations",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngNDMSectionContours",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngNDMSectionGeometry",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngNDMSectionProperties",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngPlotAnnotationSettings",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngPlotRebarScale",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngPointedSectionGeometry",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngRectanglesGeometry",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngSectionIllustrationSelector",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngSignConventionSettings",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngSP35Table721",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngStabilityDurationLoads",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngStabilitySummaryAnchor",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngSteelMaterialParameters",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngStrengthSummaryAnchor",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngSystemSettings",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngTorsionBarForces",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngTorsionCombinations",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngTorsionSettings",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngTorsionSummaryAnchor",
+      "Passed": true
+    },
+    {
+      "Name": "FreshBuild.Layout.rngUnitSettings",
+      "Passed": true
+    }
+  ]
+}
