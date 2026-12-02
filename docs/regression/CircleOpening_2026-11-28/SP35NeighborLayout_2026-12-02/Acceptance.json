@@ -1,0 +1,168 @@
+{
+  "Status": "PASS",
+  "WorkbookSHA256": "EDF0ED95BBE202674087406051F4A62DC9F920CC6D91A253CEE8E47FF6BA3E47",
+  "VBAChanged": false,
+  "NewSetting": "Config!B104",
+  "Default": 1000,
+  "Separator": "Config!A108:E108",
+  "AutoCADHeader": "Config!A109",
+  "NativeChecks": [
+    {
+      "Name": "Depth104",
+      "Passed": true
+    },
+    {
+      "Name": "Value1000",
+      "Passed": true
+    },
+    {
+      "Name": "BlankSeparator108",
+      "Passed": true
+    },
+    {
+      "Name": "AutoCAD109",
+      "Passed": true
+    },
+    {
+      "Name": "BlueLink101",
+      "Passed": true
+    },
+    {
+      "Name": "OneLink101",
+      "Passed": true
+    },
+    {
+      "Name": "BlueLink102",
+      "Passed": true
+    },
+    {
+      "Name": "OneLink102",
+      "Passed": true
+    },
+    {
+      "Name": "BlueLink103",
+      "Passed": true
+    },
+    {
+      "Name": "OneLink103",
+      "Passed": true
+    },
+    {
+      "Name": "BlueLink104",
+      "Passed": true
+    },
+    {
+      "Name": "OneLink104",
+      "Passed": true
+    },
+    {
+      "Name": "BlueLink105",
+      "Passed": true
+    },
+    {
+      "Name": "OneLink105",
+      "Passed": true
+    },
+    {
+      "Name": "BlueLink106",
+      "Passed": true
+    },
+    {
+      "Name": "OneLink106",
+      "Passed": true
+    },
+    {
+      "Name": "BlueLink107",
+      "Passed": true
+    },
+    {
+      "Name": "OneLink107",
+      "Passed": true
+    },
+    {
+      "Name": "SettingsRange",
+      "Passed": true
+    },
+    {
+      "Name": "ScaleRange",
+      "Passed": true
+    },
+    {
+      "Name": "ReadMovedNumericSetting",
+      "Passed": true
+    },
+    {
+      "Name": "ReopenedBlueLink",
+      "Passed": true
+    },
+    {
+      "Name": "ReopenedValue",
+      "Passed": true
+    }
+  ],
+  "DepthSettingsTests": "35 passed, 0 failed",
+  "PreservationAndOverlayChecks": 72584,
+  "PrimaryArchiveSHA256": "3C23F5311AA20FAD36D496AE1F11F84C6B171A55ADFFEE3965FADE08B6F0601F",
+  "PrimaryFiles": [
+    {
+      "Path": "Catalog.json",
+      "SHA256": "E09190B8E4C88CFC55C0B6EC24246BEA120F603E6DC01395B43641B1B9C63C24"
+    },
+    {
+      "Path": "Config.pdf",
+      "SHA256": "A0A6983831E090E688DC765CCDE333BCDB977FD7CF9C38621952618BEBE872B0"
+    },
+    {
+      "Path": "Config.png",
+      "SHA256": "82B84E91B86613100B901ED1A982326B95BEA1C074A8C73B4BDCE689C8298268"
+    },
+    {
+      "Path": "DepthSettings.txt",
+      "SHA256": "FB9047B88F4987BA8FE4843C6860B01F83E63D5B624D46175D593B922E7D8093"
+    },
+    {
+      "Path": "InstallProof.json",
+      "SHA256": "FA0B8CAD27E9CABB961BA2BCE3EA458F644224F727F51AC9174A312DB2AD9B80"
+    },
+    {
+      "Path": "Memory.json",
+      "SHA256": "1B09EFE82581FAD5497684520D62E7CEDAF8B092E53053C7BC8947179997294C"
+    },
+    {
+      "Path": "Native.log",
+      "SHA256": "117E4B301AE34D5D6005EC0FE340826C1822C596DBA9D96AD3E74943E92F7BB3"
+    },
+    {
+      "Path": "NativeProof.json",
+      "SHA256": "BFFABD78B03831302E906405ACAA867C6C105F9E21D7D40139CA9D25F4D7B500"
+    },
+    {
+      "Path": "Ownership.json",
+      "SHA256": "248EFA6365EBD1ADBFEDFC5EF594DC9FF1B0669D79F86DA19147FAEC8DE5AC40"
+    },
+    {
+      "Path": "PackageUpdate.json",
+      "SHA256": "74612547DA8D582B3FB55FE09401077D66F9626B079F4B0379D8C15F5C73C631"
+    },
+    {
+      "Path": "SaveEvidence.py",
+      "SHA256": "323F1F0FAE0F0691A23D97577AE475746F9C779BDBFC700869CED10B83499232"
+    },
+    {
+      "Path": "TestNative.ps1",
+      "SHA256": "63508E58453E61598242D83CE94C2282B2FB0BD75DA454EB1D17FF1C0095B969"
+    },
+    {
+      "Path": "UpdateLayout.py",
+      "SHA256": "A33561E02CF6476FFFE18CB6A64F3CCEA76A5276F7BC9F430D9C4C59CC6253BE"
+    },
+    {
+      "Path": "Verification.json",
+      "SHA256": "95038995E3C3A1941999C5753991B7149BCE8D5D4D276B05E6F3B653827038AD"
+    },
+    {
+      "Path": "VerifyLayout.py",
+      "SHA256": "2E0006880CB7100F3DF5D3D37B138E0994A78F346E0EED83AEA2C5D0C9EFE812"
+    }
+  ]
+}

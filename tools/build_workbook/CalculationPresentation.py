@@ -306,6 +306,41 @@ def capture_input_formatting(parts, path):
     return serialize(result)
 
 
+def instruction_hyperlink_fonts(sheet, styles, strings):
+    """Сохраняет шрифт ссылок «Подробнее», заданный штатным сборщиком."""
+    cells = {cell.get('r'): cell for cell in sheet.iter(M + 'c')}
+    result = {}
+    for link in sheet.findall(M + 'hyperlinks/' + M + 'hyperlink'):
+        cell = cells.get(link.get('ref'))
+        if cell is None:
+            continue
+        caption = ''.join(cell.find(M + 'is').itertext()) if cell.get('t') == 'inlineStr' else (
+            ''.join(strings[int(cell.findtext(M + 'v'))].itertext()) if cell.get('t') == 's' else cell.findtext(M + 'v'))
+        if caption == 'Подробнее':
+            result[cell.get('r')] = styles.find(M + 'cellXfs')[int(cell.get('s', '0'))].get('fontId')
+    return result
+
+
+def restore_instruction_hyperlink_fonts(sheet, styles, fonts):
+    """Возвращает шрифт ссылок после наложения оформления, сохраняя рамки и выравнивание."""
+    formats = styles.find(M + 'cellXfs')
+    indexes = {canonical(item): index for index, item in enumerate(formats)}
+    for cell in sheet.iter(M + 'c'):
+        if cell.get('r') not in fonts:
+            continue
+        style = deepcopy(formats[int(cell.get('s', '0'))])
+        if style.get('fontId') == fonts[cell.get('r')]:
+            continue
+        style.set('fontId', fonts[cell.get('r')])
+        style.set('applyFont', '1')
+        key = canonical(style)
+        if key not in indexes:
+            indexes[key] = len(formats)
+            formats.append(style)
+            formats.set('count', str(len(formats)))
+        cell.set('s', str(indexes[key]))
+
+
 def apply_input_formatting(sheet, formatting):
     """Применяет стили и объединения; содержимое ячеек и проверки данных задаёт сборщик."""
     data = sheet.find(M + 'sheetData')
@@ -699,6 +734,7 @@ def apply(source, template_path, destination):
     styles = xml(parts, 'xl/styles.xml')
     editable_fills = {name: user_input_fill_cells(xml(parts, locations[name][1]), styles) for name in INPUTS}
     donor_styles = xml(template, 'styles.xml')
+    strings = list(xml(parts, 'xl/sharedStrings.xml'))
     if metadata.get('resultHeader'):
         header = xml(template, metadata['resultHeader'])
         merge_styles(styles, donor_styles, header)
@@ -709,6 +745,7 @@ def apply(source, template_path, destination):
     for name in INPUTS:
         part = locations[name][1]
         sheet = xml(parts, part)
+        instruction_fonts = instruction_hyperlink_fonts(sheet, styles, strings)
         cells = {cell.get('r'): cell for cell in sheet.iter(M + 'c')}
         for address, (kind, value) in metadata['inputCells'][name].items():
             require(address in cells, f'В новой книге отсутствует {name}!{address}')
@@ -718,6 +755,7 @@ def apply(source, template_path, destination):
             merge_styles(styles, donor_styles, formatting)
             apply_input_formatting(sheet, formatting)
         apply_user_input_fills(sheet, styles, editable_fills[name])
+        restore_instruction_hyperlink_fonts(sheet, styles, instruction_fonts)
         parts[part] = serialize(sheet)
     calc = xml(template, metadata['sheet'])
     require(calc.find(M + 'sheetPr').get('codeName') == xml(parts, calc_path).find(M + 'sheetPr').get('codeName'),
