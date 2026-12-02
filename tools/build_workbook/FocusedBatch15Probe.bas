@@ -48,7 +48,7 @@ End Function
 ' Проверяет четыре характерные нагрузки каждой встроенной формы через общий focused entrypoint и сохраняет все отказы.
 Public Function TestRunFocusedRepresentativeGeometry() As String
     Dim shape As Variant, loadName As Variant, body As String, one As String, count As Long, failures As Long
-    For Each shape In Array("Rectangles", "Circle", "PointedSection", "HollowRectangle")
+    For Each shape In Array("Rectangles", "HollowCircle", "PointedSection", "HollowRectangle")
         For Each loadName In Array("axialSmall-1", "Mx1", "mixedC1_-1", "mixedT-1_1")
             one = TestRunFocusedSingleLoad(CStr(shape), CStr(loadName))
             body = body & one & vbCrLf

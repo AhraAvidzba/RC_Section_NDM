@@ -12,7 +12,7 @@ if (-not $preparation.Compiled -or $preparation.ProbeWorkbookSHA256 -cne (Get-Fi
 }
 $jobs=@(
     @{Shape='Rectangles'; Group='Generated'; Count=8},
-    @{Shape='Circle'; Group='Generated'; Count=8},
+    @{Shape='HollowCircle'; Group='Generated'; Count=8},
     @{Shape='PointedSection'; Group='Generated'; Count=8},
     @{Shape='HollowRectangle'; Group='Generated'; Count=8},
     @{Shape='SavedWorkbook'; Group='Saved'; Count=23},

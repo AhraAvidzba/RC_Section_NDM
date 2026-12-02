@@ -60,7 +60,7 @@ try {
         Invoke-Gate ('Batch15_'+$mode) 'modTestBatchCalculation.TestRunCoreRegressionBatch15' $mode -Reopen
         foreach($case in @('Stability','AsymmetricSteel')){Invoke-Gate ($case+'_'+$mode) 'modTestBatchCalculation.TestRunFocusedSpecialCase' $mode $case -Reopen}
     }
-    foreach($shape in @('Rectangles','Circle','PointedSection','HollowRectangle','SavedWorkbook')){
+    foreach($shape in @('Rectangles','HollowCircle','PointedSection','HollowRectangle','SavedWorkbook')){
         Invoke-Gate ('Model_'+$shape) 'modTestBatchCalculation.TestDumpFocusedForceBoundsExact' 'No' $shape '' 120
     }
     Invoke-Gate 'OutputPresentation' 'RunConfigPresentationTests' 'No' '' '' 180
