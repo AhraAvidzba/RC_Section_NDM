@@ -45,13 +45,16 @@ function Test-OwnedProcessIdentity {
 
 # ДЛЯ ТЕСТОВ: ждёт запас памяти перед собственным Excel, не продлевая общий deadline.
 function Wait-TestFocusedPrepareMemory {
-    param([string]$EvidenceDirectory, [string]$DeadlineUTC='')
+    param([string]$EvidenceDirectory, [string]$DeadlineUTC='',
+        [ValidateRange(0.25, 64)][double]$ExpectedExcelPeakGiB=2.5,
+        [ValidateRange(0.25, 64)][double]$ConcurrentGrowthReserveGiB=1.5)
+    $requiredFreeGiB=$ExpectedExcelPeakGiB+$ConcurrentGrowthReserveGiB # Пик отдельного Excel и запас роста остальных процессов учитываются вместе.
     $started=[DateTimeOffset]::UtcNow
     $limit=$started.AddSeconds(300)
     if ($DeadlineUTC) { $outer=[DateTimeOffset]::Parse($DeadlineUTC,[Globalization.CultureInfo]::InvariantCulture); if ($outer -lt $limit) { $limit=$outer } }
     $proofPath=Join-Path $EvidenceDirectory 'MemoryBeforeExcel.json'
     while ($true) {
-        $proof=[ordered]@{CheckedUTC=[DateTimeOffset]::UtcNow.ToString('o');Status='MEMORY_QUERY_FAILED';Ready=$false;RequiredPhysicalGiB=4;RequiredCommitGiB=8;WaitLimitUTC=$limit.ToString('o');NewExcelStarted=$false}
+        $proof=[ordered]@{CheckedUTC=[DateTimeOffset]::UtcNow.ToString('o');Status='MEMORY_QUERY_FAILED';Ready=$false;ExpectedExcelPeakGiB=$ExpectedExcelPeakGiB;ConcurrentGrowthReserveGiB=$ConcurrentGrowthReserveGiB;RequiredPhysicalGiB=$requiredFreeGiB;RequiredCommitGiB=$requiredFreeGiB;WaitLimitUTC=$limit.ToString('o');NewExcelStarted=$false}
         try {
             $memory=Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory -ErrorAction Stop
             foreach ($name in @('AvailableMBytes','CommitLimit','CommittedBytes')) { if ($null -eq $memory.PSObject.Properties[$name] -or $null -eq $memory.$name) { throw ('Missing memory counter: '+$name) } }
@@ -66,12 +69,12 @@ function Wait-TestFocusedPrepareMemory {
             throw 'Memory counters unavailable; no preparation Excel started.'
         }
         $remaining=($limit-[DateTimeOffset]::UtcNow).TotalSeconds
-        $ready=$physical -ge 4GB -and $commit -ge 8GB -and $remaining -gt 0
+        $ready=$physical -ge ($requiredFreeGiB*1GB) -and $commit -ge ($requiredFreeGiB*1GB) -and $remaining -gt 0
         $proof.Ready=$ready; $proof.Status=if ($remaining -le 0) {'MEMORY_WAIT_DEADLINE'} elseif ($ready) {'READY'} else {'WAITING_FOR_MEMORY'}
         $proof['WaitedSeconds']=([DateTimeOffset]::UtcNow-$started).TotalSeconds
         $proof | ConvertTo-Json | Set-Content -LiteralPath $proofPath -Encoding UTF8
         if ($ready) { return }
-        if ($remaining -le 0) { throw 'Memory reserve/deadline insufficient (4 GiB physical, 8 GiB commit); no preparation Excel started.' }
+        if ($remaining -le 0) { throw ('Memory estimate/deadline does not fit ('+$requiredFreeGiB+' GiB for Excel peak and concurrent growth); no preparation Excel started.') }
         Start-Sleep -Milliseconds ([int][math]::Max(1,[math]::Min(10000,[math]::Ceiling($remaining*1000))))
     }
 }

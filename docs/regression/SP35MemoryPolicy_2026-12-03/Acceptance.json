@@ -1,0 +1,175 @@
+﻿{
+    "Status":  "PASS",
+    "Cases":  21,
+    "ExcelStarted":  false,
+    "Records":  [
+                    {
+                        "Passed":  true,
+                        "Accepted":  true,
+                        "Case":  "available",
+                        "SleepIntercepted":  false,
+                        "Reason":  "",
+                        "Guard":  "Prepare-FocusedAcceptance.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  true,
+                        "Case":  "boundary",
+                        "SleepIntercepted":  false,
+                        "Reason":  "",
+                        "Guard":  "Prepare-FocusedAcceptance.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  false,
+                        "Case":  "commit-short",
+                        "SleepIntercepted":  true,
+                        "Reason":  "Test bounded wait observed",
+                        "Guard":  "Prepare-FocusedAcceptance.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  false,
+                        "Case":  "physical-short",
+                        "SleepIntercepted":  true,
+                        "Reason":  "Test bounded wait observed",
+                        "Guard":  "Prepare-FocusedAcceptance.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  false,
+                        "Case":  "larger-test",
+                        "SleepIntercepted":  true,
+                        "Reason":  "Test bounded wait observed",
+                        "Guard":  "Prepare-FocusedAcceptance.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  true,
+                        "Case":  "small-test",
+                        "SleepIntercepted":  false,
+                        "Reason":  "",
+                        "Guard":  "Prepare-FocusedAcceptance.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  false,
+                        "Case":  "counter-error",
+                        "SleepIntercepted":  false,
+                        "Reason":  "Memory counters unavailable; no preparation Excel started.",
+                        "Guard":  "Prepare-FocusedAcceptance.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  true,
+                        "Case":  "available",
+                        "SleepIntercepted":  false,
+                        "Reason":  "",
+                        "Guard":  "Describe-FocusedAcceptance.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  true,
+                        "Case":  "boundary",
+                        "SleepIntercepted":  false,
+                        "Reason":  "",
+                        "Guard":  "Describe-FocusedAcceptance.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  false,
+                        "Case":  "commit-short",
+                        "SleepIntercepted":  true,
+                        "Reason":  "Test bounded wait observed",
+                        "Guard":  "Describe-FocusedAcceptance.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  false,
+                        "Case":  "physical-short",
+                        "SleepIntercepted":  true,
+                        "Reason":  "Test bounded wait observed",
+                        "Guard":  "Describe-FocusedAcceptance.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  false,
+                        "Case":  "larger-test",
+                        "SleepIntercepted":  true,
+                        "Reason":  "Test bounded wait observed",
+                        "Guard":  "Describe-FocusedAcceptance.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  true,
+                        "Case":  "small-test",
+                        "SleepIntercepted":  false,
+                        "Reason":  "",
+                        "Guard":  "Describe-FocusedAcceptance.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  false,
+                        "Case":  "counter-error",
+                        "SleepIntercepted":  false,
+                        "Reason":  "Memory counters unavailable; no preparation Excel started.",
+                        "Guard":  "Describe-FocusedAcceptance.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  true,
+                        "Case":  "available",
+                        "SleepIntercepted":  false,
+                        "Reason":  "",
+                        "Guard":  "Run-Audit03Watchdog.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  true,
+                        "Case":  "boundary",
+                        "SleepIntercepted":  false,
+                        "Reason":  "",
+                        "Guard":  "Run-Audit03Watchdog.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  false,
+                        "Case":  "commit-short",
+                        "SleepIntercepted":  true,
+                        "Reason":  "Test bounded wait observed",
+                        "Guard":  "Run-Audit03Watchdog.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  false,
+                        "Case":  "physical-short",
+                        "SleepIntercepted":  true,
+                        "Reason":  "Test bounded wait observed",
+                        "Guard":  "Run-Audit03Watchdog.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  false,
+                        "Case":  "larger-test",
+                        "SleepIntercepted":  true,
+                        "Reason":  "Test bounded wait observed",
+                        "Guard":  "Run-Audit03Watchdog.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  true,
+                        "Case":  "small-test",
+                        "SleepIntercepted":  false,
+                        "Reason":  "",
+                        "Guard":  "Run-Audit03Watchdog.ps1"
+                    },
+                    {
+                        "Passed":  true,
+                        "Accepted":  false,
+                        "Case":  "counter-error",
+                        "SleepIntercepted":  false,
+                        "Reason":  "Test memory counter unavailable",
+                        "Guard":  "Run-Audit03Watchdog.ps1"
+                    }
+                ]
+}

@@ -1,0 +1,20 @@
+{
+  "RecordedUTC": "2026-12-02T20:09:28.1867942+00:00",
+  "UserAuthorization": "Use available memory when estimated sufficient for tests",
+  "ObservedPriorExcelPrivateGiB": 1.55,
+  "ExpectedExcelPeakGiB": 2.5,
+  "ConcurrentGrowthReserveGiB": 1.5,
+  "RequiredFreeGiB": 4,
+  "Checks": "Physical and commit capacity before each next Excel; no parallel Excel added",
+  "ChangedTrackedFiles": [
+    "tools/build_workbook/Describe-FocusedAcceptance.ps1",
+    "tools/build_workbook/Prepare-FocusedAcceptance.ps1",
+    "tools/build_workbook/Run-Audit03Watchdog.ps1"
+  ],
+  "RuntimeSourceUnchanged": true,
+  "FrozenWorkbookSHA256": "3DD391A8D4380C6613973B8F54A187144290A262A7C542272569C5FFDA81C600",
+  "GuardTests": "MemoryPolicyTests/Acceptance.json",
+  "Cases": 21,
+  "PrimaryRefusalPreserved": true,
+  "OverallPass": false
+}

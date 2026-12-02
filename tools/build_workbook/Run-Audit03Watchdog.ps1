@@ -13,7 +13,9 @@ param(
     [switch]$FailFast,
     [switch]$NormativeCoreGuard,
     [ValidateSet("Yes", "No")][string]$Mode = "No",
-    [ValidateRange(10, 172800)][int]$TimeoutSeconds = 120
+    [ValidateRange(10, 172800)][int]$TimeoutSeconds = 120,
+    [ValidateRange(0.25, 64)][double]$ExpectedExcelPeakGiB = 2.5,
+    [ValidateRange(0.25, 64)][double]$ConcurrentGrowthReserveGiB = 1.5
 )
 $ErrorActionPreference = "Stop"
 Import-Module (Join-Path $PSHOME 'Modules/Microsoft.PowerShell.Utility/Microsoft.PowerShell.Utility.psd1') -Global -ErrorAction Stop
@@ -107,17 +109,18 @@ if ($VerifyResultsReopen) { $arguments += "-VerifyResultsReopen" }
 if ($VerifyStatusReopen) { $arguments += "-VerifyStatusReopen" }
 if ($FailFast) { $arguments += "-FailFast" }
 $arguments = $arguments -join " "
-# ДЛЯ ТЕСТОВ: перед новым Excel оставляет запас для Codex и пика проверки.
+# ДЛЯ ТЕСТОВ: свободной памяти должно хватать на ожидаемый пик Excel и рост остальных процессов.
 # Во время ожидания не запускает дочерний процесс и не закрывает чужие приложения.
 $memoryGateStarted=[DateTimeOffset]::UtcNow
+$requiredFreeGiB=$ExpectedExcelPeakGiB+$ConcurrentGrowthReserveGiB
 while($true){
-    $memory=Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory
+    $memory=Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory -ErrorAction Stop
     $freePhysicalBytes=[double]$memory.AvailableMBytes*1MB
     $freeCommitBytes=[double]$memory.CommitLimit-[double]$memory.CommittedBytes
-    $ready=$freePhysicalBytes -ge 4GB -and $freeCommitBytes -ge 8GB
-    [ordered]@{CheckedUTC=[DateTimeOffset]::UtcNow.ToString('o');Ready=$ready;FreePhysicalGiB=[math]::Round($freePhysicalBytes/1GB,3);FreeCommitGiB=[math]::Round($freeCommitBytes/1GB,3);CommitLimitBytes=[double]$memory.CommitLimit;CommittedBytes=[double]$memory.CommittedBytes;RequiredPhysicalGiB=4;RequiredCommitGiB=8;NewExcelStarted=$false}|ConvertTo-Json|Set-Content -LiteralPath ($report+'.memory.json') -Encoding UTF8
+    $ready=$freePhysicalBytes -ge ($requiredFreeGiB*1GB) -and $freeCommitBytes -ge ($requiredFreeGiB*1GB)
+    [ordered]@{CheckedUTC=[DateTimeOffset]::UtcNow.ToString('o');Ready=$ready;FreePhysicalGiB=[math]::Round($freePhysicalBytes/1GB,3);FreeCommitGiB=[math]::Round($freeCommitBytes/1GB,3);CommitLimitBytes=[double]$memory.CommitLimit;CommittedBytes=[double]$memory.CommittedBytes;ExpectedExcelPeakGiB=$ExpectedExcelPeakGiB;ConcurrentGrowthReserveGiB=$ConcurrentGrowthReserveGiB;RequiredPhysicalGiB=$requiredFreeGiB;RequiredCommitGiB=$requiredFreeGiB;NewExcelStarted=$false}|ConvertTo-Json|Set-Content -LiteralPath ($report+'.memory.json') -Encoding UTF8
     if($ready){break}
-    if(([DateTimeOffset]::UtcNow-$memoryGateStarted).TotalSeconds -ge 300){Add-Content -LiteralPath $report -Encoding UTF8 -Value 'WATCHDOG_FAILURE: memory reserve below 4 GiB physical or 8 GiB commit for five minutes; no test Excel started';throw 'Memory reserve insufficient; no test Excel started.'}
+    if(([DateTimeOffset]::UtcNow-$memoryGateStarted).TotalSeconds -ge 300){Add-Content -LiteralPath $report -Encoding UTF8 -Value ('WATCHDOG_FAILURE: available memory below estimated Excel peak plus concurrent growth reserve ('+$requiredFreeGiB+' GiB) for five minutes; no test Excel started');throw 'Memory estimate does not fit available memory; no test Excel started.'}
     Start-Sleep -Seconds 10
 }
 $process = Start-Process -FilePath (Join-Path $PSHOME "powershell.exe") `
