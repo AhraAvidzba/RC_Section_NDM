@@ -1,0 +1,49 @@
+{
+  "Status": "PASS",
+  "BeforeSHA256": "EDF0ED95BBE202674087406051F4A62DC9F920CC6D91A253CEE8E47FF6BA3E47",
+  "WorkbookSHA256": "349484D2CE5449D8A182D71346A4486F51CCB667F70D20FE2E16E53E7D2E6EF8",
+  "ChangedCells": [
+    "A108",
+    "B108",
+    "C108",
+    "D108",
+    "E108"
+  ],
+  "ChangedParts": [
+    "xl/worksheets/sheet1.xml"
+  ],
+  "UserLatestDataAndVBAUnchanged": true,
+  "BuilderTemplateAlreadyWhite": true,
+  "NativeVerification": {
+    "Status": "PASS",
+    "Cells": [
+      {
+        "Address": "$A$108",
+        "DisplayedColor": 16777215,
+        "Pattern": -4142
+      },
+      {
+        "Address": "$B$108",
+        "DisplayedColor": 16777215,
+        "Pattern": -4142
+      },
+      {
+        "Address": "$C$108",
+        "DisplayedColor": 16777215,
+        "Pattern": -4142
+      },
+      {
+        "Address": "$D$108",
+        "DisplayedColor": 16777215,
+        "Pattern": -4142
+      },
+      {
+        "Address": "$E$108",
+        "DisplayedColor": 16777215,
+        "Pattern": -4142
+      }
+    ],
+    "Reopened": true
+  },
+  "PrimaryArchiveSHA256": "F44A218C54EDB1B0C9EDE62B546D39C2B8EDCD8C21569B453554D0B853C31E26"
+}
