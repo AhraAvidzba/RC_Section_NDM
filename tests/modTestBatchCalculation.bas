@@ -6971,9 +6971,10 @@ Private Sub TestAudit02InitialOffsetOnOffStatuses(ByRef stats As TBatchTestStats
             "|OnComment=" & onResult.ResultMeta.ResultComment
         TestAssertEquals stats, prefix & ".offStatus", offResult.Status, "NumFail"
         TestAssertEquals stats, prefix & ".onStatus", onResult.Status, "BaseFail"
-        ' Audit03 F03: сохраняется точная причина касательной системы; внешний
-        ' NumFail, физические усилия и expected/tolerance парного теста неизменны.
-        TestAssertTrue stats, prefix & ".offCode", offResult.ResultMeta.ResultCode = rcSingularTangent
+        Dim expectedOffCode As Long
+        expectedOffCode = rcSingularTangent ' При N = 2 МН отказ получается при решении касательной системы.
+        If i = 2 Then expectedOffCode = rcNumericalFailure ' Постоянная N = 3 МН отсекается огибающей конечных диаграмм до итераций.
+        TestAssertTrue stats, prefix & ".offCode", offResult.ResultMeta.ResultCode = expectedOffCode
         TestAssertTrue stats, prefix & ".onCode", onResult.ResultMeta.ResultCode = rcInitialStateBeyondLimit
         TestAssertTrue stats, prefix & ".offNoPoint", Not offResult.SearchResult.HasLimitPoint
         TestAssertTrue stats, prefix & ".onNoPoint", Not onResult.SearchResult.HasLimitPoint

@@ -1,0 +1,235 @@
+{
+  "Status": "COMPLETE_EXECUTION_WITH_FAILURES",
+  "OverallFullPass": false,
+  "StartedUTC": "2026-12-03T14:26:56.8654417+00:00",
+  "FinishedUTC": "2026-12-03T18:57:00.8902164+00:00",
+  "ElapsedHours": 4.501117993055556,
+  "SourceSHA256": "7CA2F843C2FD52C61BB6C5881F1A39CB6DAB151F7A2B4D94113C4B6A7C0E8EDB",
+  "SourceImmutable": true,
+  "CoreExecutions": 202,
+  "ExactCoreComposition": true,
+  "CoreGroups": [
+    {
+      "Group": "Full",
+      "Mode": "No",
+      "Executions": 8,
+      "ExactComposition": true,
+      "ExitCode": 1,
+      "ClosurePassed": true,
+      "ReportSHA256": "C3F9B040587770D8C036227126C62118A171BC4ADA58DE544EC0ADA5ADE1C3F9"
+    },
+    {
+      "Group": "Geometry",
+      "Mode": "No",
+      "Executions": 36,
+      "ExactComposition": true,
+      "ExitCode": 0,
+      "ClosurePassed": true,
+      "ReportSHA256": "6ADC10FF4BAD3CE2E758CA5748A7F3DAAD6FEC75AFCADB70E538492E7CEB73D2"
+    },
+    {
+      "Group": "SP35",
+      "Mode": "No",
+      "Executions": 6,
+      "ExactComposition": true,
+      "ExitCode": 0,
+      "ClosurePassed": true,
+      "ReportSHA256": "B1A5880827BF377857DE176DD816EB189940983F45341B7A7115159D09ADD071"
+    },
+    {
+      "Group": "Recipes",
+      "Mode": "No",
+      "Executions": 26,
+      "ExactComposition": true,
+      "ExitCode": 0,
+      "ClosurePassed": true,
+      "ReportSHA256": "7148DED6ED1BBD0D4F86B597CBA9E2D1A1756E11445F1EDFACBD7BC873DE3982"
+    },
+    {
+      "Group": "SavedOffsets",
+      "Mode": "No",
+      "Executions": 2,
+      "ExactComposition": true,
+      "ExitCode": 0,
+      "ClosurePassed": true,
+      "ReportSHA256": "01516D74FF493CBC22BB402156755BE241F4BD64A50557A2246128D48D88BFBF"
+    },
+    {
+      "Group": "CurrentFeatures",
+      "Mode": "No",
+      "Executions": 23,
+      "ExactComposition": true,
+      "ExitCode": 0,
+      "ClosurePassed": true,
+      "ReportSHA256": "CFF970543B60396B95457A71021656CAFC1EBFFAC95BAA33E7054CDAFFC29C51"
+    },
+    {
+      "Group": "Full",
+      "Mode": "Yes",
+      "Executions": 8,
+      "ExactComposition": true,
+      "ExitCode": 1,
+      "ClosurePassed": false,
+      "ReportSHA256": "5BD918589E902363DC73E6A1925457C07F66BB45C1986BCC0C57A1203AFAD4D1"
+    },
+    {
+      "Group": "Geometry",
+      "Mode": "Yes",
+      "Executions": 36,
+      "ExactComposition": true,
+      "ExitCode": 0,
+      "ClosurePassed": true,
+      "ReportSHA256": "E13837A8681D2DFE5C47BD87E5CBAA6EAD3EBDCFD8BBD046B7DC22FC606CB348"
+    },
+    {
+      "Group": "SP35",
+      "Mode": "Yes",
+      "Executions": 6,
+      "ExactComposition": true,
+      "ExitCode": 0,
+      "ClosurePassed": true,
+      "ReportSHA256": "F204380CE4F8919774D298540F8A6DE97A49A9E0760B503241CDC75C854B7BBC"
+    },
+    {
+      "Group": "Recipes",
+      "Mode": "Yes",
+      "Executions": 26,
+      "ExactComposition": true,
+      "ExitCode": 0,
+      "ClosurePassed": true,
+      "ReportSHA256": "FE4C07A7E4CED244D667B94F01BDA4BDD7BD2809C9142669CB7A11A730BFE490"
+    },
+    {
+      "Group": "SavedOffsets",
+      "Mode": "Yes",
+      "Executions": 2,
+      "ExactComposition": true,
+      "ExitCode": 0,
+      "ClosurePassed": true,
+      "ReportSHA256": "0C9B9676AF60E4C4AEE6BEB93F354F4B9B4F5DD6CFD72FF2C7A43519CCEC37E0"
+    },
+    {
+      "Group": "CurrentFeatures",
+      "Mode": "Yes",
+      "Executions": 23,
+      "ExactComposition": true,
+      "ExitCode": 0,
+      "ClosurePassed": true,
+      "ReportSHA256": "8E0A1276666EC8853ED694581AC6BC77CF4B099F7D53A90C650CDC1016F2D6A1"
+    }
+  ],
+  "AssertionFailures": [
+    {
+      "Report": "docs/regression/SP35Release_2026-12-03_Full_Run02/Full_Off.txt",
+      "Failure": "FAIL: audit02.offsetPair.OFFSET_3MN.offCode"
+    },
+    {
+      "Report": "docs/regression/SP35Release_2026-12-03_Full_Run02/Full_On.txt",
+      "Failure": "FAIL: audit02.offsetPair.OFFSET_3MN.offCode"
+    }
+  ],
+  "CleanupFailures": [
+    {
+      "Report": "docs/regression/SP35Release_2026-12-03_Full_Run02/Full_On.txt",
+      "Evidence": "docs\\regression\\SP35Release_2026-12-03_Full_Run02\\Full_On.txt.ProcessClosure.json",
+      "PrimaryState": {
+        "State": "Live",
+        "PID": 7112,
+        "StartTicksUTC": "639319122490459472",
+        "Reason": "Exact own Excel is still alive",
+        "ObservedUTC": "2026-12-03T18:11:14.2416887+00:00"
+      }
+    }
+  ],
+  "Focused": {
+    "Status": "PASS",
+    "SourceSHA256": "7CA2F843C2FD52C61BB6C5881F1A39CB6DAB151F7A2B4D94113C4B6A7C0E8EDB",
+    "IndividualCases": 122,
+    "PassedAssertions": 14020,
+    "ElapsedSeconds": 1250.8301500999999,
+    "Errors": [],
+    "Stages": [
+      {
+        "ID": "Rectangles_Generated_No",
+        "Passed": true
+      },
+      {
+        "ID": "Rectangles_Generated_Yes",
+        "Passed": true
+      },
+      {
+        "ID": "HollowCircle_Generated_No",
+        "Passed": true
+      },
+      {
+        "ID": "HollowCircle_Generated_Yes",
+        "Passed": true
+      },
+      {
+        "ID": "PointedSection_Generated_No",
+        "Passed": true
+      },
+      {
+        "ID": "PointedSection_Generated_Yes",
+        "Passed": true
+      },
+      {
+        "ID": "HollowRectangle_Generated_No",
+        "Passed": true
+      },
+      {
+        "ID": "HollowRectangle_Generated_Yes",
+        "Passed": true
+      },
+      {
+        "ID": "SavedWorkbook_Saved_No",
+        "Passed": true
+      },
+      {
+        "ID": "SavedWorkbook_Saved_Yes",
+        "Passed": true
+      },
+      {
+        "ID": "SavedWorkbook_Paths_No",
+        "Passed": true
+      },
+      {
+        "ID": "SavedWorkbook_Paths_Yes",
+        "Passed": true
+      },
+      {
+        "ID": "Batch15_No",
+        "Passed": true
+      },
+      {
+        "ID": "Stability_No",
+        "Passed": true
+      },
+      {
+        "ID": "AsymmetricSteel_No",
+        "Passed": true
+      },
+      {
+        "ID": "Batch15_Yes",
+        "Passed": true
+      },
+      {
+        "ID": "Stability_Yes",
+        "Passed": true
+      },
+      {
+        "ID": "AsymmetricSteel_Yes",
+        "Passed": true
+      },
+      {
+        "ID": "OutputPresentation",
+        "Passed": true
+      }
+    ]
+  },
+  "SupplementExecutionsPassed": 14,
+  "OpeningExecutionsPassed": 6,
+  "NeighborDepthExecutionsPassed": 2,
+  "FinalizerRefusedBecauseCoreFailed": true,
+  "PrimaryLogsNotRewritten": true
+}

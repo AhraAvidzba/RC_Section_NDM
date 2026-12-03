@@ -1,0 +1,110 @@
+﻿{
+    "Results":  [
+                    {
+                        "ID":  "OldTest_NewRunner_No",
+                        "ActualExit":  1,
+                        "ExpectedExit":  1,
+                        "OwnedComReferencesReleased":  [
+                                                           {
+                                                               "RemainingReferences":  0,
+                                                               "Name":  "candidate"
+                                                           },
+                                                           {
+                                                               "RemainingReferences":  0,
+                                                               "Name":  "openBooks"
+                                                           }
+                                                       ],
+                        "Mode":  "No",
+                        "Report":  "docs/regression/SP35Release_2026-12-03_Run02Repair/OldTest_NewRunner_No.txt",
+                        "ClosurePassed":  true,
+                        "Passed":  true
+                    },
+                    {
+                        "ID":  "Pair07_No",
+                        "ActualExit":  0,
+                        "ExpectedExit":  0,
+                        "OwnedComReferencesReleased":  [
+                                                           {
+                                                               "RemainingReferences":  0,
+                                                               "Name":  "candidate"
+                                                           },
+                                                           {
+                                                               "RemainingReferences":  0,
+                                                               "Name":  "openBooks"
+                                                           }
+                                                       ],
+                        "Mode":  "No",
+                        "Report":  "docs/regression/SP35Release_2026-12-03_Run02Repair/Pair07_No.txt",
+                        "ClosurePassed":  true,
+                        "Passed":  true
+                    },
+                    {
+                        "ID":  "Pair07_Yes_Reopen",
+                        "ActualExit":  0,
+                        "ExpectedExit":  0,
+                        "OwnedComReferencesReleased":  [
+                                                           {
+                                                               "RemainingReferences":  0,
+                                                               "Name":  "candidate"
+                                                           },
+                                                           {
+                                                               "RemainingReferences":  0,
+                                                               "Name":  "openBooks"
+                                                           }
+                                                       ],
+                        "Mode":  "Yes",
+                        "Report":  "docs/regression/SP35Release_2026-12-03_Run02Repair/Pair07_Yes_Reopen.txt",
+                        "ClosurePassed":  true,
+                        "Passed":  true
+                    },
+                    {
+                        "ID":  "MultiSuite07_No",
+                        "ActualExit":  0,
+                        "ExpectedExit":  0,
+                        "OwnedComReferencesReleased":  [
+                                                           {
+                                                               "RemainingReferences":  0,
+                                                               "Name":  "geometryCell"
+                                                           },
+                                                           {
+                                                               "RemainingReferences":  0,
+                                                               "Name":  "candidate"
+                                                           },
+                                                           {
+                                                               "RemainingReferences":  0,
+                                                               "Name":  "openBooks"
+                                                           }
+                                                       ],
+                        "Mode":  "No",
+                        "Report":  "docs/regression/SP35Release_2026-12-03_Run02Repair/MultiSuite07_No.txt",
+                        "ClosurePassed":  true,
+                        "Passed":  true
+                    },
+                    {
+                        "ID":  "ScriptFailure07_Yes",
+                        "ActualExit":  1,
+                        "ExpectedExit":  1,
+                        "OwnedComReferencesReleased":  [
+                                                           {
+                                                               "RemainingReferences":  0,
+                                                               "Name":  "workbook"
+                                                           },
+                                                           {
+                                                               "RemainingReferences":  0,
+                                                               "Name":  "openBooks"
+                                                           }
+                                                       ],
+                        "Mode":  "Yes",
+                        "Report":  "docs/regression/SP35Release_2026-12-03_Run02Repair/ScriptFailure07_Yes.txt",
+                        "ClosurePassed":  true,
+                        "Passed":  true
+                    }
+                ],
+    "ExpectedDirectedRuns":  5,
+    "OverallFullPass":  false,
+    "Status":  "PASS_DIRECTED_ONLY",
+    "CandidateSHA256":  "BD31A3742A80A602DB6A5DD88C355373FBAA52A61CECAFADA359D464B8A14AC1",
+    "SameParentClosureGraceMilliseconds":  3000,
+    "RuntimeClassesChanged":  false,
+    "OrdinaryPathKillIntroduced":  false
+}

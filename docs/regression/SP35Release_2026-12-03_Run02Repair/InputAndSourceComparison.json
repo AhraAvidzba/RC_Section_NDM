@@ -1,0 +1,11 @@
+{
+  "ConfigAndSectionInputsEqual": true,
+  "InputDifferences": [],
+  "ComparedNonemptyInputCells": 2810,
+  "RuntimeSourceComponentsUnchanged": true,
+  "OnlyChangedVbaComponent": [
+    "modTestBatchCalculation"
+  ],
+  "SourceCandidate06ImmutableSHA256": "7CA2F843C2FD52C61BB6C5881F1A39CB6DAB151F7A2B4D94113C4B6A7C0E8EDB",
+  "Candidate07SHA256": "BD31A3742A80A602DB6A5DD88C355373FBAA52A61CECAFADA359D464B8A14AC1"
+}

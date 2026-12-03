@@ -1,0 +1,73 @@
+{
+  "Status": "PASS_DIRECTED_ONLY",
+  "OverallFullPass": false,
+  "RequiredNext": "Fresh full Run03; no union with Run02 failures",
+  "CandidateSHA256": "BD31A3742A80A602DB6A5DD88C355373FBAA52A61CECAFADA359D464B8A14AC1",
+  "RuntimeClassesChanged": false,
+  "ExactDiagnosticExpectation": {
+    "OFFSET_2MN": "rcSingularTangent (11)",
+    "OFFSET_3MN": "rcNumericalFailure (10)",
+    "Explanation": "For fixed N=3 MN and finite diagrams without extension, the conservative axial envelope rejects the entire moment-only affine path before tangent iterations. N=2 MN does not trigger this conservative gross rejection and retains the iterative tangent diagnostic.",
+    "ExternalStatus": "NumFail for both; explicit extension remains BaseFail / rcInitialStateBeyondLimit (7)",
+    "FixtureLoadsChanged": false,
+    "PhysicalAssertionsChanged": false,
+    "NumericalTolerancesChanged": false
+  },
+  "ExactPhysicsAndStatusLinesCompared": 152,
+  "SameLinesBeforeAfterAndInBothModes": true,
+  "Cleanup": {
+    "Change": "FinalReleaseComObject for unique owned Range/Workbook/Workbooks RCWs and Application",
+    "NoOrdinaryKill": true,
+    "ParentGraceMilliseconds": 3000,
+    "NoTimeoutIncrease": true,
+    "NegativeControls": "Original numerical assertion failure and nonexistent macro each remain nonzero while owned Excel closes"
+  },
+  "NativeSourceEquality": {
+    "Passed": true,
+    "SourceComponents": 204,
+    "ExportComponents": 210
+  },
+  "NativeHeadersAndFonts": 44,
+  "NonemptyInputCellsEqual": 2810,
+  "Reports": [
+    {
+      "ID": "OldTest_NewRunner_No",
+      "Report": "docs/regression/SP35Release_2026-12-03_Run02Repair/OldTest_NewRunner_No.txt",
+      "SHA256": "CC3F957DB031FD4C2F1860427F01598548434E2B861A778AD701D90268D5C22F",
+      "ClosureSHA256": "A8BE47AF800B695983C6581FED278C74C7A4B691E46C0755D570E2397E7D24A0",
+      "ExpectedExit": 1
+    },
+    {
+      "ID": "Pair07_No",
+      "Report": "docs/regression/SP35Release_2026-12-03_Run02Repair/Pair07_No.txt",
+      "SHA256": "B46C484F04E7C07245FB1389E93B5BDB245AF37D312D389571493EBE572EF0F7",
+      "ClosureSHA256": "50CAE33E4B690CD1977D850F16970648ABE548CDE64EAE56EB7B353A7406747F",
+      "ExpectedExit": 0
+    },
+    {
+      "ID": "Pair07_Yes_Reopen",
+      "Report": "docs/regression/SP35Release_2026-12-03_Run02Repair/Pair07_Yes_Reopen.txt",
+      "SHA256": "D8E446E32F4FED0FB119B915059724A503A9163CB0ED5036D93972CF7418CC24",
+      "ClosureSHA256": "AA05A1F91EAF5D3FD8BBC33F1AEF0ECFF9807A5CB93308C64A3A64835977DDDB",
+      "ExpectedExit": 0
+    },
+    {
+      "ID": "MultiSuite07_No",
+      "Report": "docs/regression/SP35Release_2026-12-03_Run02Repair/MultiSuite07_No.txt",
+      "SHA256": "9AF854427EB499B037110691D10EA0363A6BFD4B289D5946FB9ABE80C885AB6E",
+      "ClosureSHA256": "EEB47D8CFF6ADCEF535B070112E1E63ABF79446A5F7EC820556A9DCE851AFCB5",
+      "ExpectedExit": 0
+    },
+    {
+      "ID": "ScriptFailure07_Yes",
+      "Report": "docs/regression/SP35Release_2026-12-03_Run02Repair/ScriptFailure07_Yes.txt",
+      "SHA256": "8B6C57A0B2076295CBF6776783AF2B46CD5D4CE0246F9837C4C988CB2558376E",
+      "ClosureSHA256": "F8A14108AE67D3C7A11444E25E9AE6F76C6C1692E73CD1B324BB03C594002B52",
+      "ExpectedExit": 1
+    }
+  ],
+  "OriginalFailedRunPreserved": "docs/regression/SP35Release_2026-12-03_Full_Run02",
+  "Run02FinalizerError": "Consequence of core failure; not an independent source mismatch",
+  "UserWorkbookUnchanged": true,
+  "Candidate06Unchanged": true
+}

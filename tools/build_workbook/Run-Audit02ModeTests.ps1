@@ -374,20 +374,40 @@ try {
             $cleanupCloseRequested=$true
             try{$workbook.Close($false);$cleanupCloseSucceeded=$true}catch{$cleanupErrors.Add('workbook.Close: '+$_.Exception.Message)}
         }else{$cleanupErrors.Add('Workbook cleanup skipped: own Excel identity is not verified.')}
-        try{[void][Runtime.InteropServices.Marshal]::ReleaseComObject($workbook)}catch{$cleanupErrors.Add('workbook RCW release: '+$_.Exception.Message)}
-        $workbook=$null
     }
+    # Закрытая книга и Workbooks остаются доступны через liveBook/candidate и
+    # переменные подготовки. Освобождаем каждый собственный RCW ровно один раз,
+    # включая все его COM-ссылки; одного ReleaseComObject для Application недостаточно.
+    $cleanupReferences=New-Object 'System.Collections.Generic.List[object]'
+    $cleanupReferenceNames=New-Object 'System.Collections.Generic.List[string]'
+    foreach($referenceName in @('geometryCell','candidate','liveBook','workbook','openBooks')){
+        $referenceVariable=Get-Variable -Name $referenceName -Scope Script -ErrorAction SilentlyContinue
+        if($referenceVariable -and $null-ne$referenceVariable.Value -and [Runtime.InteropServices.Marshal]::IsComObject($referenceVariable.Value)){
+            $alreadyTracked=$false
+            foreach($tracked in $cleanupReferences){if([object]::ReferenceEquals($tracked,$referenceVariable.Value)){$alreadyTracked=$true;break}}
+            if(-not$alreadyTracked){$cleanupReferences.Add($referenceVariable.Value);$cleanupReferenceNames.Add($referenceName)}
+        }
+        Set-Variable -Name $referenceName -Value $null -Scope Script
+    }
+    $cleanupReferenceRelease=@()
+    for($referenceIndex=0;$referenceIndex-lt$cleanupReferences.Count;$referenceIndex++){
+        try{
+            $remaining=[Runtime.InteropServices.Marshal]::FinalReleaseComObject($cleanupReferences[$referenceIndex])
+            $cleanupReferenceRelease+=@{Name=$cleanupReferenceNames[$referenceIndex];RemainingReferences=$remaining}
+        }catch{$cleanupErrors.Add('owned '+$cleanupReferenceNames[$referenceIndex]+' RCW release: '+$_.Exception.Message)}
+    }
+    $cleanupReferences.Clear()
     if($excel){
         if($cleanupOwnerConfirmed){
             $cleanupQuitRequested=$true
             try{$excel.Quit();$cleanupQuitSucceeded=$true}catch{$cleanupErrors.Add('Excel.Quit: '+$_.Exception.Message)}
         }else{$cleanupErrors.Add('Excel.Quit skipped: own Excel identity is not verified.')}
-        try{[void][Runtime.InteropServices.Marshal]::ReleaseComObject($excel)}catch{$cleanupErrors.Add('Excel RCW release: '+$_.Exception.Message)}
+        try{[void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($excel)}catch{$cleanupErrors.Add('Excel RCW release: '+$_.Exception.Message)}
         $excel=$null
     }
     [GC]::Collect();[GC]::WaitForPendingFinalizers()
     foreach($cleanupError in $cleanupErrors){$lines.Add('CLEANUP ERROR: '+$cleanupError);$failed=$true}
-    [ordered]@{Stage='CLOSE_QUIT_REQUESTS_CHILD_NOT_EXITED';OwnerVerified=$cleanupOwnerConfirmed;PID=$cleanupPID;StartTicksUTC=[string]$cleanupTicks;CloseRequested=$cleanupCloseRequested;CloseSucceeded=$cleanupCloseSucceeded;QuitRequested=$cleanupQuitRequested;QuitSucceeded=$cleanupQuitSucceeded;Errors=@($cleanupErrors.ToArray());Failed=$failed;FinalExitNotAsserted=$true;FinalClosureAuthority='Run-Audit03Watchdog after actual child exit';ObservedUTC=[DateTimeOffset]::UtcNow.ToString('o')}|ConvertTo-Json -Depth 5|Set-Content -LiteralPath ($fullReport+'.RunnerCleanup.json') -Encoding UTF8
+    [ordered]@{Stage='CLOSE_QUIT_REQUESTS_CHILD_NOT_EXITED';OwnerVerified=$cleanupOwnerConfirmed;PID=$cleanupPID;StartTicksUTC=[string]$cleanupTicks;CloseRequested=$cleanupCloseRequested;CloseSucceeded=$cleanupCloseSucceeded;QuitRequested=$cleanupQuitRequested;QuitSucceeded=$cleanupQuitSucceeded;ReleasedOwnedComReferences=$cleanupReferenceRelease;Errors=@($cleanupErrors.ToArray());Failed=$failed;FinalExitNotAsserted=$true;FinalClosureAuthority='Run-Audit03Watchdog after actual child exit';ObservedUTC=[DateTimeOffset]::UtcNow.ToString('o')}|ConvertTo-Json -Depth 5|Set-Content -LiteralPath ($fullReport+'.RunnerCleanup.json') -Encoding UTF8
     Save-Progress
     $lines | Where-Object { $_ -match "^SOURCE|^FIXTURE|^GLOBAL_MODE|^TOTAL|^FAIL(?::| )|^SCRIPT ERROR|^RUNTIME ERROR|^MODE_AFTER|^CLEANUP ERROR" }
 }
