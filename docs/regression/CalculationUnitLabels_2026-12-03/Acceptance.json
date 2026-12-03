@@ -1,0 +1,525 @@
+{
+  "Status": "PASS",
+  "Scope": "Builder presentation template only",
+  "SourceWorkbookSHA256": "c034a74c839c32aebf2ffa46ce98e278abef3fb9aa71cc9b05d189312dd9c3ab",
+  "TemplateSHA256": "adf94042b1209627b78757fe7ffdf918150ac4492ea8471506416578a5f45e79",
+  "LiteralHeaders": 27,
+  "FormulaHeadersVerified": 6,
+  "ExactSavedRichTextAndFonts": true,
+  "AllFormulasUnchanged": true,
+  "OtherCellsAndSheetStructureUnchanged": true,
+  "OtherTemplatePartsUnchanged": true,
+  "StyleTableUnchanged": false,
+  "SourceWorkbookUnchanged": true,
+  "RuntimeAndUnitsConversionUnchanged": true,
+  "Rows": [
+    {
+      "Cell": "AJ6",
+      "Label": "Mx, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "AK6",
+      "Label": "My, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "AI16",
+      "Label": "Nult, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N",
+          "FontSize": null
+        },
+        {
+          "Text": "ult",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ",",
+          "FontSize": 11.0
+        },
+        {
+          "Text": " тс",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "AK16",
+      "Label": "Mx,ult, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": "ult",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ",",
+          "FontSize": 11.0
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "AM16",
+      "Label": "My,ult, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": "ult",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ",",
+          "FontSize": 11.0
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "AZ17",
+      "Label": "Mx, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "BA17",
+      "Label": "My, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "BJ25",
+      "Label": "N, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N, тс",
+          "FontSize": null
+        }
+      ]
+    },
+    {
+      "Cell": "BN25",
+      "Label": "Ncr, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N",
+          "FontSize": null
+        },
+        {
+          "Text": "cr",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ", тс",
+          "FontSize": 11.0
+        }
+      ]
+    },
+    {
+      "Cell": "BQ25",
+      "Label": "Nult, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N",
+          "FontSize": null
+        },
+        {
+          "Text": "ult",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ", тс",
+          "FontSize": 11.0
+        }
+      ]
+    },
+    {
+      "Cell": "AI26",
+      "Label": "Mx, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "AJ26",
+      "Label": "My, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "BJ30",
+      "Label": "N, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N, тс",
+          "FontSize": null
+        }
+      ]
+    },
+    {
+      "Cell": "BN30",
+      "Label": "Ncr, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N",
+          "FontSize": null
+        },
+        {
+          "Text": "cr",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ", тс",
+          "FontSize": 11.0
+        }
+      ]
+    },
+    {
+      "Cell": "BQ30",
+      "Label": "Nult, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N",
+          "FontSize": null
+        },
+        {
+          "Text": "ult",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ", тс",
+          "FontSize": 11.0
+        }
+      ]
+    },
+    {
+      "Cell": "AI38",
+      "Label": "Mx, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "AJ38",
+      "Label": "My, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "R43",
+      "Label": "Mx, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "S43",
+      "Label": "My, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "U43",
+      "Label": "Mx, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "V43",
+      "Label": "My, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "Z43",
+      "Label": "Mx, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "AA43",
+      "Label": "My, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ]
+    },
+    {
+      "Cell": "BJ46",
+      "Label": "N, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N, тс",
+          "FontSize": null
+        }
+      ]
+    },
+    {
+      "Cell": "BN46",
+      "Label": "Ncr, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N",
+          "FontSize": null
+        },
+        {
+          "Text": "cr",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ", тс",
+          "FontSize": 11.0
+        }
+      ]
+    },
+    {
+      "Cell": "AH47",
+      "Label": "N, тс",
+      "FormulaPreserved": true,
+      "FontSize": 11.0,
+      "Runs": []
+    },
+    {
+      "Cell": "AL47",
+      "Label": "Ncr, тс",
+      "FormulaPreserved": true,
+      "FontSize": 11.0,
+      "Runs": []
+    },
+    {
+      "Cell": "AO47",
+      "Label": "Nult, тс",
+      "FormulaPreserved": true,
+      "FontSize": 10.0,
+      "Runs": []
+    },
+    {
+      "Cell": "BJ51",
+      "Label": "N, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N, тс",
+          "FontSize": null
+        }
+      ]
+    },
+    {
+      "Cell": "BN51",
+      "Label": "Ncr, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N",
+          "FontSize": null
+        },
+        {
+          "Text": "cr",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ", тс",
+          "FontSize": 11.0
+        }
+      ]
+    },
+    {
+      "Cell": "AH52",
+      "Label": "N, тс",
+      "FormulaPreserved": true,
+      "FontSize": 11.0,
+      "Runs": []
+    },
+    {
+      "Cell": "AL52",
+      "Label": "Ncr, тс",
+      "FormulaPreserved": true,
+      "FontSize": 11.0,
+      "Runs": []
+    },
+    {
+      "Cell": "AO52",
+      "Label": "Nult, тс",
+      "FormulaPreserved": true,
+      "FontSize": 10.0,
+      "Runs": []
+    }
+  ],
+  "BuilderStyleRemapping": "PASS",
+  "FullAcceptanceCandidateSHA256": "7ca2f843c2fd52c61bb6c5881f1a39cb6dab151f7a2b4d94113c4b6a7c0e8edb"
+}
