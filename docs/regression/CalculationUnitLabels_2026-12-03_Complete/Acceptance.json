@@ -1,0 +1,799 @@
+{
+  "Status": "PASS",
+  "Scope": "Complete calculation-sheet force/moment headings",
+  "LiteralHeaders": 38,
+  "FormulaHeadersVerified": 6,
+  "ChangedHeaders": [
+    "AI6",
+    "AS6",
+    "AY17",
+    "BB17",
+    "AH26",
+    "AV34",
+    "AH38",
+    "AV41",
+    "Q43",
+    "T43",
+    "Y43"
+  ],
+  "LatinCNormalized": 11,
+  "RemainingLegacyOrMixedAlphabetUnitLabels": [],
+  "AllFormulasUnchanged": true,
+  "StylesAndOtherTemplatePartsUnchanged": true,
+  "ExactSavedFontSizesAndRichTextExceptUnitAlphabet": true,
+  "SourceWorkbookSHA256": "c034a74c839c32aebf2ffa46ce98e278abef3fb9aa71cc9b05d189312dd9c3ab",
+  "RuntimeAndUnitsConversionUnchanged": true,
+  "Rows": [
+    {
+      "Cell": "AI6",
+      "Label": "N, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "N, тc",
+      "LatinCNormalized": true
+    },
+    {
+      "Cell": "AJ6",
+      "Label": "Mx, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "Mx, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AK6",
+      "Label": "My, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "My, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AS6",
+      "Label": "T, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "T,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "T, тc*м",
+      "LatinCNormalized": true
+    },
+    {
+      "Cell": "AI16",
+      "Label": "Nult, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N",
+          "FontSize": null
+        },
+        {
+          "Text": "ult",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ",",
+          "FontSize": 11.0
+        },
+        {
+          "Text": " тс",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "Nult, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AK16",
+      "Label": "Mx,ult, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": "ult",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ",",
+          "FontSize": 11.0
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "Mx,ult, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AM16",
+      "Label": "My,ult, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": "ult",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ",",
+          "FontSize": 11.0
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "My,ult, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AY17",
+      "Label": "N, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "N, тc",
+      "LatinCNormalized": true
+    },
+    {
+      "Cell": "AZ17",
+      "Label": "Mx, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "Mx, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "BA17",
+      "Label": "My, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "My, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "BB17",
+      "Label": "T, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "T,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "T, тc*м",
+      "LatinCNormalized": true
+    },
+    {
+      "Cell": "BJ25",
+      "Label": "N, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N, тс",
+          "FontSize": null
+        }
+      ],
+      "SavedLabel": "N, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "BN25",
+      "Label": "Ncr, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N",
+          "FontSize": null
+        },
+        {
+          "Text": "cr",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ", тс",
+          "FontSize": 11.0
+        }
+      ],
+      "SavedLabel": "Ncr, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "BQ25",
+      "Label": "Nult, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N",
+          "FontSize": null
+        },
+        {
+          "Text": "ult",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ", тс",
+          "FontSize": 11.0
+        }
+      ],
+      "SavedLabel": "Nult, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AH26",
+      "Label": "N, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "N, тc",
+      "LatinCNormalized": true
+    },
+    {
+      "Cell": "AI26",
+      "Label": "Mx, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "Mx, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AJ26",
+      "Label": "My, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "My, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "BJ30",
+      "Label": "N, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N, тс",
+          "FontSize": null
+        }
+      ],
+      "SavedLabel": "N, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "BN30",
+      "Label": "Ncr, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N",
+          "FontSize": null
+        },
+        {
+          "Text": "cr",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ", тс",
+          "FontSize": 11.0
+        }
+      ],
+      "SavedLabel": "Ncr, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "BQ30",
+      "Label": "Nult, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N",
+          "FontSize": null
+        },
+        {
+          "Text": "ult",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ", тс",
+          "FontSize": 11.0
+        }
+      ],
+      "SavedLabel": "Nult, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AV34",
+      "Label": "T, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "T,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "T, тc*м",
+      "LatinCNormalized": true
+    },
+    {
+      "Cell": "AH38",
+      "Label": "N, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "N, тc",
+      "LatinCNormalized": true
+    },
+    {
+      "Cell": "AI38",
+      "Label": "Mx, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "Mx, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AJ38",
+      "Label": "My, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "My, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AV41",
+      "Label": "T, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "T,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "T, тc*м",
+      "LatinCNormalized": true
+    },
+    {
+      "Cell": "Q43",
+      "Label": "N, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "N, тc",
+      "LatinCNormalized": true
+    },
+    {
+      "Cell": "R43",
+      "Label": "Mx, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "Mx, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "S43",
+      "Label": "My, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "My, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "T43",
+      "Label": "N, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "N, тc",
+      "LatinCNormalized": true
+    },
+    {
+      "Cell": "U43",
+      "Label": "Mx, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "Mx, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "V43",
+      "Label": "My, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "My, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "Y43",
+      "Label": "N, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "N, тc",
+      "LatinCNormalized": true
+    },
+    {
+      "Cell": "Z43",
+      "Label": "Mx, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "Mx,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "Mx, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AA43",
+      "Label": "My, тс*м",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "My,",
+          "FontSize": null
+        },
+        {
+          "Text": " тс*м",
+          "FontSize": 9.0
+        }
+      ],
+      "SavedLabel": "My, тс*м",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "BJ46",
+      "Label": "N, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N, тс",
+          "FontSize": null
+        }
+      ],
+      "SavedLabel": "N, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "BN46",
+      "Label": "Ncr, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N",
+          "FontSize": null
+        },
+        {
+          "Text": "cr",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ", тс",
+          "FontSize": 11.0
+        }
+      ],
+      "SavedLabel": "Ncr, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AH47",
+      "Label": "N, тс",
+      "FormulaPreserved": true,
+      "FontSize": 11.0,
+      "Runs": [],
+      "SavedLabel": "N, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AL47",
+      "Label": "Ncr, тс",
+      "FormulaPreserved": true,
+      "FontSize": 11.0,
+      "Runs": [],
+      "SavedLabel": "Ncr, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AO47",
+      "Label": "Nult, тс",
+      "FormulaPreserved": true,
+      "FontSize": 10.0,
+      "Runs": [],
+      "SavedLabel": "Nult, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "BJ51",
+      "Label": "N, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N, тс",
+          "FontSize": null
+        }
+      ],
+      "SavedLabel": "N, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "BN51",
+      "Label": "Ncr, тс",
+      "FormulaPreserved": false,
+      "FontSize": 11.0,
+      "Runs": [
+        {
+          "Text": "N",
+          "FontSize": null
+        },
+        {
+          "Text": "cr",
+          "FontSize": 11.0
+        },
+        {
+          "Text": ", тс",
+          "FontSize": 11.0
+        }
+      ],
+      "SavedLabel": "Ncr, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AH52",
+      "Label": "N, тс",
+      "FormulaPreserved": true,
+      "FontSize": 11.0,
+      "Runs": [],
+      "SavedLabel": "N, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AL52",
+      "Label": "Ncr, тс",
+      "FormulaPreserved": true,
+      "FontSize": 11.0,
+      "Runs": [],
+      "SavedLabel": "Ncr, тс",
+      "LatinCNormalized": false
+    },
+    {
+      "Cell": "AO52",
+      "Label": "Nult, тс",
+      "FormulaPreserved": true,
+      "FontSize": 10.0,
+      "Runs": [],
+      "SavedLabel": "Nult, тс",
+      "LatinCNormalized": false
+    }
+  ],
+  "TemplateSHA256": "a9475ea16633a2f87cbd51ee9d7d5a5f99171de45f6d0cd2d9f5c78a8672e7ae"
+}
