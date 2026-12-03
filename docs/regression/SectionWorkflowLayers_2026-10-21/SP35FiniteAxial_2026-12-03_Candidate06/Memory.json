@@ -1,0 +1,7 @@
+﻿{
+    "ConcurrentGrowthReserveGiB":  1.5,
+    "UTC":  "2026-12-03T01:14:46.1774868+00:00",
+    "FreeCommitGiB":  8.7631607055664063,
+    "FreePhysicalGiB":  15.1484375,
+    "ExpectedExcelPeakGiB":  0.75
+}

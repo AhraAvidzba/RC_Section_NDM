@@ -47,6 +47,7 @@ Public Function RunSectionSolverTests() As String
     TestFinalAllowedCorrection stats
     TestDiagramConcreteCentralCompression stats
     TestDiagramConcreteWithRebar stats
+    TestFiniteAxialEnvelope stats
     TestAutomaticStepDiagnostics stats
     TestSecantIndependentBranch stats
     TestSecantComparativeTasks stats
@@ -75,6 +76,66 @@ Failed:
     RunSectionSolverTests = stats.Report & "RUNTIME ERROR: " & CStr(Err.Number) & _
         "; source=" & Err.Source & "; description=" & Err.Description
 End Function
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Проверяет ранний отказ только для заведомо невозможной N и сохранность допустимых путей.
+Public Function RunTestFiniteAxialEnvelopeTests() As String
+    On Error GoTo Failed
+    Dim stats As TSectionSolverTestStats
+    TestFiniteAxialEnvelope stats
+    RunTestFiniteAxialEnvelopeTests = stats.Report & "TOTAL_FINITE_AXIAL_ENVELOPE: passed=" & CStr(stats.Passed) & "; failed=" & CStr(stats.Failed) & vbCrLf
+    Exit Function
+Failed:
+    RunTestFiniteAxialEnvelopeTests = stats.Report & "RUNTIME ERROR: " & CStr(Err.Number) & "; " & Err.Description
+End Function
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Сопоставляет отсечение с явными ограниченными и неограниченными законами, включая вытеснение бетона сталью.
+Private Sub TestFiniteAxialEnvelope(ByRef stats As TSectionSolverTestStats)
+    Dim section As CSectionModel, concrete As CMaterialDiagram, steel As CMaterialDiagram
+    Dim solver As CSectionSolver, strains(1 To 2) As Double, stresses(1 To 2) As Double, sign As Variant
+    Set section = New CSectionModel
+    section.AddConcreteElement -100#, -100#, 2500#
+    section.AddConcreteElement -100#, 100#, 2500#
+    section.AddConcreteElement 100#, -100#, 2500#
+    section.AddConcreteElement 100#, 100#, 2500#
+    strains(1) = -0.01: strains(2) = 0.01: stresses(1) = -10#: stresses(2) = 10#
+    Set concrete = New CMaterialDiagram: concrete.InitializeFromArrays strains, stresses, 2
+    Set steel = New CMaterialDiagram: steel.InitializeFromArrays strains, stresses, 2
+    Set solver = New CSectionSolver: TestConfigureProvisionalSolver solver
+    For Each sign In Array(-1#, 1#)
+        solver.Solve section, concrete, steel, CDbl(sign) * 10000000#, 0#, 0#
+        TestAssertTrue stats, "finiteEnvelope.gross.noEquilibrium." & CStr(sign), Not solver.Converged
+        TestAssertTrue stats, "finiteEnvelope.gross.noIterations." & CStr(sign), solver.Iterations = 0
+        TestAssertTrue stats, "finiteEnvelope.gross.code." & CStr(sign), solver.FailureCode = sfcNumericalFailure
+        TestAssertClose stats, "finiteEnvelope.gross.residual." & CStr(sign), solver.ResidualN, -CDbl(sign) * 10000000#, 0.001
+        solver.Solve section, concrete, steel, CDbl(sign) * 50000#, 0#, 0#
+        TestAssertTrue stats, "finiteEnvelope.normal.converged." & CStr(sign), solver.Converged
+        TestAssertTrue stats, "finiteEnvelope.normal.iterated." & CStr(sign), solver.Iterations > 0
+        TestAssertClose stats, "finiteEnvelope.normal.N." & CStr(sign), solver.Nint, CDbl(sign) * 50000#, 1#
+    Next sign
+    solver.Solve section, concrete, steel, 150000#, 0#, 0#
+    TestAssertTrue stats, "finiteEnvelope.nearOverload.noEquilibrium", Not solver.Converged
+    TestAssertTrue stats, "finiteEnvelope.nearOverload.iterated", solver.Iterations > 0
+    concrete.InitializeFromArrays strains, stresses, 2, -0.005, 0.005, True, True
+    solver.Solve section, concrete, steel, 1000000#, 0#, 0#
+    TestAssertTrue stats, "finiteEnvelope.extension.converged", solver.Converged
+    TestAssertTrue stats, "finiteEnvelope.extension.iterated", solver.Iterations > 0
+    TestAssertClose stats, "finiteEnvelope.extension.N", solver.Nint, 1000000#, 1#
+    concrete.InitializeFromArrays strains, stresses, 2
+    stresses(1) = 0#: stresses(2) = 0#: steel.InitializeFromArrays strains, stresses, 2
+    section.AddRebarElement 0#, 0#, 20#, 100000#, "Test"
+    solver.EvaluateStrainPlane section, concrete, steel, -0.01, 0#, 0#
+    Dim replacementN As Double: replacementN = solver.Nint
+    TestAssertTrue stats, "finiteEnvelope.replacement.exceedsConcreteOnly", replacementN > 200000#
+    solver.LoadSteps = 1: solver.SetInitialState -0.01, 0#, 0#
+    solver.Solve section, concrete, steel, replacementN, 0#, 0#
+    TestAssertTrue stats, "finiteEnvelope.replacement.converged", solver.Converged
+    TestAssertClose stats, "finiteEnvelope.replacement.N", solver.Nint, replacementN, 1#
+    solver.SolverMethod = "InvalidMethod"
+    solver.Solve section, concrete, steel, 1000000000#, 0#, 0#
+    TestAssertTrue stats, "finiteEnvelope.invalidMethod.notMasked", solver.FailureCode = sfcInvalidConfiguration
+End Sub
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
 ' Проверяет чтение каталога, используемые ключи и реальные преобразования единиц без решения НДС.

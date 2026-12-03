@@ -1,0 +1,95 @@
+﻿{
+    "Stage":  "AFTER_CHILD_EXIT",
+    "Passed":  true,
+    "ChildHasExited":  true,
+    "ChildExitCode":  0,
+    "Closure":  {
+                    "Passed":  true,
+                    "Identity":  {
+                                     "Valid":  true,
+                                     "PID":  22592,
+                                     "Ticks":  639318576659774429,
+                                     "Reason":  "Primary TEST_EXCEL_PROCESS"
+                                 },
+                    "FinalState":  {
+                                       "State":  "Absent",
+                                       "PID":  22592,
+                                       "StartTicksUTC":  "639318576659774429",
+                                       "Reason":  "Explicit NoProcessFoundForGivenId",
+                                       "ObservedUTC":  "2026-12-03T01:26:06.8748733+00:00"
+                                   },
+                    "Observations":  [
+                                         {
+                                             "State":  "Live",
+                                             "PID":  22592,
+                                             "StartTicksUTC":  "639318576659774429",
+                                             "Reason":  "Exact own Excel is still alive",
+                                             "ObservedUTC":  "2026-12-03T01:26:05.4360339+00:00"
+                                         },
+                                         {
+                                             "State":  "Live",
+                                             "PID":  22592,
+                                             "StartTicksUTC":  "639318576659774429",
+                                             "Reason":  "Exact own Excel is still alive",
+                                             "ObservedUTC":  "2026-12-03T01:26:05.7073073+00:00"
+                                         },
+                                         {
+                                             "State":  "Live",
+                                             "PID":  22592,
+                                             "StartTicksUTC":  "639318576659774429",
+                                             "Reason":  "Exact own Excel is still alive",
+                                             "ObservedUTC":  "2026-12-03T01:26:05.9376896+00:00"
+                                         },
+                                         {
+                                             "State":  "Live",
+                                             "PID":  22592,
+                                             "StartTicksUTC":  "639318576659774429",
+                                             "Reason":  "Exact own Excel is still alive",
+                                             "ObservedUTC":  "2026-12-03T01:26:06.1680713+00:00"
+                                         },
+                                         {
+                                             "State":  "Live",
+                                             "PID":  22592,
+                                             "StartTicksUTC":  "639318576659774429",
+                                             "Reason":  "Exact own Excel is still alive",
+                                             "ObservedUTC":  "2026-12-03T01:26:06.3991490+00:00"
+                                         },
+                                         {
+                                             "State":  "Live",
+                                             "PID":  22592,
+                                             "StartTicksUTC":  "639318576659774429",
+                                             "Reason":  "Exact own Excel is still alive",
+                                             "ObservedUTC":  "2026-12-03T01:26:06.6434947+00:00"
+                                         },
+                                         {
+                                             "State":  "Absent",
+                                             "PID":  22592,
+                                             "StartTicksUTC":  "639318576659774429",
+                                             "Reason":  "Explicit NoProcessFoundForGivenId",
+                                             "ObservedUTC":  "2026-12-03T01:26:06.8748733+00:00"
+                                         }
+                                     ],
+                    "GraceMilliseconds":  3000,
+                    "OrdinaryPathKilledAnything":  false
+                },
+    "RunnerCleanupValid":  true,
+    "RunnerCleanup":  {
+                          "Stage":  "CLOSE_QUIT_REQUESTS_CHILD_NOT_EXITED",
+                          "OwnerVerified":  true,
+                          "PID":  22592,
+                          "StartTicksUTC":  "639318576659774429",
+                          "CloseRequested":  false,
+                          "CloseSucceeded":  false,
+                          "QuitRequested":  true,
+                          "QuitSucceeded":  true,
+                          "Errors":  [
+
+                                     ],
+                          "Failed":  false,
+                          "FinalExitNotAsserted":  true,
+                          "FinalClosureAuthority":  "Run-Audit03Watchdog after actual child exit",
+                          "ObservedUTC":  "2026-12-03T01:26:04.3609891+00:00"
+                      },
+    "RunnerCleanupReadError":  null,
+    "OrdinaryPathKilledAnything":  false
+}

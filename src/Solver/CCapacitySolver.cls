@@ -297,8 +297,14 @@ End Function
 ' быстрая система UltimateStrain, потому что она лучше обусловлена
 ' именно для моментного поиска несущей способности.
 Private Function IsMomentOnlyLoadPath(ByVal nBase As Double, ByVal mxBase As Double, ByVal myBase As Double) As Boolean
-    IsMomentOnlyLoadPath = Abs(nBase) <= 0.000000001 And _
-        Sqr(mxBase * mxBase + myBase * myBase) > 0.000000001
+    If Abs(nBase) > 0.000000001 Then Exit Function
+    Dim momentScale As Double
+    momentScale = MaxDouble(Abs(mxBase), Abs(myBase))
+    If momentScale > 0.000000001 Then
+        IsMomentOnlyLoadPath = True ' Норма вектора не меньше наибольшей компоненты; квадраты больших моментов не нужны.
+    ElseIf momentScale > 0# Then
+        IsMomentOnlyLoadPath = momentScale * Sqr((mxBase / momentScale) ^ 2 + (myBase / momentScale) ^ 2) > 0.000000001
+    End If
 End Function
 
 ' Проверяет физическую предельную плоскость на исходной траектории.
@@ -697,12 +703,17 @@ End Sub
 ' Одномерный численный поиск lambda выполняет общий CLoadMultiplierSearch.
 Public Function LimitSearchPrepareCapacityLoadMultiplier(ByVal section As CSectionModel, _
         ByVal concreteMaterial As Object, ByVal steelMaterial As Object, _
-        ByVal nBase As Double, ByVal mxBase As Double, ByVal myBase As Double) As Boolean
+        ByVal loadPath As CLoadPathVector) As Boolean
     ClearResult
     mSolutionMethod = "LoadMultiplier"
 
-    If Not ValidateLoadPathCapacityInputs(section, concreteMaterial, steelMaterial, nBase, mxBase, myBase) Then Exit Function
+    If loadPath Is Nothing Then
+        SetInvalidInput "Для LoadMultiplier не задана lambda-траектория."
+        Exit Function
+    End If
+    If Not ValidateLoadPathCapacityInputs(section, concreteMaterial, steelMaterial, loadPath.NBase, loadPath.MxBase, loadPath.MyBase) Then Exit Function
     If Not ValidateLoadMultiplierSettings() Then Exit Function
+    If Not FiniteLoadPathMayHaveEquilibrium(section, concreteMaterial, steelMaterial, loadPath) Then Exit Function
     LimitSearchPrepareCapacityLoadMultiplier = True
 End Function
 
@@ -894,10 +905,26 @@ Public Function LimitSearchPrepareCapacityUltimate(ByVal section As CSectionMode
     If Not ValidateLoadPathCapacityInputs(section, concreteMaterial, steelMaterial, _
             loadPath.NBase, loadPath.MxBase, loadPath.MyBase) Then Exit Function
     If Not ValidateUltimateStrainSettings() Then Exit Function
+    If Not FiniteLoadPathMayHaveEquilibrium(section, concreteMaterial, steelMaterial, loadPath) Then Exit Function
     mUltimateMomentOnlyPath = IsMomentOnlyLoadPath(loadPath.NBase, loadPath.MxBase, loadPath.MyBase)
     mMeritJacobianForAffinePath = mUltimateMomentOnlyPath Or loadPath.NOffset <> 0# Or _
         loadPath.MxOffset <> 0# Or loadPath.MyOffset <> 0#
     LimitSearchPrepareCapacityUltimate = True
+End Function
+
+' Оба метода поиска пропускают путь, только если необходимое условие равновесия
+' заведомо нарушено для любого lambda; это численный отказ, без физической предельной точки.
+Private Function FiniteLoadPathMayHaveEquilibrium(ByVal section As CSectionModel, _
+        ByVal concreteMaterial As Object, ByVal steelMaterial As Object, ByVal loadPath As CLoadPathVector) As Boolean
+    Dim forceBound As CSectionSolver
+    Set forceBound = New CSectionSolver
+    forceBound.ToleranceN = mSolverToleranceN
+    forceBound.ToleranceMx = mSolverToleranceMx: forceBound.ToleranceMy = mSolverToleranceMy
+    If forceBound.ExceedsGrossFiniteLoadPathEnvelope(section, concreteMaterial, steelMaterial, loadPath) Then
+        LimitSearchSetFailure sfcNumericalFailure, "Постоянная составляющая усилий пути выходит за огибающую конечных диаграмм; равновесие невозможно при любом lambda."
+        Exit Function
+    End If
+    FiniteLoadPathMayHaveEquilibrium = True
 End Function
 
 ' Готовит начальное поле деформаций для общего поиска несущей способности по UltimateStrain.

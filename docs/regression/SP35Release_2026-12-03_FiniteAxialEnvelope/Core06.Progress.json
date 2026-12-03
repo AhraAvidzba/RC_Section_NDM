@@ -1,0 +1,25 @@
+﻿{
+    "Status":  "COMPLETED_DIRECTED_ONLY",
+    "Records":  [
+                    {
+                        "ExitCode":  0,
+                        "SHA256":  "6B3A1CA8BE00E2BA6465C5AD8F08ABC25F6F8DC92B9316DE926D521B98F7D673",
+                        "Errors":  [
+
+                                   ],
+                        "Mode":  "No",
+                        "Report":  "docs/regression/SP35Release_2026-12-03_FiniteAxialEnvelope/Core06_No.txt"
+                    },
+                    {
+                        "ExitCode":  0,
+                        "SHA256":  "6644278F061A917D5C7369A6560CEE6345BB8E9667C8A500C8A51A067381E3CE",
+                        "Errors":  [
+
+                                   ],
+                        "Mode":  "Yes",
+                        "Report":  "docs/regression/SP35Release_2026-12-03_FiniteAxialEnvelope/Core06_Yes.txt"
+                    }
+                ],
+    "SourceSHA256":  "7CA2F843C2FD52C61BB6C5881F1A39CB6DAB151F7A2B4D94113C4B6A7C0E8EDB",
+    "OverallFullPass":  false
+}

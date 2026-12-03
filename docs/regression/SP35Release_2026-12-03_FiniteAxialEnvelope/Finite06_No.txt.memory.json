@@ -1,0 +1,13 @@
+﻿{
+    "CheckedUTC":  "2026-12-03T01:14:18.1107911+00:00",
+    "Ready":  true,
+    "FreePhysicalGiB":  15.06,
+    "FreeCommitGiB":  8.691,
+    "CommitLimitBytes":  39395364864,
+    "CommittedBytes":  30063206400,
+    "ExpectedExcelPeakGiB":  2.5,
+    "ConcurrentGrowthReserveGiB":  1.5,
+    "RequiredPhysicalGiB":  4,
+    "RequiredCommitGiB":  4,
+    "NewExcelStarted":  false
+}

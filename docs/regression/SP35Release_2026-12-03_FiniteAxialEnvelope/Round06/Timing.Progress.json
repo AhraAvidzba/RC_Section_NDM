@@ -1,0 +1,40 @@
+﻿{
+    "Records":  [
+                    {
+                        "ExitCode":  0,
+                        "SHA256":  "B04F0CC8E2C59A5B7E9AF4F9CDB161AB4E996920832CA08B34DCA977D5FBF867",
+                        "Errors":  [
+
+                                   ],
+                        "Report":  "docs/regression/SP35Release_2026-12-03_FiniteAxialEnvelope/Round06/Repeat1_PointedSection_Yes.txt"
+                    },
+                    {
+                        "ExitCode":  0,
+                        "SHA256":  "A7662552DDA2EB0A246B8BCE5270D0E8F4C42F07D0B10FB7555D422C674C3301",
+                        "Errors":  [
+
+                                   ],
+                        "Report":  "docs/regression/SP35Release_2026-12-03_FiniteAxialEnvelope/Round06/Repeat1_SavedWorkbook_No.txt"
+                    },
+                    {
+                        "ExitCode":  0,
+                        "SHA256":  "92B983AE29AB96C2286835933FA8B95B39531AA9EA12FCC89F833F5068FD7913",
+                        "Errors":  [
+
+                                   ],
+                        "Report":  "docs/regression/SP35Release_2026-12-03_FiniteAxialEnvelope/Round06/Repeat2_SavedWorkbook_No.txt"
+                    },
+                    {
+                        "ExitCode":  0,
+                        "SHA256":  "E61837602FE7E9DC925585E073A3C98B3EEB0A28A61225780230578626BF482C",
+                        "Errors":  [
+
+                                   ],
+                        "Report":  "docs/regression/SP35Release_2026-12-03_FiniteAxialEnvelope/Round06/Repeat3_SavedWorkbook_No.txt"
+                    }
+                ],
+    "Status":  "COMPLETED_DIRECTED_ONLY",
+    "Scope":  "Three complete Saved/No groups and one complete Pointed/Yes group",
+    "SourceSHA256":  "93D48E9C0E6FA22EA7E70E169F1E08AB57E5187C1BEC2AA810C636A4DCF6CC0A",
+    "OverallFullPass":  false
+}

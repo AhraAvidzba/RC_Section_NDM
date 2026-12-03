@@ -21,6 +21,8 @@ Option Explicit
 ' его ревизии и численного начала; состояния материалов в неё не входят.
 
 Private Const STRAIN_EXTREMA_ROUNDING_MARGIN As Double = 1.77635683940025E-15            ' Допуск в восемь машинных погрешностей Double для близких экстремумов деформаций; при неоднозначном сравнении используется полный обход.
+Private Const FINITE_PATH_ROUNDING_RESERVE As Double = 0.000000000001 ' Запас погрешности отношения Base и вычитания больших Offset; только ослабляет предварительное отсечение, не допуски равновесия.
+Private Const FINITE_PATH_MIN_NORMAL_RATIO As Double = 1E-300 ' Отношения у денормализованной области Double не используются для предварительного доказательства невозможности пути.
 
 ' Рабочие результаты и настройки решения равновесия.
 
@@ -178,6 +180,14 @@ Public Sub Solve(ByVal section As CSectionModel, _
         mKappaY = mInitialKappaY
     End If
     mCenterEpsilon = mFrame.CenterStrain(mEpsilon0, mKappaX, mKappaY)
+    If ExceedsGrossFiniteAxialEnvelope(section, concreteMaterial, steelMaterial, targetN) Then
+        mFailureCode = sfcNumericalFailure
+        mStopReason = "Заданная продольная сила заведомо выходит за диапазон усилий конечных диаграмм; равновесие этой нагрузки невозможно."
+        SetResiduals targetN, targetMx, targetMy
+        mLastResidualNorm = ResidualNorm(mResidualN, mCenterResidualMx, mCenterResidualMy, targetN, targetMx, targetMy)
+        AppendDiagnostics 0, 0, 0#, targetN, targetMx, targetMy, mStopReason
+        GoTo Finished
+    End If
 
     Dim stepIndex As Long
     Dim stepN As Double
@@ -232,6 +242,92 @@ Failed:
     End Select
     Resume Finished
 End Sub
+
+' Для конечных кусочно-линейных диаграмм модуль N ограничен суммой модулей
+' сил элементов. Добавка площади стержней к бетону учитывает также вычитание
+' вытесненного бетона: B = A_b*max|sigma_b| + A_s*(max|sigma_s|+max|sigma_b|).
+' Ранний отказ применяется только при |N| > 2*B с учётом допуска равновесия;
+' пограничные нагрузки, общие материалы и диаграммы с продолжением идут в решатель.
+Friend Function ExceedsGrossFiniteAxialEnvelope(ByVal section As CSectionModel, _
+        ByVal concreteMaterial As Object, ByVal steelMaterial As Object, ByVal targetN As Double) As Boolean
+    On Error GoTo Unavailable ' Переполнение оценки оставляет штатному решателю его численную диагностику.
+    Dim envelope As Double
+    If TryFiniteForceEnvelope(section, concreteMaterial, steelMaterial, envelope) Then _
+        ExceedsGrossFiniteAxialEnvelope = Abs(targetN) / 2# > envelope + mToleranceN
+    Exit Function
+Unavailable:
+    Err.Clear
+End Function
+
+' Отсекает только путь, у которого неизменная комбинация усилий заведомо
+' превышает сумму модулей сил конечных диаграмм. При NBase <> 0 величины
+' Mx-(MxBase/NBase)*N и My-(MyBase/NBase)*N постоянны при любом lambda.
+' Их модули ограничены B*(R+|c-a|), где R — радиус центров элементов от центра
+' бетона c, a — соответствующее отношение MomentBase/NBase. Допуски переносятся
+' той же линейной комбинацией; запас округления учитывает компенсацию Offset
+' и неточное отношение Base, а двукратный запас оставляет пограничные пути поиску.
+Friend Function ExceedsGrossFiniteLoadPathEnvelope(ByVal section As CSectionModel, _
+        ByVal concreteMaterial As Object, ByVal steelMaterial As Object, ByVal loadPath As CLoadPathVector) As Boolean
+    On Error GoTo Unavailable ' Непредставимая оценка не ограничивает штатный поиск.
+    Dim envelope As Double
+    If Not TryFiniteForceEnvelope(section, concreteMaterial, steelMaterial, envelope) Then Exit Function
+    If loadPath.NBase = 0# Then
+        ExceedsGrossFiniteLoadPathEnvelope = Abs(loadPath.NOffset) / 2# > envelope + mToleranceN
+        Exit Function
+    End If
+    Dim cx As Double, cy As Double, area As Double, radius As Double, lever As Double, bound As Double
+    section.ConcreteMeshCentroid cx, cy, area
+    radius = section.MaximumElementRadiusFromConcreteCenter ' Кэш модели включает центры бетона и стержней, по которым суммирует усилия решатель.
+    lever = loadPath.MxBase / loadPath.NBase
+    If Abs(lever) < FINITE_PATH_MIN_NORMAL_RATIO And loadPath.MxBase <> 0# Then Exit Function
+    bound = envelope * (radius + Abs(cy - lever)) + mToleranceMx + Abs(lever) * mToleranceN
+    bound = bound + FINITE_PATH_ROUNDING_RESERVE * (Abs(loadPath.MxOffset) + Abs(lever) * (Abs(loadPath.NOffset) + envelope + mToleranceN)) ' При допустимой N модуль lambda*NBase не превосходит |NOffset|+B+ToleranceN; это ограничивает ошибку неточного отношения Base.
+    If Abs(loadPath.MxOffset - lever * loadPath.NOffset) / 2# > bound Then
+        ExceedsGrossFiniteLoadPathEnvelope = True
+        Exit Function
+    End If
+    lever = loadPath.MyBase / loadPath.NBase
+    If Abs(lever) < FINITE_PATH_MIN_NORMAL_RATIO And loadPath.MyBase <> 0# Then Exit Function
+    bound = envelope * (radius + Abs(cx - lever)) + mToleranceMy + Abs(lever) * mToleranceN
+    bound = bound + FINITE_PATH_ROUNDING_RESERVE * (Abs(loadPath.MyOffset) + Abs(lever) * (Abs(loadPath.NOffset) + envelope + mToleranceN))
+    ExceedsGrossFiniteLoadPathEnvelope = Abs(loadPath.MyOffset - lever * loadPath.NOffset) / 2# > bound
+    Exit Function
+Unavailable:
+    Err.Clear
+End Function
+
+' Возвращает завышенную сумму модулей сил; общие материалы и продолжения
+' диаграмм не дают конечной оценки. Вычисление не меняет состояние решателя.
+Private Function TryFiniteForceEnvelope(ByVal section As CSectionModel, ByVal concreteMaterial As Object, _
+        ByVal steelMaterial As Object, ByRef envelope As Double) As Boolean
+    On Error GoTo Unavailable
+    If concreteMaterial Is Nothing Or steelMaterial Is Nothing Then Exit Function
+    If Not TypeOf concreteMaterial Is CMaterialDiagram Or Not TypeOf steelMaterial Is CMaterialDiagram Then Exit Function
+    Dim concrete As CMaterialDiagram, steel As CMaterialDiagram
+    Set concrete = concreteMaterial: Set steel = steelMaterial
+    If concrete.HasCompressionExtension Or concrete.HasTensionExtension Then Exit Function
+    If steel.HasCompressionExtension Or steel.HasTensionExtension Then Exit Function
+
+    Dim concreteStress As Double, steelStress As Double, value As Double, i As Long
+    For i = 1 To concrete.PointCount
+        value = Abs(concrete.PointStress(i))
+        If value > concreteStress Then concreteStress = value
+    Next i
+    For i = 1 To steel.PointCount
+        value = Abs(steel.PointStress(i))
+        If value > steelStress Then steelStress = value
+    Next i
+    Dim centerX As Double, centerY As Double, concreteArea As Double, rebarArea As Double
+    section.ConcreteMeshCentroid centerX, centerY, concreteArea ' Общая подготовка модели кэширует площадь; бетонные волокна здесь не перебираются.
+    For i = 1 To section.RebarCount
+        rebarArea = rebarArea + section.RebarArea(i)
+    Next i
+    envelope = concreteArea * concreteStress + rebarArea * (steelStress + concreteStress)
+    TryFiniteForceEnvelope = True
+    Exit Function
+Unavailable:
+    Err.Clear
+End Function
 
 ' ------------------------------
 ' Оценка заданной плоскости деформаций

@@ -1,0 +1,89 @@
+﻿SOURCE: C:\Users\avidzba\Desktop\программы\В_РАБОТЕ!\RC_Section_NDM\docs\regression\SP35Release_2026-12-03_FiniteAxialEnvelope\Candidate_06.xlsm
+SOURCE_SHA256: 7CA2F843C2FD52C61BB6C5881F1A39CB6DAB151F7A2B4D94113C4B6A7C0E8EDB
+FIXTURE: C:\Users\avidzba\AppData\Local\Temp\RC_NDM_ModeSuite_350629ab1ae64ad196ad5815868b6498\RC_Section_NDM.xlsm
+GLOBAL_MODE: General.DiagramExtension=No; explicit-On tests retain their setup
+TEST_EXCEL_PROCESS: id=30812; startTicks=639318572600976592
+===== modTestSectionSolver.RunTestFiniteAxialEnvelopeTests =====
+SUITE_STARTED: modTestSectionSolver.RunTestFiniteAxialEnvelopeTests; 2026-12-03T04:14:30
+TEST_MACRO_CANCEL_KEY: Disabled; isolated Excel instance only
+TEST_MACRO_DISPLAY_ALERTS: False; isolated Excel instance only
+EXCEL_AFTER_SUITE: pid=23776; workingSet=163110912; privateBytes=122134528; cpu=330.296875
+EXCEL_AFTER_SUITE: pid=24796; workingSet=147677184; privateBytes=115068928; cpu=68.390625
+EXCEL_AFTER_SUITE: pid=30812; workingSet=146354176; privateBytes=94609408; cpu=10.359375
+EXCEL_AFTER_SUITE: pid=32112; workingSet=148545536; privateBytes=97947648; cpu=67.421875
+OK: finiteEnvelope.gross.noEquilibrium.-1
+OK: finiteEnvelope.gross.noIterations.-1
+OK: finiteEnvelope.gross.code.-1
+OK: finiteEnvelope.gross.residual.-1; actual=10000000.; expected=10000000.; absDiff=0.
+OK: finiteEnvelope.normal.converged.-1
+OK: finiteEnvelope.normal.iterated.-1
+OK: finiteEnvelope.normal.N.-1; actual=-50000.; expected=-50000.; absDiff=0.
+OK: finiteEnvelope.gross.noEquilibrium.1
+OK: finiteEnvelope.gross.noIterations.1
+OK: finiteEnvelope.gross.code.1
+OK: finiteEnvelope.gross.residual.1; actual=-10000000.; expected=-10000000.; absDiff=0.
+OK: finiteEnvelope.normal.converged.1
+OK: finiteEnvelope.normal.iterated.1
+OK: finiteEnvelope.normal.N.1; actual=50000.; expected=50000.; absDiff=0.
+OK: finiteEnvelope.nearOverload.noEquilibrium
+OK: finiteEnvelope.nearOverload.iterated
+OK: finiteEnvelope.extension.converged
+OK: finiteEnvelope.extension.iterated
+OK: finiteEnvelope.extension.N; actual=1000000.; expected=1000000.; absDiff=0.
+OK: finiteEnvelope.replacement.exceedsConcreteOnly
+OK: finiteEnvelope.replacement.converged
+OK: finiteEnvelope.replacement.N; actual=900000.; expected=900000.; absDiff=0.
+OK: finiteEnvelope.invalidMethod.notMasked
+TOTAL_FINITE_AXIAL_ENVELOPE: passed=23; failed=0
+
+COM_WORKBOOK_AFTER_SUITE: path=C:\Users\avidzba\AppData\Local\Temp\RC_NDM_ModeSuite_350629ab1ae64ad196ad5815868b6498\RC_Section_NDM.xlsm; readOnly=True; sameProxy=True
+MODE_AFTER_SUITE: No
+SUITE_FINISHED: modTestSectionSolver.RunTestFiniteAxialEnvelopeTests; 2026-12-03T04:14:31
+===== modTestCapacitySolver.RunTestFixedAxialEnvelopeTests =====
+SUITE_STARTED: modTestCapacitySolver.RunTestFixedAxialEnvelopeTests; 2026-12-03T04:14:33
+TEST_MACRO_CANCEL_KEY: Disabled; isolated Excel instance only
+TEST_MACRO_DISPLAY_ALERTS: False; isolated Excel instance only
+EXCEL_AFTER_SUITE: pid=23776; workingSet=163110912; privateBytes=122134528; cpu=330.296875
+EXCEL_AFTER_SUITE: pid=24796; workingSet=147562496; privateBytes=114823168; cpu=71.421875
+EXCEL_AFTER_SUITE: pid=30812; workingSet=148705280; privateBytes=97824768; cpu=13.78125
+EXCEL_AFTER_SUITE: pid=32112; workingSet=148545536; privateBytes=97947648; cpu=70.453125
+OK: fixedEnvelope.gross.rejected.-1
+OK: fixedEnvelope.gross.numerical.-1
+OK: fixedEnvelope.gross.noCapacity.-1
+OK: fixedEnvelope.gross.notPhysical.-1
+OK: fixedEnvelope.gross.reason.-1
+OK: fixedEnvelope.gross.rejected.1
+OK: fixedEnvelope.gross.numerical.1
+OK: fixedEnvelope.gross.noCapacity.1
+OK: fixedEnvelope.gross.notPhysical.1
+OK: fixedEnvelope.gross.reason.1
+OK: fixedEnvelope.near.normalPreparation
+OK: fixedEnvelope.scaledN.notRejected
+OK: fixedEnvelope.fixedMx.rejected
+OK: fixedEnvelope.fixedMx.numerical
+OK: fixedEnvelope.multiplier.impossible
+OK: fixedEnvelope.multiplier.numerical
+OK: fixedEnvelope.fixedMy.rejected
+OK: fixedEnvelope.smallMoment.notRejected
+OK: fixedEnvelope.multiplier.possible
+OK: fixedEnvelope.translated.impossible
+OK: fixedEnvelope.translated.possible
+OK: fixedEnvelope.rescaledPath.impossible
+OK: fixedEnvelope.cancellation.targetN; actual=0.; expected=0.; absDiff=0.
+OK: fixedEnvelope.cancellation.targetMx; actual=0.; expected=0.; absDiff=0.
+OK: fixedEnvelope.cancellation.ultimateNotRejected
+OK: fixedEnvelope.cancellation.multiplierNotRejected
+OK: fixedEnvelope.subnormalRatio.notUsed
+OK: fixedEnvelope.boundOverflow.notUsed
+OK: fixedEnvelope.hugeMoment.classificationFinite
+OK: fixedEnvelope.extension.notRejected
+OK: fixedEnvelope.custom.notRejected
+OK: fixedEnvelope.invalidMethod.rejected
+OK: fixedEnvelope.invalidMethod.notMasked
+TOTAL_FIXED_AXIAL_ENVELOPE: passed=33; failed=0
+
+COM_WORKBOOK_AFTER_SUITE: path=C:\Users\avidzba\AppData\Local\Temp\RC_NDM_ModeSuite_350629ab1ae64ad196ad5815868b6498\RC_Section_NDM.xlsm; readOnly=True; sameProxy=True
+MODE_AFTER_SUITE: No
+SUITE_FINISHED: modTestCapacitySolver.RunTestFixedAxialEnvelopeTests; 2026-12-03T04:14:34
+SOURCE_UNCHANGED: True
+WATCHDOG_COMPLETED: exit=0; source unchanged=True

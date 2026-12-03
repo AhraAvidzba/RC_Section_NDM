@@ -1,0 +1,46 @@
+﻿SOURCE: C:\Users\avidzba\Desktop\программы\В_РАБОТЕ!\RC_Section_NDM\docs\regression\SP35Release_2026-12-03_FiniteAxialEnvelope\Cancellation_Baseline02.xlsm
+SOURCE_SHA256: C949C192A568CA007848EC34349E7952CF33CECE72B9F54C1ACF260CD9C4CCB0
+FIXTURE: C:\Users\avidzba\AppData\Local\Temp\RC_NDM_ModeSuite_a2259f914f8449569c6178623bff54c9\RC_Section_NDM.xlsm
+GLOBAL_MODE: General.DiagramExtension=No; explicit-On tests retain their setup
+TEST_EXCEL_PROCESS: id=29308; startTicks=639318572445638796
+===== modTestCapacitySolver.RunTestFixedAxialEnvelopeTests =====
+SUITE_STARTED: modTestCapacitySolver.RunTestFixedAxialEnvelopeTests; 2026-12-03T04:14:15
+TEST_MACRO_CANCEL_KEY: Disabled; isolated Excel instance only
+TEST_MACRO_DISPLAY_ALERTS: False; isolated Excel instance only
+EXCEL_AFTER_SUITE: pid=23776; workingSet=163110912; privateBytes=122134528; cpu=330.296875
+EXCEL_AFTER_SUITE: pid=24796; workingSet=147177472; privateBytes=114429952; cpu=53.03125
+EXCEL_AFTER_SUITE: pid=29308; workingSet=146432000; privateBytes=94896128; cpu=10.265625
+EXCEL_AFTER_SUITE: pid=32112; workingSet=148131840; privateBytes=97546240; cpu=52.0625
+OK: fixedEnvelope.gross.rejected.-1
+OK: fixedEnvelope.gross.numerical.-1
+OK: fixedEnvelope.gross.noCapacity.-1
+OK: fixedEnvelope.gross.notPhysical.-1
+OK: fixedEnvelope.gross.reason.-1
+OK: fixedEnvelope.gross.rejected.1
+OK: fixedEnvelope.gross.numerical.1
+OK: fixedEnvelope.gross.noCapacity.1
+OK: fixedEnvelope.gross.notPhysical.1
+OK: fixedEnvelope.gross.reason.1
+OK: fixedEnvelope.near.normalPreparation
+OK: fixedEnvelope.scaledN.notRejected
+OK: fixedEnvelope.fixedMx.rejected
+OK: fixedEnvelope.fixedMx.numerical
+OK: fixedEnvelope.multiplier.impossible
+OK: fixedEnvelope.multiplier.numerical
+OK: fixedEnvelope.fixedMy.rejected
+OK: fixedEnvelope.smallMoment.notRejected
+OK: fixedEnvelope.multiplier.possible
+OK: fixedEnvelope.translated.impossible
+OK: fixedEnvelope.translated.possible
+OK: fixedEnvelope.rescaledPath.impossible
+OK: fixedEnvelope.cancellation.targetN; actual=0.; expected=0.; absDiff=0.
+OK: fixedEnvelope.cancellation.targetMx; actual=0.; expected=0.; absDiff=0.
+OK: fixedEnvelope.cancellation.ultimateNotRejected
+OK: fixedEnvelope.cancellation.multiplierNotRejected
+OK: fixedEnvelope.subnormalRatio.notUsed
+RUNTIME ERROR: 6; Overflow
+COM_WORKBOOK_AFTER_SUITE: path=C:\Users\avidzba\AppData\Local\Temp\RC_NDM_ModeSuite_a2259f914f8449569c6178623bff54c9\RC_Section_NDM.xlsm; readOnly=True; sameProxy=True
+MODE_AFTER_SUITE: No
+SUITE_FINISHED: modTestCapacitySolver.RunTestFixedAxialEnvelopeTests; 2026-12-03T04:14:15
+SOURCE_UNCHANGED: True
+WATCHDOG_COMPLETED: exit=1; source unchanged=True

@@ -1,0 +1,851 @@
+﻿SOURCE: C:\Users\avidzba\Desktop\программы\В_РАБОТЕ!\RC_Section_NDM\docs\regression\SP35Release_2026-12-03_FiniteAxialEnvelope\Round06\Probe06\RC_Section_NDM.xlsm
+SOURCE_SHA256: 93D48E9C0E6FA22EA7E70E169F1E08AB57E5187C1BEC2AA810C636A4DCF6CC0A
+FIXTURE: C:\Users\avidzba\AppData\Local\Temp\RC_NDM_ModeSuite_049f18b1d99849e88629e5e50df0ccaa\RC_Section_NDM.xlsm
+GLOBAL_MODE: General.DiagramExtension=Yes; explicit-On tests retain their setup
+TEST_EXCEL_PROCESS: id=25340; startTicks=639318581244283342
+===== modTestBatchCalculation.TestRunFocusedAcceptanceCases =====
+SUITE_STARTED: modTestBatchCalculation.TestRunFocusedAcceptanceCases; 2026-12-03T04:28:58
+TEST_MACRO_CANCEL_KEY: Disabled; isolated Excel instance only
+TEST_MACRO_DISPLAY_ALERTS: False; isolated Excel instance only
+EXCEL_AFTER_SUITE: pid=3392; workingSet=78045184; privateBytes=50634752; cpu=1.09375
+EXCEL_AFTER_SUITE: pid=6628; workingSet=148733952; privateBytes=96337920; cpu=70.953125
+EXCEL_AFTER_SUITE: pid=14264; workingSet=106053632; privateBytes=68608000; cpu=2.234375
+EXCEL_AFTER_SUITE: pid=23776; workingSet=163098624; privateBytes=122060800; cpu=330.5
+EXCEL_AFTER_SUITE: pid=25340; workingSet=192692224; privateBytes=134852608; cpu=69.671875
+EXCEL_AFTER_SUITE: pid=33316; workingSet=148549632; privateBytes=96083968; cpu=190.921875
+FOCUSED_SETUP|shape=PointedSection|group=Generated|mode=Yes|cases=8|fibers=356|rebars=26|offsetX=10|offsetY=-7|profile=PR3|code=SP35
+OK: focused.PointedSection.axialSmall-1.within10Seconds
+FOCUSED_TIME|shape=PointedSection|id=axialSmall-1|elapsedSec=8.7587890625|solverCalls=3
+OK: focused.PointedSection.axialSmall-1.oneCombination
+OK: focused.PointedSection.axialSmall-1.preparationReleased
+OK: focused.PointedSection.axialSmall-1.mechanicalNoRepeatedMaterialPreparation
+OK: focused.PointedSection.axialSmall-1.crackDomainPreparedOnce
+FOCUSED_PREPARATION|id=axialSmall-1|mechanicalBuilds=2|crackDomainBuilds=0
+META: audit03.comments.axialSmall-1.direct|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.axialSmall-1.direct.russianReason
+OK: audit03.comments.axialSmall-1.direct.readable
+OK: audit03.comments.axialSmall-1.direct.noMachinePrefix
+META: audit03.comments.axialSmall-1.capacity|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Поиск несущей способности через UltimateStrain сошелся.
+OK: audit03.comments.axialSmall-1.capacity.russianReason
+OK: audit03.comments.axialSmall-1.capacity.readable
+OK: audit03.comments.axialSmall-1.capacity.noMachinePrefix
+META: audit03.comments.axialSmall-1.formation|status=rsSuccessWithWarning|code=CRACK_NOT_FORMED|applies=True|calculated=True|comment=При заданной нагрузке нормальная трещина не образуется: равновесие подтверждено в физических пределах. При увеличении нагрузки по пути λ*N другой физический предел достигнут раньше образования трещины, при lambda = 33.445490362183; отдельная точка трещинообразования на этом пути не определяется.
+OK: audit03.comments.axialSmall-1.formation.reasonPresent
+OK: audit03.comments.axialSmall-1.formation.russianReason
+OK: audit03.comments.axialSmall-1.formation.readable
+OK: audit03.comments.axialSmall-1.formation.noMachinePrefix
+OK: audit03.comments.axialSmall-1.formation.ownSubtree
+META: audit03.comments.axialSmall-1.current|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.axialSmall-1.current.russianReason
+OK: audit03.comments.axialSmall-1.current.readable
+OK: audit03.comments.axialSmall-1.current.noMachinePrefix
+META: audit03.comments.axialSmall-1.width|status=rsNotApplicable|code=CRACK_NOT_FORMED|applies=False|calculated=False|comment=При заданной нагрузке нормальная трещина не образуется: равновесие подтверждено в физических пределах. При увеличении нагрузки по пути λ*N другой физический предел достигнут раньше образования трещины, при lambda = 33.445490362183; отдельная точка трещинообразования на этом пути не определяется.
+OK: audit03.comments.axialSmall-1.width.russianReason
+OK: audit03.comments.axialSmall-1.width.readable
+OK: audit03.comments.axialSmall-1.width.noMachinePrefix
+META: audit03.comments.axialSmall-1.longitudinal|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Проверка продольных трещин проходит. Максимальное сжатие бетона 1.001 МПа; допускаемое Rb,mc2 = 16.700 МПа.
+OK: audit03.comments.axialSmall-1.longitudinal.russianReason
+OK: audit03.comments.axialSmall-1.longitudinal.readable
+OK: audit03.comments.axialSmall-1.longitudinal.noMachinePrefix
+META: audit03.comments.axialSmall-1.stability|status=rsNotRequested|code=NOT_REQUESTED|applies=False|calculated=False|comment=
+OK: audit03.comments.axialSmall-1.formulaNoNumFail
+OK: audit03.comments.axialSmall-1.formationWarningPreserved
+OK: audit03.comments.axialSmall-1.strengthNoCrack
+OK: audit03.comments.axialSmall-1.crackNoCapacity
+OK: audit03.comments.axialSmall-1.overallComposition
+OK: audit03.comments.axialSmall-1.batchOutput
+OK: audit03.comments.axialSmall-1.strengthOutput
+OK: audit03.comments.axialSmall-1.crackOutput
+OK: audit03.comments.axialSmall-1.stabilityOutput
+OUTPUT: audit03.comments.axialSmall-1|strength=|crack=Трещинообразование: При заданной нагрузке нормальная трещина не образуется: равновесие подтверждено в физических пределах. При увеличении нагрузки по пути λ*N другой физический предел достигнут раньше образования трещины, при lambda = 33.445490362183; отдельная точка трещинообразования на этом пути не определяется.|stability=|batch=Трещинообразование: При заданной нагрузке нормальная трещина не образуется: равновесие подтверждено в физических пределах. При увеличении нагрузки по пути λ*N другой физический предел достигнут раньше образования трещины, при lambda = 33.445490362183; отдельная точка трещинообразования на этом пути не определяется.
+CASE: focused.PointedSection.axialSmall-1|N=-365932.712290139|Mx=0|My=0|offsetX=10|offsetY=-7|path=N|selection=Auto|lambda=26.941033768261|method=UltimateStrain|limit=ConcreteStrainLimit|status=OK
+OK: focused.PointedSection.axialSmall-1.path
+OK: focused.PointedSection.axialSmall-1.validInput
+OK: focused.PointedSection.axialSmall-1.NU; actual=-9858605.55871989; expected=-9858605.55871989
+OK: focused.PointedSection.axialSmall-1.MxU; actual=-6.556720179658; expected=0.
+OK: focused.PointedSection.axialSmall-1.MyU; actual=20.695240145491; expected=0.
+OK: focused.PointedSection.axialSmall-1.stateMx; actual=69010232.3543207; expected=69010238.9110409
+OK: focused.PointedSection.axialSmall-1.stateMy; actual=-542194324.277817; expected=-542194344.973057
+OK: focused.PointedSection.axialSmall-1.physicalCriterion
+OK: focused.PointedSection.axialSmall-1.finalPhysical
+CASE: focused.PointedSection.axialSmall-1|requested=Auto|resolved=λ*N|lambda=0.|Ncrc=0.|Mcrc=0.|point=False|formed=False
+OK: focused.PointedSection.axialSmall-1.validInput
+OK: focused.PointedSection.axialSmall-1.autoPath
+FOCUSED_STATE|id=focused.PointedSection.axialSmall-1|type=CapacityState|converged=True|physical=True|extension=False|status=OK|N=F64:C162CDC5B1E10888|Mx=F64:4190740CFBA4E7E7|My=F64:C1C0289D547C8D1F|eps0=F64:BF61925ABC23FCFB|kx=F64:3EE4CB6F4EF18280|ky=F64:BEA4F610D22654A6
+OK: focused.PointedSection.axialSmall-1.snapshot.1
+OK: focused.PointedSection.axialSmall-1.originalN.1; actual=-9858605.55871989; expected=-9858605.55871989
+OK: focused.PointedSection.axialSmall-1.originalMx.1; actual=69010232.3543207; expected=69010238.9110409
+OK: focused.PointedSection.axialSmall-1.originalMy.1; actual=-542194324.277817; expected=-542194344.973057
+OK: focused.PointedSection.axialSmall-1.centerN.1; actual=-9858605.55871989; expected=-9858605.55871989
+OK: focused.PointedSection.axialSmall-1.centerMx.1; actual=69010232.354319; expected=69010238.9110392
+OK: focused.PointedSection.axialSmall-1.centerMy.1; actual=-98586034.8919588; expected=-98586055.5871989
+OK: focused.PointedSection.axialSmall-1.physicalStatus.1
+FOCUSED_STATE|id=focused.PointedSection.axialSmall-1|type=StrengthState|converged=True|physical=True|extension=False|status=OK|N=F64:C11655B2D9629617|Mx=F64:41438AFC7E3643DA|My=F64:C17331628352AD5F|eps0=F64:BF019A267291CCCC|kx=F64:3E6982C48429E9E9|ky=F64:BE34A797D48980F2
+OK: focused.PointedSection.axialSmall-1.snapshot.2
+OK: focused.PointedSection.axialSmall-1.originalN.2; actual=-365932.712290139; expected=-365932.712290139
+OK: focused.PointedSection.axialSmall-1.originalMx.2; actual=2561528.98603101; expected=2561528.98603104
+OK: focused.PointedSection.axialSmall-1.originalMy.2; actual=-20125224.2076848; expected=-20125224.2076849
+OK: focused.PointedSection.axialSmall-1.centerN.2; actual=-365932.712290139; expected=-365932.712290139
+OK: focused.PointedSection.axialSmall-1.centerMx.2; actual=2561528.98603095; expected=2561528.98603098
+OK: focused.PointedSection.axialSmall-1.centerMy.2; actual=-3659327.12290137; expected=-3659327.1229014
+OK: focused.PointedSection.axialSmall-1.physicalStatus.2
+FOCUSED_STATE|id=focused.PointedSection.axialSmall-1|type=CrackedState|converged=True|physical=True|extension=False|status=OK|N=F64:C11655B2D9629617|Mx=F64:41438AFC7E3643DA|My=F64:C17331628352AD5F|eps0=F64:BF099281733C78CC|kx=F64:3E7232ADCD599E25|ky=F64:BE3BFF4E6ED4DF46
+OK: focused.PointedSection.axialSmall-1.snapshot.3
+OK: focused.PointedSection.axialSmall-1.originalN.3; actual=-365932.712290139; expected=-365932.712290139
+OK: focused.PointedSection.axialSmall-1.originalMx.3; actual=2561528.98603101; expected=2561528.98603104
+OK: focused.PointedSection.axialSmall-1.originalMy.3; actual=-20125224.2076849; expected=-20125224.2076849
+OK: focused.PointedSection.axialSmall-1.centerN.3; actual=-365932.712290139; expected=-365932.712290139
+OK: focused.PointedSection.axialSmall-1.centerMx.3; actual=2561528.98603095; expected=2561528.98603098
+OK: focused.PointedSection.axialSmall-1.centerMy.3; actual=-3659327.1229014; expected=-3659327.1229014
+OK: focused.PointedSection.axialSmall-1.physicalStatus.3
+FOCUSED_COMPARE|id=axialSmall-1|path=LambdaN|meta1=4:4|meta2=4:4|meta3=9:17|meta1=4:4|meta4=2:17|meta5=4:4|meta3=9:17|number0=26.9410337682607|number1=-9858605.55871989|number2=-6.55672017965844|number3=20.695240145491|number4=0|number5=0|number6=0|number7=0|number8=0|number9=0|number10=5.99682277798684E-02|number11=5.99682277798684E-02
+OK: focused.PointedSection.axialSmall-1.noInputOrInternalError.1
+OK: focused.PointedSection.axialSmall-1.noInputOrInternalError.2
+OK: focused.PointedSection.axialSmall-1.noInputOrInternalError.3
+OK: focused.PointedSection.axialSmall-1.noInputOrInternalError.1
+OK: focused.PointedSection.axialSmall-1.noInputOrInternalError.4
+OK: focused.PointedSection.axialSmall-1.noInputOrInternalError.5
+OK: focused.PointedSection.axialSmall-1.noInputOrInternalError.3
+OK: focused.PointedSection.axialSmall-1.output.rngStrengthSummaryAnchor
+OK: focused.PointedSection.axialSmall-1.output.rngCrackSummaryAnchor
+FOCUSED_RESULT|id=axialSmall-1|overall=OK|capacity=OK|cracks=OK
+OK: focused.PointedSection.Mx-1.within10Seconds
+FOCUSED_TIME|shape=PointedSection|id=Mx-1|elapsedSec=4.9287109375|solverCalls=2
+OK: focused.PointedSection.Mx-1.oneCombination
+OK: focused.PointedSection.Mx-1.preparationReleased
+OK: focused.PointedSection.Mx-1.mechanicalNoRepeatedMaterialPreparation
+OK: focused.PointedSection.Mx-1.crackDomainPreparedOnce
+FOCUSED_PREPARATION|id=Mx-1|mechanicalBuilds=2|crackDomainBuilds=0
+META: audit03.comments.Mx-1.direct|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.Mx-1.direct.russianReason
+OK: audit03.comments.Mx-1.direct.readable
+OK: audit03.comments.Mx-1.direct.noMachinePrefix
+META: audit03.comments.Mx-1.capacity|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Поиск несущей способности через UltimateStrain сошелся.
+OK: audit03.comments.Mx-1.capacity.russianReason
+OK: audit03.comments.Mx-1.capacity.readable
+OK: audit03.comments.Mx-1.capacity.noMachinePrefix
+META: audit03.comments.Mx-1.formation|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Трещина не образована: пороговая точка трещинообразования находится за текущей нагрузкой.
+OK: audit03.comments.Mx-1.formation.russianReason
+OK: audit03.comments.Mx-1.formation.readable
+OK: audit03.comments.Mx-1.formation.noMachinePrefix
+META: audit03.comments.Mx-1.current|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.Mx-1.current.russianReason
+OK: audit03.comments.Mx-1.current.readable
+OK: audit03.comments.Mx-1.current.noMachinePrefix
+META: audit03.comments.Mx-1.width|status=rsNotApplicable|code=CRACK_NOT_FORMED|applies=False|calculated=False|comment=Трещина не образована: пороговая точка трещинообразования находится за текущей нагрузкой.
+OK: audit03.comments.Mx-1.width.russianReason
+OK: audit03.comments.Mx-1.width.readable
+OK: audit03.comments.Mx-1.width.noMachinePrefix
+META: audit03.comments.Mx-1.longitudinal|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Проверка продольных трещин проходит. Максимальное сжатие бетона 0.764 МПа; допускаемое Rb,mc2 = 16.700 МПа.
+OK: audit03.comments.Mx-1.longitudinal.russianReason
+OK: audit03.comments.Mx-1.longitudinal.readable
+OK: audit03.comments.Mx-1.longitudinal.noMachinePrefix
+META: audit03.comments.Mx-1.stability|status=rsNotRequested|code=NOT_REQUESTED|applies=False|calculated=False|comment=
+OK: audit03.comments.Mx-1.formulaNoNumFail
+OK: audit03.comments.Mx-1.strengthNoCrack
+OK: audit03.comments.Mx-1.crackNoCapacity
+OK: audit03.comments.Mx-1.overallComposition
+OK: audit03.comments.Mx-1.batchOutput
+OK: audit03.comments.Mx-1.strengthOutput
+OK: audit03.comments.Mx-1.crackOutput
+OK: audit03.comments.Mx-1.stabilityOutput
+OUTPUT: audit03.comments.Mx-1|strength=|crack=|stability=|batch=
+CASE: focused.PointedSection.Mx-1|N=0|Mx=-13286839.6979767|My=0|offsetX=10|offsetY=-7|path=Mx|selection=Auto|lambda=41.738227089623|method=UltimateStrain|limit=ConcreteStrainLimit|status=OK
+OK: focused.PointedSection.Mx-1.path
+OK: focused.PointedSection.Mx-1.validInput
+OK: focused.PointedSection.Mx-1.NU; actual=-0.000001548906; expected=0.
+OK: focused.PointedSection.Mx-1.MxU; actual=-554569132.61758; expected=-554569132.617569
+OK: focused.PointedSection.Mx-1.MyU; actual=0.724836691217; expected=0.
+OK: focused.PointedSection.Mx-1.stateMx; actual=-554569132.617569; expected=-554569132.617569
+OK: focused.PointedSection.Mx-1.stateMy; actual=0.724751505945; expected=0.
+OK: focused.PointedSection.Mx-1.physicalCriterion
+OK: focused.PointedSection.Mx-1.finalPhysical
+CASE: focused.PointedSection.Mx-1|requested=Auto|resolved=λ*Mx|lambda=4.101305247002|Ncrc=0.|Mcrc=54493385.3693866|point=True|formed=False
+OK: focused.PointedSection.Mx-1.validInput
+OK: focused.PointedSection.Mx-1.autoPath
+OK: focused.PointedSection.Mx-1.preConverged
+OK: focused.PointedSection.Mx-1.prePhysical
+OK: focused.PointedSection.Mx-1.preNotExtended
+FOCUSED_STATE|id=focused.PointedSection.Mx-1|type=CapacityState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:C1C08706D64F0C81|My=F64:0000000000000000|eps0=F64:3F558BF3ABD822A3|kx=F64:BF05C8A215FDCA92|ky=F64:BE9A121B39CCD149
+OK: focused.PointedSection.Mx-1.snapshot.1
+OK: focused.PointedSection.Mx-1.originalN.1; actual=-0.000001548906; expected=0.
+OK: focused.PointedSection.Mx-1.originalMx.1; actual=-554569132.617569; expected=-554569132.617569
+OK: focused.PointedSection.Mx-1.originalMy.1; actual=0.724751505945; expected=0.
+OK: focused.PointedSection.Mx-1.centerN.1; actual=-0.000001548906; expected=0.
+OK: focused.PointedSection.Mx-1.centerMx.1; actual=-554569132.617569; expected=-554569132.617569
+OK: focused.PointedSection.Mx-1.centerMy.1; actual=0.724821202159; expected=0.
+OK: focused.PointedSection.Mx-1.physicalStatus.1
+FOCUSED_STATE|id=focused.PointedSection.Mx-1|type=StrengthState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:C16957B6F655D33B|My=F64:0000000000000000|eps0=F64:3EE7AFABFEDB4368|kx=F64:BE9B43ACB93CCBDC|ky=F64:BE0475A2AB82F5C1
+OK: focused.PointedSection.Mx-1.snapshot.2
+OK: focused.PointedSection.Mx-1.originalN.2; actual=-0.000000000082; expected=0.
+OK: focused.PointedSection.Mx-1.originalMx.2; actual=-13286839.6979767; expected=-13286839.6979767
+OK: focused.PointedSection.Mx-1.originalMy.2; actual=-0.000000005182; expected=0.
+OK: focused.PointedSection.Mx-1.centerN.2; actual=-0.000000000082; expected=0.
+OK: focused.PointedSection.Mx-1.centerMx.2; actual=-13286839.6979767; expected=-13286839.6979767
+OK: focused.PointedSection.Mx-1.centerMy.2; actual=-0.000000001499; expected=0.
+OK: focused.PointedSection.Mx-1.physicalStatus.2
+FOCUSED_STATE|id=focused.PointedSection.Mx-1|type=PreCrackState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:C189FC064AF480F2|My=F64:0000000000000000|eps0=F64:3EE8DD2ABA61E222|kx=F64:BEB48B056AF8E5EB|ky=F64:BE176D88F9E4C289
+OK: focused.PointedSection.Mx-1.snapshot.3
+OK: focused.PointedSection.Mx-1.originalN.3; actual=0.000045639268; expected=0.
+OK: focused.PointedSection.Mx-1.originalMx.3; actual=-54493385.3693866; expected=-54493385.3693866
+OK: focused.PointedSection.Mx-1.originalMy.3; actual=-0.013121254317; expected=0.
+OK: focused.PointedSection.Mx-1.centerN.3; actual=0.000045639268; expected=0.
+OK: focused.PointedSection.Mx-1.centerMx.3; actual=-54493385.3693866; expected=-54493385.3693866
+OK: focused.PointedSection.Mx-1.centerMy.3; actual=-0.015174887313; expected=0.
+OK: focused.PointedSection.Mx-1.physicalStatus.3
+FOCUSED_STATE|id=focused.PointedSection.Mx-1|type=CrackedState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:C16957B6F655D33B|My=F64:0000000000000000|eps0=F64:3EE0AFF883DB4ACC|kx=F64:BE9F787D4C7A11E3|ky=F64:BDFEBB0B45D8614C
+OK: focused.PointedSection.Mx-1.snapshot.4
+OK: focused.PointedSection.Mx-1.originalN.4; actual=0.000000000055; expected=0.
+OK: focused.PointedSection.Mx-1.originalMx.4; actual=-13286839.6979767; expected=-13286839.6979767
+OK: focused.PointedSection.Mx-1.originalMy.4; actual=0.000000001135; expected=0.
+OK: focused.PointedSection.Mx-1.centerN.4; actual=0.000000000055; expected=0.
+OK: focused.PointedSection.Mx-1.centerMx.4; actual=-13286839.6979767; expected=-13286839.6979767
+OK: focused.PointedSection.Mx-1.centerMy.4; actual=-0.00000000132; expected=0.
+OK: focused.PointedSection.Mx-1.physicalStatus.4
+FOCUSED_COMPARE|id=Mx-1|path=LambdaMx|meta1=4:4|meta2=4:4|meta3=4:4|meta1=4:4|meta4=2:17|meta5=4:4|meta1=4:4|number0=41.738227089623|number1=-1.54890585690737E-06|number2=-554569132.61758|number3=.724836691217206|number4=4.10130524700202|number5=0|number6=54493385.3693866|number7=0|number8=0|number9=0|number10=4.57694448974672E-02|number11=4.57694448974672E-02
+OK: focused.PointedSection.Mx-1.noInputOrInternalError.1
+OK: focused.PointedSection.Mx-1.noInputOrInternalError.2
+OK: focused.PointedSection.Mx-1.noInputOrInternalError.3
+OK: focused.PointedSection.Mx-1.noInputOrInternalError.1
+OK: focused.PointedSection.Mx-1.noInputOrInternalError.4
+OK: focused.PointedSection.Mx-1.noInputOrInternalError.5
+OK: focused.PointedSection.Mx-1.noInputOrInternalError.1
+OK: focused.PointedSection.Mx-1.output.rngStrengthSummaryAnchor
+OK: focused.PointedSection.Mx-1.output.rngCrackSummaryAnchor
+FOCUSED_RESULT|id=Mx-1|overall=OK|capacity=OK|cracks=OK
+OK: focused.PointedSection.My-1.within10Seconds
+FOCUSED_TIME|shape=PointedSection|id=My-1|elapsedSec=4.9560546875|solverCalls=2
+OK: focused.PointedSection.My-1.oneCombination
+OK: focused.PointedSection.My-1.preparationReleased
+OK: focused.PointedSection.My-1.mechanicalNoRepeatedMaterialPreparation
+OK: focused.PointedSection.My-1.crackDomainPreparedOnce
+FOCUSED_PREPARATION|id=My-1|mechanicalBuilds=2|crackDomainBuilds=0
+META: audit03.comments.My-1.direct|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.My-1.direct.russianReason
+OK: audit03.comments.My-1.direct.readable
+OK: audit03.comments.My-1.direct.noMachinePrefix
+META: audit03.comments.My-1.capacity|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Поиск несущей способности через UltimateStrain сошелся.
+OK: audit03.comments.My-1.capacity.russianReason
+OK: audit03.comments.My-1.capacity.readable
+OK: audit03.comments.My-1.capacity.noMachinePrefix
+META: audit03.comments.My-1.formation|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Трещина не образована: пороговая точка трещинообразования находится за текущей нагрузкой.
+OK: audit03.comments.My-1.formation.russianReason
+OK: audit03.comments.My-1.formation.readable
+OK: audit03.comments.My-1.formation.noMachinePrefix
+META: audit03.comments.My-1.current|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.My-1.current.russianReason
+OK: audit03.comments.My-1.current.readable
+OK: audit03.comments.My-1.current.noMachinePrefix
+META: audit03.comments.My-1.width|status=rsNotApplicable|code=CRACK_NOT_FORMED|applies=False|calculated=False|comment=Трещина не образована: пороговая точка трещинообразования находится за текущей нагрузкой.
+OK: audit03.comments.My-1.width.russianReason
+OK: audit03.comments.My-1.width.readable
+OK: audit03.comments.My-1.width.noMachinePrefix
+META: audit03.comments.My-1.longitudinal|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Проверка продольных трещин проходит. Максимальное сжатие бетона 0.734 МПа; допускаемое Rb,mc2 = 16.700 МПа.
+OK: audit03.comments.My-1.longitudinal.russianReason
+OK: audit03.comments.My-1.longitudinal.readable
+OK: audit03.comments.My-1.longitudinal.noMachinePrefix
+META: audit03.comments.My-1.stability|status=rsNotRequested|code=NOT_REQUESTED|applies=False|calculated=False|comment=
+OK: audit03.comments.My-1.formulaNoNumFail
+OK: audit03.comments.My-1.strengthNoCrack
+OK: audit03.comments.My-1.crackNoCapacity
+OK: audit03.comments.My-1.overallComposition
+OK: audit03.comments.My-1.batchOutput
+OK: audit03.comments.My-1.strengthOutput
+OK: audit03.comments.My-1.crackOutput
+OK: audit03.comments.My-1.stabilityOutput
+OUTPUT: audit03.comments.My-1|strength=|crack=|stability=|batch=
+CASE: focused.PointedSection.My-1|N=0|Mx=0|My=-48996417.3741089|offsetX=10|offsetY=-7|path=My|selection=Auto|lambda=44.42207730527|method=UltimateStrain|limit=ConcreteStrainLimit|status=OK
+OK: focused.PointedSection.My-1.path
+OK: focused.PointedSection.My-1.validInput
+OK: focused.PointedSection.My-1.NU; actual=-0.00260751351; expected=0.
+OK: focused.PointedSection.My-1.MxU; actual=-0.046173192353; expected=0.
+OK: focused.PointedSection.My-1.MyU; actual=-2176522640.24789; expected=-2176522640.27396
+OK: focused.PointedSection.My-1.stateMx; actual=-0.027920597782; expected=0.
+OK: focused.PointedSection.My-1.stateMy; actual=-2176522640.39129; expected=-2176522640.27396
+OK: focused.PointedSection.My-1.physicalCriterion
+OK: focused.PointedSection.My-1.finalPhysical
+CASE: focused.PointedSection.My-1|requested=Auto|resolved=λ*My|lambda=4.420365316511|Ncrc=0.|Mcrc=216582063.993805|point=True|formed=False
+OK: focused.PointedSection.My-1.validInput
+OK: focused.PointedSection.My-1.autoPath
+OK: focused.PointedSection.My-1.preConverged
+OK: focused.PointedSection.My-1.prePhysical
+OK: focused.PointedSection.My-1.preNotExtended
+FOCUSED_STATE|id=focused.PointedSection.My-1|type=CapacityState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:0000000000000000|My=F64:C1E037633208C44E|eps0=F64:3F54C82B6AB4F0A2|kx=F64:BCE453AEB88DFB4F|ky=F64:BEE39C07F6E2557F
+OK: focused.PointedSection.My-1.snapshot.1
+OK: focused.PointedSection.My-1.originalN.1; actual=-0.00260751351; expected=0.
+OK: focused.PointedSection.My-1.originalMx.1; actual=-0.027920597782; expected=0.
+OK: focused.PointedSection.My-1.originalMy.1; actual=-2176522640.39129; expected=-2176522640.27396
+OK: focused.PointedSection.My-1.centerN.1; actual=-0.00260751351; expected=0.
+OK: focused.PointedSection.My-1.centerMx.1; actual=-0.027920597782; expected=0.
+OK: focused.PointedSection.My-1.centerMy.1; actual=-2176522640.27396; expected=-2176522640.27396
+OK: focused.PointedSection.My-1.physicalStatus.1
+FOCUSED_STATE|id=focused.PointedSection.My-1|type=StrengthState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:0000000000000000|My=F64:C1875D020AFE2CD5|eps0=F64:3EEC6F6C7070EB3D|kx=F64:3B06BC22410967B0|ky=F64:BE799C17F0D0DC4F
+OK: focused.PointedSection.My-1.snapshot.2
+OK: focused.PointedSection.My-1.originalN.2; actual=0.000000000013; expected=0.
+OK: focused.PointedSection.My-1.originalMx.2; actual=-0.000000000204; expected=0.
+OK: focused.PointedSection.My-1.originalMy.2; actual=-48996417.3741089; expected=-48996417.3741089
+OK: focused.PointedSection.My-1.centerN.2; actual=0.000000000013; expected=0.
+OK: focused.PointedSection.My-1.centerMx.2; actual=-0.000000000204; expected=0.
+OK: focused.PointedSection.My-1.centerMy.2; actual=-48996417.3741089; expected=-48996417.3741089
+OK: focused.PointedSection.My-1.physicalStatus.2
+FOCUSED_STATE|id=focused.PointedSection.My-1|type=PreCrackState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:0000000000000000|My=F64:C1A9D18F5FFCD3F7|eps0=F64:3EF9BA4581128E1D|kx=F64:3BE836FB30895180|ky=F64:BE95BA798F4ABD8C
+OK: focused.PointedSection.My-1.snapshot.3
+OK: focused.PointedSection.My-1.originalN.3; actual=-0.01930266111; expected=0.
+OK: focused.PointedSection.My-1.originalMx.3; actual=0.000001772246; expected=0.
+OK: focused.PointedSection.My-1.originalMy.3; actual=-216582064.862368; expected=-216582063.993805
+OK: focused.PointedSection.My-1.centerN.3; actual=-0.01930266111; expected=0.
+OK: focused.PointedSection.My-1.centerMx.3; actual=0.000001772246; expected=0.
+OK: focused.PointedSection.My-1.centerMy.3; actual=-216582063.993805; expected=-216582063.993805
+OK: focused.PointedSection.My-1.physicalStatus.3
+FOCUSED_STATE|id=focused.PointedSection.My-1|type=CrackedState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:0000000000000000|My=F64:C1875D020AFE2CD5|eps0=F64:3EE757C3A231A013|kx=F64:BB27276393C74E03|ky=F64:BE7C931E88A82335
+OK: focused.PointedSection.My-1.snapshot.4
+OK: focused.PointedSection.My-1.originalN.4; actual=-0.000000000028; expected=0.
+OK: focused.PointedSection.My-1.originalMx.4; actual=-0.000000000648; expected=0.
+OK: focused.PointedSection.My-1.originalMy.4; actual=-48996417.374109; expected=-48996417.3741089
+OK: focused.PointedSection.My-1.centerN.4; actual=-0.000000000028; expected=0.
+OK: focused.PointedSection.My-1.centerMx.4; actual=-0.000000000648; expected=0.
+OK: focused.PointedSection.My-1.centerMy.4; actual=-48996417.374109; expected=-48996417.3741089
+OK: focused.PointedSection.My-1.physicalStatus.4
+FOCUSED_COMPARE|id=My-1|path=LambdaMy|meta1=4:4|meta2=4:4|meta3=4:4|meta1=4:4|meta4=2:17|meta5=4:4|meta1=4:4|number0=44.4220773052704|number1=-2.60751351015642E-03|number2=-.046173192353308|number3=-2176522640.24789|number4=4.42036531651093|number5=0|number6=216582063.993805|number7=0|number8=0|number9=0|number10=.043929543390604|number11=.043929543390604
+OK: focused.PointedSection.My-1.noInputOrInternalError.1
+OK: focused.PointedSection.My-1.noInputOrInternalError.2
+OK: focused.PointedSection.My-1.noInputOrInternalError.3
+OK: focused.PointedSection.My-1.noInputOrInternalError.1
+OK: focused.PointedSection.My-1.noInputOrInternalError.4
+OK: focused.PointedSection.My-1.noInputOrInternalError.5
+OK: focused.PointedSection.My-1.noInputOrInternalError.1
+OK: focused.PointedSection.My-1.output.rngStrengthSummaryAnchor
+OK: focused.PointedSection.My-1.output.rngCrackSummaryAnchor
+FOCUSED_RESULT|id=My-1|overall=OK|capacity=OK|cracks=OK
+OK: focused.PointedSection.mixedT-1_1.within10Seconds
+FOCUSED_TIME|shape=PointedSection|id=mixedT-1_1|elapsedSec=5.267578125|solverCalls=4
+OK: focused.PointedSection.mixedT-1_1.oneCombination
+OK: focused.PointedSection.mixedT-1_1.preparationReleased
+OK: focused.PointedSection.mixedT-1_1.mechanicalNoRepeatedMaterialPreparation
+OK: focused.PointedSection.mixedT-1_1.crackDomainPreparedOnce
+FOCUSED_PREPARATION|id=mixedT-1_1|mechanicalBuilds=2|crackDomainBuilds=0
+META: audit03.comments.mixedT-1_1.direct|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.mixedT-1_1.direct.russianReason
+OK: audit03.comments.mixedT-1_1.direct.readable
+OK: audit03.comments.mixedT-1_1.direct.noMachinePrefix
+META: audit03.comments.mixedT-1_1.capacity|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Поиск несущей способности через UltimateStrain сошелся.
+OK: audit03.comments.mixedT-1_1.capacity.russianReason
+OK: audit03.comments.mixedT-1_1.capacity.readable
+OK: audit03.comments.mixedT-1_1.capacity.noMachinePrefix
+META: audit03.comments.mixedT-1_1.formation|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Трещина не образована: пороговая точка трещинообразования находится за текущей нагрузкой.
+OK: audit03.comments.mixedT-1_1.formation.russianReason
+OK: audit03.comments.mixedT-1_1.formation.readable
+OK: audit03.comments.mixedT-1_1.formation.noMachinePrefix
+META: audit03.comments.mixedT-1_1.current|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.mixedT-1_1.current.russianReason
+OK: audit03.comments.mixedT-1_1.current.readable
+OK: audit03.comments.mixedT-1_1.current.noMachinePrefix
+META: audit03.comments.mixedT-1_1.width|status=rsNotApplicable|code=CRACK_NOT_FORMED|applies=False|calculated=False|comment=Трещина не образована: пороговая точка трещинообразования находится за текущей нагрузкой.
+OK: audit03.comments.mixedT-1_1.width.russianReason
+OK: audit03.comments.mixedT-1_1.width.readable
+OK: audit03.comments.mixedT-1_1.width.noMachinePrefix
+META: audit03.comments.mixedT-1_1.longitudinal|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Проверка продольных трещин проходит. Максимальное сжатие бетона 1.233 МПа; допускаемое Rb,mc2 = 16.700 МПа.
+OK: audit03.comments.mixedT-1_1.longitudinal.russianReason
+OK: audit03.comments.mixedT-1_1.longitudinal.readable
+OK: audit03.comments.mixedT-1_1.longitudinal.noMachinePrefix
+META: audit03.comments.mixedT-1_1.stability|status=rsNotRequested|code=NOT_REQUESTED|applies=False|calculated=False|comment=
+OK: audit03.comments.mixedT-1_1.formulaNoNumFail
+OK: audit03.comments.mixedT-1_1.strengthNoCrack
+OK: audit03.comments.mixedT-1_1.crackNoCapacity
+OK: audit03.comments.mixedT-1_1.overallComposition
+OK: audit03.comments.mixedT-1_1.batchOutput
+OK: audit03.comments.mixedT-1_1.strengthOutput
+OK: audit03.comments.mixedT-1_1.crackOutput
+OK: audit03.comments.mixedT-1_1.stabilityOutput
+OUTPUT: audit03.comments.mixedT-1_1|strength=|crack=|stability=|batch=
+OK: focused.PointedSection.mixedT-1_1.autoAllowedPath
+CASE: focused.PointedSection.mixedT-1_1|N=365932.712290139|Mx=-22144732.8299612|My=48996417.3741089|offsetX=10|offsetY=-7|path=Mxy|selection=Auto|lambda=20.07965306001|method=UltimateStrain|limit=ConcreteStrainLimit|status=OK
+OK: focused.PointedSection.mixedT-1_1.path
+OK: focused.PointedSection.mixedT-1_1.validInput
+OK: focused.PointedSection.mixedT-1_1.NU; actual=365932.715834875; expected=365932.712290139
+OK: focused.PointedSection.mixedT-1_1.MxU; actual=-444658552.733524; expected=-444658552.332231
+OK: focused.PointedSection.mixedT-1_1.MyU; actual=983831061.827514; expected=983831062.055548
+OK: focused.PointedSection.mixedT-1_1.stateMx; actual=-447220081.744368; expected=-447220081.318262
+OK: focused.PointedSection.mixedT-1_1.stateMy; actual=1003956286.23015; expected=1003956286.26323
+OK: focused.PointedSection.mixedT-1_1.physicalCriterion
+OK: focused.PointedSection.mixedT-1_1.finalPhysical
+CASE: focused.PointedSection.mixedT-1_1|requested=Auto|resolved=λ*Mxy|lambda=1.068758310628|Ncrc=365932.712290139|Mcrc=61913376.8378849|point=True|formed=False
+OK: focused.PointedSection.mixedT-1_1.validInput
+OK: focused.PointedSection.mixedT-1_1.autoPath
+OK: focused.PointedSection.mixedT-1_1.preConverged
+OK: focused.PointedSection.mixedT-1_1.prePhysical
+OK: focused.PointedSection.mixedT-1_1.preNotExtended
+FOCUSED_STATE|id=focused.PointedSection.mixedT-1_1|type=CapacityState|converged=True|physical=True|extension=False|status=OK|N=F64:411655B2D9629617|Mx=F64:C1BAA8097151799B|My=F64:41CDEB941F21B19A|eps0=F64:3F41578D0C684A50|kx=F64:BEFA5382AD66405D|ky=F64:3ED0244B65E4D3AE
+OK: focused.PointedSection.mixedT-1_1.snapshot.1
+OK: focused.PointedSection.mixedT-1_1.originalN.1; actual=365932.715834875; expected=365932.712290139
+OK: focused.PointedSection.mixedT-1_1.originalMx.1; actual=-447220081.744368; expected=-447220081.318262
+OK: focused.PointedSection.mixedT-1_1.originalMy.1; actual=1003956286.23015; expected=1003956286.26323
+OK: focused.PointedSection.mixedT-1_1.centerN.1; actual=365932.715834875; expected=365932.712290139
+OK: focused.PointedSection.mixedT-1_1.centerMx.1; actual=-447220081.744368; expected=-447220081.318262
+OK: focused.PointedSection.mixedT-1_1.centerMy.1; actual=987490388.985863; expected=987490389.178449
+OK: focused.PointedSection.mixedT-1_1.physicalStatus.1
+FOCUSED_STATE|id=focused.PointedSection.mixedT-1_1|type=StrengthState|converged=True|physical=True|extension=False|status=OK|N=F64:411655B2D9629617|Mx=F64:C1778FCD5D0E4DD7|My=F64:41907AD9A653C1C2|eps0=F64:3F16F60F956EF282|kx=F64:BEB0E96646CF4464|ky=F64:3E808A813B3EB91F
+OK: focused.PointedSection.mixedT-1_1.snapshot.2
+OK: focused.PointedSection.mixedT-1_1.originalN.2; actual=365932.712290139; expected=365932.712290139
+OK: focused.PointedSection.mixedT-1_1.originalMx.2; actual=-24706261.8159922; expected=-24706261.8159922
+OK: focused.PointedSection.mixedT-1_1.originalMy.2; actual=69121641.5817938; expected=69121641.5817938
+OK: focused.PointedSection.mixedT-1_1.centerN.2; actual=365932.712290139; expected=365932.712290139
+OK: focused.PointedSection.mixedT-1_1.centerMx.2; actual=-24706261.8159921; expected=-24706261.8159921
+OK: focused.PointedSection.mixedT-1_1.centerMy.2; actual=52655744.4970103; expected=52655744.4970103
+OK: focused.PointedSection.mixedT-1_1.physicalStatus.2
+FOCUSED_STATE|id=focused.PointedSection.mixedT-1_1|type=PreCrackState|converged=True|physical=True|extension=False|status=OK|N=F64:411655B2D9629617|Mx=F64:C179038A03C1482A|My=F64:41914878E1DE7976|eps0=F64:3F05AE55AD0CAB49|kx=F64:BEA5CA430C63EB50|ky=F64:3E78C70254156E10
+OK: focused.PointedSection.mixedT-1_1.snapshot.3
+OK: focused.PointedSection.mixedT-1_1.originalN.3; actual=365932.711753266; expected=365932.712290139
+OK: focused.PointedSection.mixedT-1_1.originalMx.3; actual=-26228896.2574804; expected=-26228896.234688
+OK: focused.PointedSection.mixedT-1_1.originalMy.3; actual=72490552.4431025; expected=72490552.4672602
+OK: focused.PointedSection.mixedT-1_1.centerN.3; actual=365932.711753266; expected=365932.712290139
+OK: focused.PointedSection.mixedT-1_1.centerMx.3; actual=-26228896.2574804; expected=-26228896.2346879
+OK: focused.PointedSection.mixedT-1_1.centerMy.3; actual=56024655.3824767; expected=56024655.3824767
+OK: focused.PointedSection.mixedT-1_1.physicalStatus.3
+FOCUSED_STATE|id=focused.PointedSection.mixedT-1_1|type=CrackedState|converged=True|physical=True|extension=False|status=OK|N=F64:411655B2D9629617|Mx=F64:C1778FCD5D0E4DD7|My=F64:41907AD9A653C1C2|eps0=F64:3F1659C38955ED79|kx=F64:BEB19AC6C335BD4F|ky=F64:3E814FD01444C86D
+OK: focused.PointedSection.mixedT-1_1.snapshot.4
+OK: focused.PointedSection.mixedT-1_1.originalN.4; actual=365932.712290139; expected=365932.712290139
+OK: focused.PointedSection.mixedT-1_1.originalMx.4; actual=-24706261.8159922; expected=-24706261.8159922
+OK: focused.PointedSection.mixedT-1_1.originalMy.4; actual=69121641.5817938; expected=69121641.5817938
+OK: focused.PointedSection.mixedT-1_1.centerN.4; actual=365932.712290139; expected=365932.712290139
+OK: focused.PointedSection.mixedT-1_1.centerMx.4; actual=-24706261.8159921; expected=-24706261.8159921
+OK: focused.PointedSection.mixedT-1_1.centerMy.4; actual=52655744.4970104; expected=52655744.4970103
+OK: focused.PointedSection.mixedT-1_1.physicalStatus.4
+FOCUSED_COMPARE|id=mixedT-1_1|path=LambdaMxy|meta1=4:4|meta2=4:4|meta3=4:4|meta1=4:4|meta4=2:17|meta5=4:4|meta1=4:4|number0=20.0796530600099|number1=365932.715834875|number2=-444658552.733524|number3=983831061.827514|number4=1.06875831062796|number5=0|number6=61913376.8378849|number7=0|number8=0|number9=0|number10=7.38293295593987E-02|number11=7.38293295593987E-02
+OK: focused.PointedSection.mixedT-1_1.noInputOrInternalError.1
+OK: focused.PointedSection.mixedT-1_1.noInputOrInternalError.2
+OK: focused.PointedSection.mixedT-1_1.noInputOrInternalError.3
+OK: focused.PointedSection.mixedT-1_1.noInputOrInternalError.1
+OK: focused.PointedSection.mixedT-1_1.noInputOrInternalError.4
+OK: focused.PointedSection.mixedT-1_1.noInputOrInternalError.5
+OK: focused.PointedSection.mixedT-1_1.noInputOrInternalError.1
+OK: focused.PointedSection.mixedT-1_1.output.rngStrengthSummaryAnchor
+OK: focused.PointedSection.mixedT-1_1.output.rngCrackSummaryAnchor
+FOCUSED_RESULT|id=mixedT-1_1|overall=OK|capacity=OK|cracks=OK
+OK: focused.PointedSection.axialSmall1.within10Seconds
+FOCUSED_TIME|shape=PointedSection|id=axialSmall1|elapsedSec=5.4375|solverCalls=2
+OK: focused.PointedSection.axialSmall1.oneCombination
+OK: focused.PointedSection.axialSmall1.preparationReleased
+OK: focused.PointedSection.axialSmall1.mechanicalNoRepeatedMaterialPreparation
+OK: focused.PointedSection.axialSmall1.crackDomainPreparedOnce
+FOCUSED_PREPARATION|id=axialSmall1|mechanicalBuilds=2|crackDomainBuilds=0
+META: audit03.comments.axialSmall1.direct|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.axialSmall1.direct.russianReason
+OK: audit03.comments.axialSmall1.direct.readable
+OK: audit03.comments.axialSmall1.direct.noMachinePrefix
+META: audit03.comments.axialSmall1.capacity|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Поиск несущей способности через UltimateStrain сошелся.
+OK: audit03.comments.axialSmall1.capacity.russianReason
+OK: audit03.comments.axialSmall1.capacity.readable
+OK: audit03.comments.axialSmall1.capacity.noMachinePrefix
+META: audit03.comments.axialSmall1.formation|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Трещина не образована: пороговая точка трещинообразования находится за текущей нагрузкой.
+OK: audit03.comments.axialSmall1.formation.russianReason
+OK: audit03.comments.axialSmall1.formation.readable
+OK: audit03.comments.axialSmall1.formation.noMachinePrefix
+META: audit03.comments.axialSmall1.current|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.axialSmall1.current.russianReason
+OK: audit03.comments.axialSmall1.current.readable
+OK: audit03.comments.axialSmall1.current.noMachinePrefix
+META: audit03.comments.axialSmall1.width|status=rsNotApplicable|code=CRACK_NOT_FORMED|applies=False|calculated=False|comment=Трещина не образована: пороговая точка трещинообразования находится за текущей нагрузкой.
+OK: audit03.comments.axialSmall1.width.russianReason
+OK: audit03.comments.axialSmall1.width.readable
+OK: audit03.comments.axialSmall1.width.noMachinePrefix
+META: audit03.comments.axialSmall1.longitudinal|status=rsNotApplicable|code=NOT_APPLICABLE|applies=False|calculated=False|comment=Сжатого бетона для проверки продольных трещин нет.
+OK: audit03.comments.axialSmall1.longitudinal.russianReason
+OK: audit03.comments.axialSmall1.longitudinal.readable
+OK: audit03.comments.axialSmall1.longitudinal.noMachinePrefix
+META: audit03.comments.axialSmall1.stability|status=rsNotRequested|code=NOT_REQUESTED|applies=False|calculated=False|comment=
+OK: audit03.comments.axialSmall1.formulaNoNumFail
+OK: audit03.comments.axialSmall1.strengthNoCrack
+OK: audit03.comments.axialSmall1.crackNoCapacity
+OK: audit03.comments.axialSmall1.overallComposition
+OK: audit03.comments.axialSmall1.batchOutput
+OK: audit03.comments.axialSmall1.strengthOutput
+OK: audit03.comments.axialSmall1.crackOutput
+OK: audit03.comments.axialSmall1.stabilityOutput
+OUTPUT: audit03.comments.axialSmall1|strength=|crack=|stability=|batch=
+CASE: focused.PointedSection.axialSmall1|N=365932.712290139|Mx=0|My=0|offsetX=10|offsetY=-7|path=N|selection=Auto|lambda=18.898454757487|method=UltimateStrain|limit=SteelStrainLimit|status=OK
+OK: focused.PointedSection.axialSmall1.path
+OK: focused.PointedSection.axialSmall1.validInput
+OK: focused.PointedSection.axialSmall1.NU; actual=6915562.80749951; expected=6915562.80749951
+OK: focused.PointedSection.axialSmall1.MxU; actual=-2.24216528211; expected=0.
+OK: focused.PointedSection.axialSmall1.MyU; actual=9.501020981814; expected=0.
+OK: focused.PointedSection.axialSmall1.stateMx; actual=-48408941.8946631; expected=-48408939.6524978
+OK: focused.PointedSection.axialSmall1.stateMy; actual=380335648.674225; expected=380335639.173204
+OK: focused.PointedSection.axialSmall1.physicalCriterion
+OK: focused.PointedSection.axialSmall1.finalPhysical
+CASE: focused.PointedSection.axialSmall1|requested=Auto|resolved=λ*N|lambda=2.067887605594|Ncrc=756707.720226238|Mcrc=9336018.35966458|point=True|formed=False
+OK: focused.PointedSection.axialSmall1.validInput
+OK: focused.PointedSection.axialSmall1.autoPath
+OK: focused.PointedSection.axialSmall1.preConverged
+OK: focused.PointedSection.axialSmall1.prePhysical
+OK: focused.PointedSection.axialSmall1.preNotExtended
+FOCUSED_STATE|id=focused.PointedSection.axialSmall1|type=CapacityState|converged=True|physical=True|extension=False|status=OK|N=F64:415A617AB3AE1272|Mx=F64:C187154B5D3850C2|My=F64:41B6AB76172C571D|eps0=F64:3F8A6126944443E2|kx=F64:BF20B60E45566070|ky=F64:3ECBE6803A862406
+OK: focused.PointedSection.axialSmall1.snapshot.1
+OK: focused.PointedSection.axialSmall1.originalN.1; actual=6915562.80749951; expected=6915562.80749951
+OK: focused.PointedSection.axialSmall1.originalMx.1; actual=-48408941.8946631; expected=-48408939.6524978
+OK: focused.PointedSection.axialSmall1.originalMy.1; actual=380335648.674225; expected=380335639.173204
+OK: focused.PointedSection.axialSmall1.centerN.1; actual=6915562.80749951; expected=6915562.80749951
+OK: focused.PointedSection.axialSmall1.centerMx.1; actual=-48408941.8946619; expected=-48408939.6524966
+OK: focused.PointedSection.axialSmall1.centerMy.1; actual=69155637.5760161; expected=69155628.0749952
+OK: focused.PointedSection.axialSmall1.physicalStatus.1
+FOCUSED_STATE|id=focused.PointedSection.axialSmall1|type=StrengthState|converged=True|physical=True|extension=False|status=OK|N=F64:411655B2D9629617|Mx=F64:C1438AFC7E3643DA|My=F64:417331628352AD5F|eps0=F64:3F16D2271CFC953E|kx=F64:BE7F14B0DFF79962|ky=F64:3E457B9886132D84
+OK: focused.PointedSection.axialSmall1.snapshot.2
+OK: focused.PointedSection.axialSmall1.originalN.2; actual=365932.71229014; expected=365932.712290139
+OK: focused.PointedSection.axialSmall1.originalMx.2; actual=-2561528.98603104; expected=-2561528.98603104
+OK: focused.PointedSection.axialSmall1.originalMy.2; actual=20125224.2076849; expected=20125224.2076849
+OK: focused.PointedSection.axialSmall1.centerN.2; actual=365932.71229014; expected=365932.712290139
+OK: focused.PointedSection.axialSmall1.centerMx.2; actual=-2561528.98603098; expected=-2561528.98603098
+OK: focused.PointedSection.axialSmall1.centerMy.2; actual=3659327.12290139; expected=3659327.1229014
+OK: focused.PointedSection.axialSmall1.physicalStatus.2
+FOCUSED_STATE|id=focused.PointedSection.axialSmall1|type=PreCrackState|converged=True|physical=True|extension=False|status=OK|N=F64:412717C770C17E50|Mx=F64:C15434CE82A94F11|My=F64:4183D829ED974BF6|eps0=F64:3F18D5983C2BA129|kx=F64:BE885C376797E16B|ky=F64:3E51B5FAE398974B
+OK: focused.PointedSection.axialSmall1.snapshot.3
+OK: focused.PointedSection.axialSmall1.originalN.3; actual=756707.720226238; expected=756707.720226238
+OK: focused.PointedSection.axialSmall1.originalMx.3; actual=-5296954.0415839; expected=-5296954.04158379
+OK: focused.PointedSection.axialSmall1.originalMy.3; actual=41616701.6988755; expected=41616701.6988754
+OK: focused.PointedSection.axialSmall1.centerN.3; actual=756707.720226238; expected=756707.720226238
+OK: focused.PointedSection.axialSmall1.centerMx.3; actual=-5296954.04158377; expected=-5296954.04158366
+OK: focused.PointedSection.axialSmall1.centerMy.3; actual=7567077.20226249; expected=7567077.20226238
+OK: focused.PointedSection.axialSmall1.physicalStatus.3
+FOCUSED_STATE|id=focused.PointedSection.axialSmall1|type=CrackedState|converged=True|physical=True|extension=False|status=OK|N=F64:411655B2D9629617|Mx=F64:C1438AFC7E3643DA|My=F64:417331628352AD5F|eps0=F64:3F16D2271CFC953E|kx=F64:BE7F14B0DFF79963|ky=F64:3E457B9886132D85
+OK: focused.PointedSection.axialSmall1.snapshot.4
+OK: focused.PointedSection.axialSmall1.originalN.4; actual=365932.71229014; expected=365932.712290139
+OK: focused.PointedSection.axialSmall1.originalMx.4; actual=-2561528.98603104; expected=-2561528.98603104
+OK: focused.PointedSection.axialSmall1.originalMy.4; actual=20125224.2076849; expected=20125224.2076849
+OK: focused.PointedSection.axialSmall1.centerN.4; actual=365932.71229014; expected=365932.712290139
+OK: focused.PointedSection.axialSmall1.centerMx.4; actual=-2561528.98603098; expected=-2561528.98603098
+OK: focused.PointedSection.axialSmall1.centerMy.4; actual=3659327.12290139; expected=3659327.1229014
+OK: focused.PointedSection.axialSmall1.physicalStatus.4
+FOCUSED_COMPARE|id=axialSmall1|path=LambdaN|meta1=4:4|meta2=4:4|meta3=4:4|meta1=4:4|meta4=2:17|meta5=2:2|meta1=4:4|number0=18.8984547574865|number1=6915562.80749951|number2=-2.24216528211036|number3=9.50102098181378|number4=2.06788760559417|number5=0|number6=9336018.35966458|number7=0|number8=0|number9=0|number10=0|number11=5.29143791295348E-02
+OK: focused.PointedSection.axialSmall1.noInputOrInternalError.1
+OK: focused.PointedSection.axialSmall1.noInputOrInternalError.2
+OK: focused.PointedSection.axialSmall1.noInputOrInternalError.3
+OK: focused.PointedSection.axialSmall1.noInputOrInternalError.1
+OK: focused.PointedSection.axialSmall1.noInputOrInternalError.4
+OK: focused.PointedSection.axialSmall1.noInputOrInternalError.5
+OK: focused.PointedSection.axialSmall1.noInputOrInternalError.1
+OK: focused.PointedSection.axialSmall1.output.rngStrengthSummaryAnchor
+OK: focused.PointedSection.axialSmall1.output.rngCrackSummaryAnchor
+FOCUSED_RESULT|id=axialSmall1|overall=OK|capacity=OK|cracks=OK
+OK: focused.PointedSection.Mx1.within10Seconds
+FOCUSED_TIME|shape=PointedSection|id=Mx1|elapsedSec=5.57421875|solverCalls=2
+OK: focused.PointedSection.Mx1.oneCombination
+OK: focused.PointedSection.Mx1.preparationReleased
+OK: focused.PointedSection.Mx1.mechanicalNoRepeatedMaterialPreparation
+OK: focused.PointedSection.Mx1.crackDomainPreparedOnce
+FOCUSED_PREPARATION|id=Mx1|mechanicalBuilds=2|crackDomainBuilds=0
+META: audit03.comments.Mx1.direct|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.Mx1.direct.russianReason
+OK: audit03.comments.Mx1.direct.readable
+OK: audit03.comments.Mx1.direct.noMachinePrefix
+META: audit03.comments.Mx1.capacity|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Поиск несущей способности через UltimateStrain сошелся.
+OK: audit03.comments.Mx1.capacity.russianReason
+OK: audit03.comments.Mx1.capacity.readable
+OK: audit03.comments.Mx1.capacity.noMachinePrefix
+META: audit03.comments.Mx1.formation|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Трещина не образована: пороговая точка трещинообразования находится за текущей нагрузкой.
+OK: audit03.comments.Mx1.formation.russianReason
+OK: audit03.comments.Mx1.formation.readable
+OK: audit03.comments.Mx1.formation.noMachinePrefix
+META: audit03.comments.Mx1.current|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.Mx1.current.russianReason
+OK: audit03.comments.Mx1.current.readable
+OK: audit03.comments.Mx1.current.noMachinePrefix
+META: audit03.comments.Mx1.width|status=rsNotApplicable|code=CRACK_NOT_FORMED|applies=False|calculated=False|comment=Трещина не образована: пороговая точка трещинообразования находится за текущей нагрузкой.
+OK: audit03.comments.Mx1.width.russianReason
+OK: audit03.comments.Mx1.width.readable
+OK: audit03.comments.Mx1.width.noMachinePrefix
+META: audit03.comments.Mx1.longitudinal|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Проверка продольных трещин проходит. Максимальное сжатие бетона 0.764 МПа; допускаемое Rb,mc2 = 16.700 МПа.
+OK: audit03.comments.Mx1.longitudinal.russianReason
+OK: audit03.comments.Mx1.longitudinal.readable
+OK: audit03.comments.Mx1.longitudinal.noMachinePrefix
+META: audit03.comments.Mx1.stability|status=rsNotRequested|code=NOT_REQUESTED|applies=False|calculated=False|comment=
+OK: audit03.comments.Mx1.formulaNoNumFail
+OK: audit03.comments.Mx1.strengthNoCrack
+OK: audit03.comments.Mx1.crackNoCapacity
+OK: audit03.comments.Mx1.overallComposition
+OK: audit03.comments.Mx1.batchOutput
+OK: audit03.comments.Mx1.strengthOutput
+OK: audit03.comments.Mx1.crackOutput
+OK: audit03.comments.Mx1.stabilityOutput
+OUTPUT: audit03.comments.Mx1|strength=|crack=|stability=|batch=
+CASE: focused.PointedSection.Mx1|N=0|Mx=13286839.6979767|My=0|offsetX=10|offsetY=-7|path=Mx|selection=Auto|lambda=41.738227367688|method=UltimateStrain|limit=ConcreteStrainLimit|status=OK
+OK: focused.PointedSection.Mx1.path
+OK: focused.PointedSection.Mx1.validInput
+OK: focused.PointedSection.Mx1.NU; actual=-0.203653149423; expected=0.
+OK: focused.PointedSection.Mx1.MxU; actual=554569134.886604; expected=554569136.312176
+OK: focused.PointedSection.Mx1.MyU; actual=-67.714973777904; expected=0.
+OK: focused.PointedSection.Mx1.stateMx; actual=554569136.312176; expected=554569136.312176
+OK: focused.PointedSection.Mx1.stateMy; actual=-78.915298742274; expected=0.
+OK: focused.PointedSection.Mx1.physicalCriterion
+OK: focused.PointedSection.Mx1.finalPhysical
+CASE: focused.PointedSection.Mx1|requested=Auto|resolved=λ*Mx|lambda=4.101305247183|Ncrc=0.|Mcrc=54493385.3717918|point=True|formed=False
+OK: focused.PointedSection.Mx1.validInput
+OK: focused.PointedSection.Mx1.autoPath
+OK: focused.PointedSection.Mx1.preConverged
+OK: focused.PointedSection.Mx1.prePhysical
+OK: focused.PointedSection.Mx1.preNotExtended
+FOCUSED_STATE|id=focused.PointedSection.Mx1|type=CapacityState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:41C08706D827F564|My=F64:0000000000000000|eps0=F64:3F558BF36291D690|kx=F64:3F05C8A1F5A19361|ky=F64:BE9A121D0353CCC2
+OK: focused.PointedSection.Mx1.snapshot.1
+OK: focused.PointedSection.Mx1.originalN.1; actual=-0.203653149423; expected=0.
+OK: focused.PointedSection.Mx1.originalMx.1; actual=554569136.312176; expected=554569136.312176
+OK: focused.PointedSection.Mx1.originalMy.1; actual=-78.915298742274; expected=0.
+OK: focused.PointedSection.Mx1.centerN.1; actual=-0.203653149423; expected=0.
+OK: focused.PointedSection.Mx1.centerMx.1; actual=554569136.312176; expected=554569136.312176
+OK: focused.PointedSection.Mx1.centerMy.1; actual=-69.751505272136; expected=0.
+OK: focused.PointedSection.Mx1.physicalStatus.1
+FOCUSED_STATE|id=focused.PointedSection.Mx1|type=StrengthState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:416957B6F655D33B|My=F64:0000000000000000|eps0=F64:3EE7AFABFEDB4361|kx=F64:3E9B43ACB93CCBD6|ky=F64:BE0475A2AB82F5CD
+OK: focused.PointedSection.Mx1.snapshot.2
+OK: focused.PointedSection.Mx1.originalN.2; actual=-0.000000000131; expected=0.
+OK: focused.PointedSection.Mx1.originalMx.2; actual=13286839.6979767; expected=13286839.6979767
+OK: focused.PointedSection.Mx1.originalMy.2; actual=-0.000000006958; expected=0.
+OK: focused.PointedSection.Mx1.centerN.2; actual=-0.000000000131; expected=0.
+OK: focused.PointedSection.Mx1.centerMx.2; actual=13286839.6979767; expected=13286839.6979767
+OK: focused.PointedSection.Mx1.centerMy.2; actual=-0.000000001085; expected=0.
+OK: focused.PointedSection.Mx1.physicalStatus.2
+FOCUSED_STATE|id=focused.PointedSection.Mx1|type=PreCrackState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:4189FC064AF96E00|My=F64:0000000000000000|eps0=F64:3EE8DD2ABA4C3961|kx=F64:3EB48B056AFCB88C|ky=F64:BE176D88F65216D1
+OK: focused.PointedSection.Mx1.snapshot.3
+OK: focused.PointedSection.Mx1.originalN.3; actual=0.000020934913; expected=0.
+OK: focused.PointedSection.Mx1.originalMx.3; actual=54493385.3717918; expected=54493385.3717918
+OK: focused.PointedSection.Mx1.originalMy.3; actual=-0.006018723719; expected=0.
+OK: focused.PointedSection.Mx1.centerN.3; actual=0.000020934913; expected=0.
+OK: focused.PointedSection.Mx1.centerMx.3; actual=54493385.3717918; expected=54493385.3717918
+OK: focused.PointedSection.Mx1.centerMy.3; actual=-0.006960733294; expected=0.
+OK: focused.PointedSection.Mx1.physicalStatus.3
+FOCUSED_STATE|id=focused.PointedSection.Mx1|type=CrackedState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:416957B6F655D33B|My=F64:0000000000000000|eps0=F64:3EE0AFF883DB4ACF|kx=F64:3E9F787D4C7A11E2|ky=F64:BDFEBB0B45D861F3
+OK: focused.PointedSection.Mx1.snapshot.4
+OK: focused.PointedSection.Mx1.originalN.4; actual=0.000000000094; expected=0.
+OK: focused.PointedSection.Mx1.originalMx.4; actual=13286839.6979767; expected=13286839.6979767
+OK: focused.PointedSection.Mx1.originalMy.4; actual=0.000000003593; expected=0.
+OK: focused.PointedSection.Mx1.centerN.4; actual=0.000000000094; expected=0.
+OK: focused.PointedSection.Mx1.centerMx.4; actual=13286839.6979767; expected=13286839.6979767
+OK: focused.PointedSection.Mx1.centerMy.4; actual=-0.000000000622; expected=0.
+OK: focused.PointedSection.Mx1.physicalStatus.4
+FOCUSED_COMPARE|id=Mx1|path=LambdaMx|meta1=4:4|meta2=4:4|meta3=4:4|meta1=4:4|meta4=2:17|meta5=4:4|meta1=4:4|number0=41.7382273676881|number1=-.203653149423189|number2=554569134.886604|number3=-67.7149737779037|number4=4.10130524718305|number5=0|number6=54493385.3717918|number7=0|number8=0|number9=0|number10=4.57694448974672E-02|number11=4.57694448974672E-02
+OK: focused.PointedSection.Mx1.noInputOrInternalError.1
+OK: focused.PointedSection.Mx1.noInputOrInternalError.2
+OK: focused.PointedSection.Mx1.noInputOrInternalError.3
+OK: focused.PointedSection.Mx1.noInputOrInternalError.1
+OK: focused.PointedSection.Mx1.noInputOrInternalError.4
+OK: focused.PointedSection.Mx1.noInputOrInternalError.5
+OK: focused.PointedSection.Mx1.noInputOrInternalError.1
+OK: focused.PointedSection.Mx1.output.rngStrengthSummaryAnchor
+OK: focused.PointedSection.Mx1.output.rngCrackSummaryAnchor
+FOCUSED_RESULT|id=Mx1|overall=OK|capacity=OK|cracks=OK
+OK: focused.PointedSection.My1.within10Seconds
+FOCUSED_TIME|shape=PointedSection|id=My1|elapsedSec=5.3154296875|solverCalls=2
+OK: focused.PointedSection.My1.oneCombination
+OK: focused.PointedSection.My1.preparationReleased
+OK: focused.PointedSection.My1.mechanicalNoRepeatedMaterialPreparation
+OK: focused.PointedSection.My1.crackDomainPreparedOnce
+FOCUSED_PREPARATION|id=My1|mechanicalBuilds=2|crackDomainBuilds=0
+META: audit03.comments.My1.direct|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.My1.direct.russianReason
+OK: audit03.comments.My1.direct.readable
+OK: audit03.comments.My1.direct.noMachinePrefix
+META: audit03.comments.My1.capacity|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Поиск несущей способности через UltimateStrain сошелся.
+OK: audit03.comments.My1.capacity.russianReason
+OK: audit03.comments.My1.capacity.readable
+OK: audit03.comments.My1.capacity.noMachinePrefix
+META: audit03.comments.My1.formation|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Трещина не образована: пороговая точка трещинообразования находится за текущей нагрузкой.
+OK: audit03.comments.My1.formation.russianReason
+OK: audit03.comments.My1.formation.readable
+OK: audit03.comments.My1.formation.noMachinePrefix
+META: audit03.comments.My1.current|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.My1.current.russianReason
+OK: audit03.comments.My1.current.readable
+OK: audit03.comments.My1.current.noMachinePrefix
+META: audit03.comments.My1.width|status=rsNotApplicable|code=CRACK_NOT_FORMED|applies=False|calculated=False|comment=Трещина не образована: пороговая точка трещинообразования находится за текущей нагрузкой.
+OK: audit03.comments.My1.width.russianReason
+OK: audit03.comments.My1.width.readable
+OK: audit03.comments.My1.width.noMachinePrefix
+META: audit03.comments.My1.longitudinal|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Проверка продольных трещин проходит. Максимальное сжатие бетона 0.676 МПа; допускаемое Rb,mc2 = 16.700 МПа.
+OK: audit03.comments.My1.longitudinal.russianReason
+OK: audit03.comments.My1.longitudinal.readable
+OK: audit03.comments.My1.longitudinal.noMachinePrefix
+META: audit03.comments.My1.stability|status=rsNotRequested|code=NOT_REQUESTED|applies=False|calculated=False|comment=
+OK: audit03.comments.My1.formulaNoNumFail
+OK: audit03.comments.My1.strengthNoCrack
+OK: audit03.comments.My1.crackNoCapacity
+OK: audit03.comments.My1.overallComposition
+OK: audit03.comments.My1.batchOutput
+OK: audit03.comments.My1.strengthOutput
+OK: audit03.comments.My1.crackOutput
+OK: audit03.comments.My1.stabilityOutput
+OUTPUT: audit03.comments.My1|strength=|crack=|stability=|batch=
+CASE: focused.PointedSection.My1|N=0|Mx=0|My=48996417.3741089|offsetX=10|offsetY=-7|path=My|selection=Auto|lambda=44.690568253199|method=UltimateStrain|limit=ConcreteStrainLimit|status=OK
+OK: focused.PointedSection.My1.path
+OK: focused.PointedSection.My1.validInput
+OK: focused.PointedSection.My1.NU; actual=-0.002528898709; expected=0.
+OK: focused.PointedSection.My1.MxU; actual=-0.017697544842; expected=0.
+OK: focused.PointedSection.My1.MyU; actual=2189677734.84513; expected=2189677734.81984
+OK: focused.PointedSection.My1.stateMx; actual=0.000004746121; expected=0.
+OK: focused.PointedSection.My1.stateMy; actual=2189677734.70604; expected=2189677734.81984
+OK: focused.PointedSection.My1.physicalCriterion
+OK: focused.PointedSection.My1.finalPhysical
+CASE: focused.PointedSection.My1|requested=Auto|resolved=λ*My|lambda=4.173285313467|Ncrc=0.|Mcrc=204476029.039886|point=True|formed=False
+OK: focused.PointedSection.My1.validInput
+OK: focused.PointedSection.My1.autoPath
+OK: focused.PointedSection.My1.preConverged
+OK: focused.PointedSection.My1.prePhysical
+OK: focused.PointedSection.My1.preNotExtended
+FOCUSED_STATE|id=focused.PointedSection.My1|type=CapacityState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:0000000000000000|My=F64:41E0507A94DA3C1B|eps0=F64:3F4185DF8F59BE4F|kx=F64:3C1ECA8C84900000|ky=F64:3EE5D60C9B3EA941
+OK: focused.PointedSection.My1.snapshot.1
+OK: focused.PointedSection.My1.originalN.1; actual=-0.002528898709; expected=0.
+OK: focused.PointedSection.My1.originalMx.1; actual=0.000004746121; expected=0.
+OK: focused.PointedSection.My1.originalMy.1; actual=2189677734.70604; expected=2189677734.81984
+OK: focused.PointedSection.My1.centerN.1; actual=-0.002528898709; expected=0.
+OK: focused.PointedSection.My1.centerMx.1; actual=0.000004746121; expected=0.
+OK: focused.PointedSection.My1.centerMy.1; actual=2189677734.81984; expected=2189677734.81984
+OK: focused.PointedSection.My1.physicalStatus.1
+FOCUSED_STATE|id=focused.PointedSection.My1|type=StrengthState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:0000000000000000|My=F64:41875D020AFE2CD5|eps0=F64:3ED527573A20FA58|kx=F64:BB22531998CF0C99|ky=F64:3E79BB845CAACBCF
+OK: focused.PointedSection.My1.snapshot.2
+OK: focused.PointedSection.My1.originalN.2; actual=0.000000000055; expected=0.
+OK: focused.PointedSection.My1.originalMx.2; actual=0.000000000015; expected=0.
+OK: focused.PointedSection.My1.originalMy.2; actual=48996417.3741089; expected=48996417.3741089
+OK: focused.PointedSection.My1.centerN.2; actual=0.000000000055; expected=0.
+OK: focused.PointedSection.My1.centerMx.2; actual=0.000000000015; expected=0.
+OK: focused.PointedSection.My1.centerMy.2; actual=48996417.3741089; expected=48996417.3741089
+OK: focused.PointedSection.My1.physicalStatus.2
+FOCUSED_STATE|id=focused.PointedSection.My1|type=PreCrackState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:0000000000000000|My=F64:41A8601CFA146BFB|eps0=F64:BED42F9D2834C2E5|kx=F64:3BC75FB3BB5ACD00|ky=F64:3E945F671AC30788
+OK: focused.PointedSection.My1.snapshot.3
+OK: focused.PointedSection.My1.originalN.3; actual=-0.000000014461; expected=0.
+OK: focused.PointedSection.My1.originalMx.3; actual=0.000000441808; expected=0.
+OK: focused.PointedSection.My1.originalMy.3; actual=204476029.039886; expected=204476029.039886
+OK: focused.PointedSection.My1.centerN.3; actual=-0.000000014461; expected=0.
+OK: focused.PointedSection.My1.centerMx.3; actual=0.000000441808; expected=0.
+OK: focused.PointedSection.My1.centerMy.3; actual=204476029.039886; expected=204476029.039886
+OK: focused.PointedSection.My1.physicalStatus.3
+FOCUSED_STATE|id=focused.PointedSection.My1|type=CrackedState|converged=True|physical=True|extension=False|status=OK|N=F64:0000000000000000|Mx=F64:0000000000000000|My=F64:41875D020AFE2CD5|eps0=F64:3EBB4392A89257B7|kx=F64:BB4194FD466063E5|ky=F64:3E7CA87629D4F4E5
+OK: focused.PointedSection.My1.snapshot.4
+OK: focused.PointedSection.My1.originalN.4; actual=0.000000000009; expected=0.
+OK: focused.PointedSection.My1.originalMx.4; actual=-0.000000000466; expected=0.
+OK: focused.PointedSection.My1.originalMy.4; actual=48996417.3741089; expected=48996417.3741089
+OK: focused.PointedSection.My1.centerN.4; actual=0.000000000009; expected=0.
+OK: focused.PointedSection.My1.centerMx.4; actual=-0.000000000466; expected=0.
+OK: focused.PointedSection.My1.centerMy.4; actual=48996417.3741089; expected=48996417.3741089
+OK: focused.PointedSection.My1.physicalStatus.4
+FOCUSED_COMPARE|id=My1|path=LambdaMy|meta1=4:4|meta2=4:4|meta3=4:4|meta1=4:4|meta4=2:17|meta5=4:4|meta1=4:4|number0=44.6905682531989|number1=-2.52889870898798E-03|number2=-1.76975448421217E-02|number3=2189677734.84513|number4=4.17328531346737|number5=0|number6=204476029.039886|number7=0|number8=0|number9=0|number10=4.04582427264311E-02|number11=4.04582427264311E-02
+OK: focused.PointedSection.My1.noInputOrInternalError.1
+OK: focused.PointedSection.My1.noInputOrInternalError.2
+OK: focused.PointedSection.My1.noInputOrInternalError.3
+OK: focused.PointedSection.My1.noInputOrInternalError.1
+OK: focused.PointedSection.My1.noInputOrInternalError.4
+OK: focused.PointedSection.My1.noInputOrInternalError.5
+OK: focused.PointedSection.My1.noInputOrInternalError.1
+OK: focused.PointedSection.My1.output.rngStrengthSummaryAnchor
+OK: focused.PointedSection.My1.output.rngCrackSummaryAnchor
+FOCUSED_RESULT|id=My1|overall=OK|capacity=OK|cracks=OK
+OK: focused.PointedSection.mixedC1_-1.within10Seconds
+FOCUSED_TIME|shape=PointedSection|id=mixedC1_-1|elapsedSec=6.4296875|solverCalls=4
+OK: focused.PointedSection.mixedC1_-1.oneCombination
+OK: focused.PointedSection.mixedC1_-1.preparationReleased
+OK: focused.PointedSection.mixedC1_-1.mechanicalNoRepeatedMaterialPreparation
+OK: focused.PointedSection.mixedC1_-1.crackDomainPreparedOnce
+FOCUSED_PREPARATION|id=mixedC1_-1|mechanicalBuilds=2|crackDomainBuilds=0
+META: audit03.comments.mixedC1_-1.direct|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.mixedC1_-1.direct.russianReason
+OK: audit03.comments.mixedC1_-1.direct.readable
+OK: audit03.comments.mixedC1_-1.direct.noMachinePrefix
+META: audit03.comments.mixedC1_-1.capacity|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Поиск несущей способности через UltimateStrain сошелся.
+OK: audit03.comments.mixedC1_-1.capacity.russianReason
+OK: audit03.comments.mixedC1_-1.capacity.readable
+OK: audit03.comments.mixedC1_-1.capacity.noMachinePrefix
+META: audit03.comments.mixedC1_-1.formation|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Трещина не образована: пороговая точка трещинообразования находится за текущей нагрузкой.
+OK: audit03.comments.mixedC1_-1.formation.russianReason
+OK: audit03.comments.mixedC1_-1.formation.readable
+OK: audit03.comments.mixedC1_-1.formation.noMachinePrefix
+META: audit03.comments.mixedC1_-1.current|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Равновесие найдено методом Newton со ступенчатым приложением нагрузки.
+OK: audit03.comments.mixedC1_-1.current.russianReason
+OK: audit03.comments.mixedC1_-1.current.readable
+OK: audit03.comments.mixedC1_-1.current.noMachinePrefix
+META: audit03.comments.mixedC1_-1.width|status=rsNotApplicable|code=CRACK_NOT_FORMED|applies=False|calculated=False|comment=Трещина не образована: пороговая точка трещинообразования находится за текущей нагрузкой.
+OK: audit03.comments.mixedC1_-1.width.russianReason
+OK: audit03.comments.mixedC1_-1.width.readable
+OK: audit03.comments.mixedC1_-1.width.noMachinePrefix
+META: audit03.comments.mixedC1_-1.longitudinal|status=rsSuccess|code=CHECK_PASSED|applies=True|calculated=True|comment=Проверка продольных трещин проходит. Максимальное сжатие бетона 3.106 МПа; допускаемое Rb,mc2 = 16.700 МПа.
+OK: audit03.comments.mixedC1_-1.longitudinal.russianReason
+OK: audit03.comments.mixedC1_-1.longitudinal.readable
+OK: audit03.comments.mixedC1_-1.longitudinal.noMachinePrefix
+META: audit03.comments.mixedC1_-1.stability|status=rsNotRequested|code=NOT_REQUESTED|applies=False|calculated=False|comment=
+OK: audit03.comments.mixedC1_-1.formulaNoNumFail
+OK: audit03.comments.mixedC1_-1.strengthNoCrack
+OK: audit03.comments.mixedC1_-1.crackNoCapacity
+OK: audit03.comments.mixedC1_-1.overallComposition
+OK: audit03.comments.mixedC1_-1.batchOutput
+OK: audit03.comments.mixedC1_-1.strengthOutput
+OK: audit03.comments.mixedC1_-1.crackOutput
+OK: audit03.comments.mixedC1_-1.stabilityOutput
+OUTPUT: audit03.comments.mixedC1_-1|strength=|crack=|stability=|batch=
+OK: focused.PointedSection.mixedC1_-1.autoAllowedPath
+CASE: focused.PointedSection.mixedC1_-1|N=-531473.587919068|Mx=22144732.8299612|My=-48996417.3741089|offsetX=10|offsetY=-7|path=Mxy|selection=Auto|lambda=20.374421712807|method=UltimateStrain|limit=ConcreteStrainLimit|status=OK
+OK: focused.PointedSection.mixedC1_-1.path
+OK: focused.PointedSection.mixedC1_-1.validInput
+OK: focused.PointedSection.mixedC1_-1.NU; actual=-531473.593006367; expected=-531473.587919068
+OK: focused.PointedSection.mixedC1_-1.MxU; actual=451186172.543588; expected=451186125.395067
+OK: focused.PointedSection.mixedC1_-1.MyU; actual=-998273648.620277; expected=-998273669.996791
+OK: focused.PointedSection.mixedC1_-1.stateMx; actual=454906487.694633; expected=454906440.5105
+OK: focused.PointedSection.mixedC1_-1.stateMy; actual=-1027503134.9725; expected=-1027503156.06923
+OK: focused.PointedSection.mixedC1_-1.physicalCriterion
+OK: focused.PointedSection.mixedC1_-1.finalPhysical
+CASE: focused.PointedSection.mixedC1_-1|requested=Auto|resolved=λ*Mxy|lambda=2.47084152249|Ncrc=-531473.587919068|Mcrc=139310610.421557|point=True|formed=False
+OK: focused.PointedSection.mixedC1_-1.validInput
+OK: focused.PointedSection.mixedC1_-1.autoPath
+OK: focused.PointedSection.mixedC1_-1.preConverged
+OK: focused.PointedSection.mixedC1_-1.prePhysical
+OK: focused.PointedSection.mixedC1_-1.preNotExtended
+FOCUSED_STATE|id=focused.PointedSection.mixedC1_-1|type=CapacityState|converged=True|physical=True|extension=False|status=OK|N=F64:C12038232D03BA63|Mx=F64:41BB1D524882B026|My=F64:C1CE9F3A1A08DC78|eps0=F64:3F4135D8B58DE33A|kx=F64:3EF8AFDF43C16100|ky=F64:BECDF0D23B99CFDC
+OK: focused.PointedSection.mixedC1_-1.snapshot.1
+OK: focused.PointedSection.mixedC1_-1.originalN.1; actual=-531473.593006367; expected=-531473.587919068
+OK: focused.PointedSection.mixedC1_-1.originalMx.1; actual=454906487.694633; expected=454906440.5105
+OK: focused.PointedSection.mixedC1_-1.originalMy.1; actual=-1027503134.9725; expected=-1027503156.06923
+OK: focused.PointedSection.mixedC1_-1.centerN.1; actual=-531473.593006367; expected=-531473.587919068
+OK: focused.PointedSection.mixedC1_-1.centerMx.1; actual=454906487.694633; expected=454906440.5105
+OK: focused.PointedSection.mixedC1_-1.centerMy.1; actual=-1003588384.55034; expected=-1003588405.87598
+OK: focused.PointedSection.mixedC1_-1.physicalStatus.1
+FOCUSED_STATE|id=focused.PointedSection.mixedC1_-1|type=StrengthState|converged=True|physical=True|extension=False|status=OK|N=F64:C12038232D03BA63|Mx=F64:4178AAB57F20563A|My=F64:C192A687BDC94382|eps0=F64:BF075EB0C0745F67|kx=F64:3EA0E41033A8D039|ky=F64:BE73FF1523A1568E
+OK: focused.PointedSection.mixedC1_-1.snapshot.2
+OK: focused.PointedSection.mixedC1_-1.originalN.2; actual=-531473.587919068; expected=-531473.587919068
+OK: focused.PointedSection.mixedC1_-1.originalMx.2; actual=25865047.9453947; expected=25865047.9453947
+OK: focused.PointedSection.mixedC1_-1.originalMy.2; actual=-78225903.4465466; expected=-78225903.4465466
+OK: focused.PointedSection.mixedC1_-1.centerN.2; actual=-531473.587919068; expected=-531473.587919068
+OK: focused.PointedSection.mixedC1_-1.centerMx.2; actual=25865047.9453947; expected=25865047.9453946
+OK: focused.PointedSection.mixedC1_-1.centerMy.2; actual=-54311153.2532996; expected=-54311153.2532996
+OK: focused.PointedSection.mixedC1_-1.physicalStatus.2
+FOCUSED_STATE|id=focused.PointedSection.mixedC1_-1|type=PreCrackState|converged=True|physical=True|extension=False|status=OK|N=F64:C12038232D03BA63|Mx=F64:418BDD5AC3F8183E|My=F64:C1A1EA8B3925B10A|eps0=F64:BF0341CAFF58078F|kx=F64:3EB3966B5148611B|ky=F64:BE87C3F0E0DA6CFA
+OK: focused.PointedSection.mixedC1_-1.snapshot.3
+OK: focused.PointedSection.mixedC1_-1.originalN.3; actual=-531473.588273782; expected=-531473.587919068
+OK: focused.PointedSection.mixedC1_-1.originalMx.3; actual=58436440.5186272; expected=58436440.49614
+OK: focused.PointedSection.mixedC1_-1.originalMy.3; actual=-150291868.589577; expected=-150291868.573616
+OK: focused.PointedSection.mixedC1_-1.centerN.3; actual=-531473.588273782; expected=-531473.587919068
+OK: focused.PointedSection.mixedC1_-1.centerMx.3; actual=58436440.5186271; expected=58436440.4961399
+OK: focused.PointedSection.mixedC1_-1.centerMy.3; actual=-126377118.380369; expected=-126377118.380369
+OK: focused.PointedSection.mixedC1_-1.physicalStatus.3
+FOCUSED_STATE|id=focused.PointedSection.mixedC1_-1|type=CrackedState|converged=True|physical=True|extension=False|status=OK|N=F64:C12038232D03BA63|Mx=F64:4178AAB57F20563A|My=F64:C192A687BDC94382|eps0=F64:BF114C43BA31CA22|kx=F64:3EA79768356E2C68|ky=F64:BE7A345784762EA2
+OK: focused.PointedSection.mixedC1_-1.snapshot.4
+OK: focused.PointedSection.mixedC1_-1.originalN.4; actual=-531473.587919068; expected=-531473.587919068
+OK: focused.PointedSection.mixedC1_-1.originalMx.4; actual=25865047.9453947; expected=25865047.9453947
+OK: focused.PointedSection.mixedC1_-1.originalMy.4; actual=-78225903.4465466; expected=-78225903.4465466
+OK: focused.PointedSection.mixedC1_-1.centerN.4; actual=-531473.587919068; expected=-531473.587919068
+OK: focused.PointedSection.mixedC1_-1.centerMx.4; actual=25865047.9453947; expected=25865047.9453946
+OK: focused.PointedSection.mixedC1_-1.centerMy.4; actual=-54311153.2532996; expected=-54311153.2532996
+OK: focused.PointedSection.mixedC1_-1.physicalStatus.4
+FOCUSED_COMPARE|id=mixedC1_-1|path=LambdaMxy|meta1=4:4|meta2=4:4|meta3=4:4|meta1=4:4|meta4=2:17|meta5=4:4|meta1=4:4|number0=20.3744217128068|number1=-531473.593006367|number2=451186172.543588|number3=-998273648.620277|number4=2.47084152248959|number5=0|number6=139310610.421557|number7=0|number8=0|number9=0|number10=.186000744540772|number11=.186000744540772
+OK: focused.PointedSection.mixedC1_-1.noInputOrInternalError.1
+OK: focused.PointedSection.mixedC1_-1.noInputOrInternalError.2
+OK: focused.PointedSection.mixedC1_-1.noInputOrInternalError.3
+OK: focused.PointedSection.mixedC1_-1.noInputOrInternalError.1
+OK: focused.PointedSection.mixedC1_-1.noInputOrInternalError.4
+OK: focused.PointedSection.mixedC1_-1.noInputOrInternalError.5
+OK: focused.PointedSection.mixedC1_-1.noInputOrInternalError.1
+OK: focused.PointedSection.mixedC1_-1.output.rngStrengthSummaryAnchor
+OK: focused.PointedSection.mixedC1_-1.output.rngCrackSummaryAnchor
+FOCUSED_RESULT|id=mixedC1_-1|overall=OK|capacity=OK|cracks=OK
+OK: focused.complete
+TOTAL_FOCUSED_ACCEPTANCE: shape=PointedSection; group=Generated; cases=8; maxSeconds=8.7587890625; passed=683; failed=0
+
+COM_WORKBOOK_AFTER_SUITE: path=C:\Users\avidzba\AppData\Local\Temp\RC_NDM_ModeSuite_049f18b1d99849e88629e5e50df0ccaa\RC_Section_NDM.xlsm; readOnly=True; sameProxy=True
+MODE_AFTER_SUITE: Yes
+SUITE_FINISHED: modTestBatchCalculation.TestRunFocusedAcceptanceCases; 2026-12-03T04:29:52
+RESULTS_SAVE_REOPEN: before=2CD72230E74BA2C5FFF994AAA366FCFB952CB6C94407330CADFB13EF8D7E572D; after=2CD72230E74BA2C5FFF994AAA366FCFB952CB6C94407330CADFB13EF8D7E572D; equal=True; file=C:\Users\avidzba\AppData\Local\Temp\RC_NDM_ModeSuite_049f18b1d99849e88629e5e50df0ccaa\RC_Section_NDM_saved.xlsm
+STATUS_STYLE_SAVE_REOPEN: before=6A1BD18A9ED4E635CE779FDE065DE7660BA0BC76318DB553F1224D6F26746396; after=6A1BD18A9ED4E635CE779FDE065DE7660BA0BC76318DB553F1224D6F26746396; equal=True
+SOURCE_UNCHANGED: True
+WATCHDOG_COMPLETED: exit=0; source unchanged=True

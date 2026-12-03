@@ -94,7 +94,7 @@ End Property
 Private Function ILimitSearchProblem_Prepare(ByVal request As CLimitSearchRequest) As Boolean
     ILimitSearchProblem_Prepare = mCapacity.LimitSearchPrepareCapacityLoadMultiplier( _
         request.Section, request.ConcreteMaterial, request.SteelMaterial, _
-        request.NBase, request.MxBase, request.MyBase)
+        ILimitSearchProblem_BuildLoadPath(request))
 End Function
 
 ' Готовит зависимость усилий Offset + lambda*Base для поиска несущей способности.

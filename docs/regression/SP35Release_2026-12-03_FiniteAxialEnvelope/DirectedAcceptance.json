@@ -1,0 +1,236 @@
+{
+  "Status": "PASS_DIRECTED_ONLY",
+  "CreatedMSK": "2026-12-03T04:39:27.873567+03:00",
+  "Candidate": "docs\\regression\\SP35Release_2026-12-03_FiniteAxialEnvelope\\Candidate_06.xlsm",
+  "CandidateSHA256": "7CA2F843C2FD52C61BB6C5881F1A39CB6DAB151F7A2B4D94113C4B6A7C0E8EDB",
+  "NativeExportSHA256": "06D4AD6570A4003485ED4943148E386BA3901790C7267D36D9CE2DACDA45A6F9",
+  "NativeSourceComponentsEqual": 204,
+  "CoreAssertionsPerMode": 9080,
+  "Modes": [
+    "No",
+    "Yes"
+  ],
+  "FiniteAssertions": 56,
+  "FocusedDirectedCasesExecuted": 77,
+  "TimingThresholdSeconds": 10,
+  "TimingRecords": [
+    {
+      "Report": "Repeat1_PointedSection_Yes.txt",
+      "SHA256": "B04F0CC8E2C59A5B7E9AF4F9CDB161AB4E996920832CA08B34DCA977D5FBF867",
+      "CasesExecuted": 8,
+      "ExactPhysicsLines": 64,
+      "ExactPhysicsMatch": true,
+      "MetadataChanges": [],
+      "TargetCase": "axialSmall-1",
+      "BeforeSeconds": 6.1875,
+      "AfterSeconds": 8.7587890625,
+      "BeforeSolverCalls": 3,
+      "AfterSolverCalls": 3,
+      "AllTimesUnder10Seconds": true,
+      "ResultsSaveReopenEqual": true,
+      "StatusStyleSaveReopenEqual": true,
+      "WatchdogCompleted": true
+    },
+    {
+      "Report": "Repeat1_SavedWorkbook_No.txt",
+      "SHA256": "A7662552DDA2EB0A246B8BCE5270D0E8F4C42F07D0B10FB7555D422C674C3301",
+      "CasesExecuted": 23,
+      "ExactPhysicsLines": 164,
+      "ExactPhysicsMatch": true,
+      "MetadataChanges": [
+        {
+          "Case": "id=overloadMixed1000000",
+          "Before": [
+            "|meta1=6:11",
+            "|meta2=5:6",
+            "|meta3=9:4",
+            "|meta1=6:11",
+            "|meta4=3:3",
+            "|meta5=3:3",
+            "|meta1=6:11"
+          ],
+          "After": [
+            "|meta1=6:10",
+            "|meta2=5:6",
+            "|meta3=9:4",
+            "|meta1=6:10",
+            "|meta4=3:3",
+            "|meta5=3:3",
+            "|meta1=6:10"
+          ],
+          "ExpectedProvenNoEquilibriumCode": true
+        }
+      ],
+      "TargetCase": "overloadMixed1000000",
+      "BeforeSeconds": 9.9794921875,
+      "AfterSeconds": 7.3232421875,
+      "BeforeSolverCalls": 23,
+      "AfterSolverCalls": 17,
+      "AllTimesUnder10Seconds": true,
+      "ResultsSaveReopenEqual": true,
+      "StatusStyleSaveReopenEqual": true,
+      "WatchdogCompleted": true
+    },
+    {
+      "Report": "Repeat2_SavedWorkbook_No.txt",
+      "SHA256": "92B983AE29AB96C2286835933FA8B95B39531AA9EA12FCC89F833F5068FD7913",
+      "CasesExecuted": 23,
+      "ExactPhysicsLines": 164,
+      "ExactPhysicsMatch": true,
+      "MetadataChanges": [
+        {
+          "Case": "id=overloadMixed1000000",
+          "Before": [
+            "|meta1=6:11",
+            "|meta2=5:6",
+            "|meta3=9:4",
+            "|meta1=6:11",
+            "|meta4=3:3",
+            "|meta5=3:3",
+            "|meta1=6:11"
+          ],
+          "After": [
+            "|meta1=6:10",
+            "|meta2=5:6",
+            "|meta3=9:4",
+            "|meta1=6:10",
+            "|meta4=3:3",
+            "|meta5=3:3",
+            "|meta1=6:10"
+          ],
+          "ExpectedProvenNoEquilibriumCode": true
+        }
+      ],
+      "TargetCase": "overloadMixed1000000",
+      "BeforeSeconds": 11.2978515625,
+      "AfterSeconds": 8.19140625,
+      "BeforeSolverCalls": 23,
+      "AfterSolverCalls": 17,
+      "AllTimesUnder10Seconds": true,
+      "ResultsSaveReopenEqual": true,
+      "StatusStyleSaveReopenEqual": true,
+      "WatchdogCompleted": true
+    },
+    {
+      "Report": "Repeat3_SavedWorkbook_No.txt",
+      "SHA256": "E61837602FE7E9DC925585E073A3C98B3EEB0A28A61225780230578626BF482C",
+      "CasesExecuted": 23,
+      "ExactPhysicsLines": 164,
+      "ExactPhysicsMatch": true,
+      "MetadataChanges": [
+        {
+          "Case": "id=overloadMixed1000000",
+          "Before": [
+            "|meta1=6:11",
+            "|meta2=5:6",
+            "|meta3=9:4",
+            "|meta1=6:11",
+            "|meta4=3:3",
+            "|meta5=3:3",
+            "|meta1=6:11"
+          ],
+          "After": [
+            "|meta1=6:10",
+            "|meta2=5:6",
+            "|meta3=9:4",
+            "|meta1=6:10",
+            "|meta4=3:3",
+            "|meta5=3:3",
+            "|meta1=6:10"
+          ],
+          "ExpectedProvenNoEquilibriumCode": true
+        }
+      ],
+      "TargetCase": "overloadMixed1000000",
+      "BeforeSeconds": 10.2919921875,
+      "AfterSeconds": 5.974609375,
+      "BeforeSolverCalls": 23,
+      "AfterSolverCalls": 17,
+      "AllTimesUnder10Seconds": true,
+      "ResultsSaveReopenEqual": true,
+      "StatusStyleSaveReopenEqual": true,
+      "WatchdogCompleted": true
+    }
+  ],
+  "ExactPhysicsLineComparisons": 556,
+  "NumericalTolerancesChanged": false,
+  "PhysicalLimitsChanged": false,
+  "NativeReports": [
+    {
+      "Report": "docs\\regression\\SP35Release_2026-12-03_FiniteAxialEnvelope\\Core06_No.txt",
+      "SHA256": "6B3A1CA8BE00E2BA6465C5AD8F08ABC25F6F8DC92B9316DE926D521B98F7D673",
+      "PID": 172,
+      "StartTicksUTC": "639318573794705611",
+      "ProcessClosurePassed": true,
+      "ClosureSHA256": "253D976B6EAD38605620DA3B2EE1A4CF6E8B1DAFBEE906CBCCAF9049A07697C5"
+    },
+    {
+      "Report": "docs\\regression\\SP35Release_2026-12-03_FiniteAxialEnvelope\\Core06_Yes.txt",
+      "SHA256": "6644278F061A917D5C7369A6560CEE6345BB8E9667C8A500C8A51A067381E3CE",
+      "PID": 22592,
+      "StartTicksUTC": "639318576659774429",
+      "ProcessClosurePassed": true,
+      "ClosureSHA256": "11B3BF89D2C67B484DD1B17333662B81B5369AE8AD97856F59ABED0F2C027163"
+    },
+    {
+      "Report": "docs\\regression\\SP35Release_2026-12-03_FiniteAxialEnvelope\\Finite06_No.txt",
+      "SHA256": "84DD3876DD3FD2FBC670800A8B9DAA4877AC5F1C51A34687EC25B7E664B8E82F",
+      "PID": 30812,
+      "StartTicksUTC": "639318572600976592",
+      "ProcessClosurePassed": true,
+      "ClosureSHA256": "EF892CCD312D49A71558F7FFA900C1D047BE44CE4C03D8884381035C22CC73AE"
+    },
+    {
+      "Report": "docs\\regression\\SP35Release_2026-12-03_FiniteAxialEnvelope\\Round06\\Repeat1_PointedSection_Yes.txt",
+      "SHA256": "B04F0CC8E2C59A5B7E9AF4F9CDB161AB4E996920832CA08B34DCA977D5FBF867",
+      "PID": 25340,
+      "StartTicksUTC": "639318581244283342",
+      "ProcessClosurePassed": true,
+      "ClosureSHA256": "D4951EE8CBA8B9A22B3E694C8864AF6AB0DC80D65B0497A6CCFE103BA9B9DAA8"
+    },
+    {
+      "Report": "docs\\regression\\SP35Release_2026-12-03_FiniteAxialEnvelope\\Round06\\Repeat1_SavedWorkbook_No.txt",
+      "SHA256": "A7662552DDA2EB0A246B8BCE5270D0E8F4C42F07D0B10FB7555D422C674C3301",
+      "PID": 14892,
+      "StartTicksUTC": "639318582465226983",
+      "ProcessClosurePassed": true,
+      "ClosureSHA256": "6DB1888CC4F8969229E99C5F1562973B792940632799B5FC4FB5B2F59F58DC54"
+    },
+    {
+      "Report": "docs\\regression\\SP35Release_2026-12-03_FiniteAxialEnvelope\\Round06\\Repeat2_SavedWorkbook_No.txt",
+      "SHA256": "92B983AE29AB96C2286835933FA8B95B39531AA9EA12FCC89F833F5068FD7913",
+      "PID": 32576,
+      "StartTicksUTC": "639318583489790141",
+      "ProcessClosurePassed": true,
+      "ClosureSHA256": "859792B159157F684BFEB4F93BD8A3B7633881B09F0E1B186A9ED8724794D09D"
+    },
+    {
+      "Report": "docs\\regression\\SP35Release_2026-12-03_FiniteAxialEnvelope\\Round06\\Repeat3_SavedWorkbook_No.txt",
+      "SHA256": "E61837602FE7E9DC925585E073A3C98B3EEB0A28A61225780230578626BF482C",
+      "PID": 27536,
+      "StartTicksUTC": "639318584514245451",
+      "ProcessClosurePassed": true,
+      "ClosureSHA256": "4E84712FBC8088D7EE51DA0AC90321269607FFF54147BD4B57FE59F9B6687A79"
+    }
+  ],
+  "EngineeringProofSHA256": "5490EA09153D1900289A7FA8B5F9D8FD190A5EE55BEBE920B07D2A608847FF43",
+  "SourceEqualityProof": "docs\\regression\\SectionWorkflowLayers_2026-10-21\\SP35FiniteAxial_2026-12-03_Candidate06\\SourceEquality.json",
+  "SourceEqualitySHA256": "D90557D31E106F6653C24E3E20C1C79286D437EF03676756B61362D27838EA82",
+  "FirstFullStatus": "REVIEW_REQUIRED; original failures retained",
+  "OverallFullPass": false,
+  "NewFullRepeatStarted": false,
+  "UserDeadline": "2026-12-03T10:00:00+03:00",
+  "ObservedPreviousFullSeconds": 24735.489818,
+  "PreparationAndDeliveryReserveMinutes": 45,
+  "ForecastFinishIfStartedNow": "2026-12-03T12:16:43.363385+03:00",
+  "FullRepeatFitsUserDeadline": false,
+  "ExtendedDeadlinePermissionReceived": false,
+  "MainMerged": false,
+  "FinalCleanReleaseBuilt": false,
+  "Pushed": false,
+  "Remaining": [
+    "Explicit permission to finish a full repeat after the deadline",
+    "Successful complete acceptance on this runtime",
+    "main integration, clean final builder build, verification and push"
+  ]
+}

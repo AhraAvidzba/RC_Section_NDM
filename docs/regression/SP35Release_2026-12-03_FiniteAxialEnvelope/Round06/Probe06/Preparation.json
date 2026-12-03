@@ -1,0 +1,25 @@
+﻿{
+    "Created":  "2026-12-03T04:27:49.5978570+03:00",
+    "SourceWorkbook":  "C:\\Users\\avidzba\\Desktop\\программы\\В_РАБОТЕ!\\RC_Section_NDM\\docs\\regression\\SP35Release_2026-12-03_FiniteAxialEnvelope\\Candidate_06.xlsm",
+    "SourceSHA256":  "7CA2F843C2FD52C61BB6C5881F1A39CB6DAB151F7A2B4D94113C4B6A7C0E8EDB",
+    "ProbeWorkbookSHA256":  "93D48E9C0E6FA22EA7E70E169F1E08AB57E5187C1BEC2AA810C636A4DCF6CC0A",
+    "HelperSHA256":  "1A3A97207275BC2DDB84F3FE0EC7DC93D26806B79F787CE642D4AA9134D1BAD7",
+    "ExtraHelperSHA256":  "B5193222EAF4BB68CD1C9BD0B6C507A826A501E1AC97DAA34D4E6BED3FFD74E5",
+    "SavedFixtureSHA256":  "5EC4E4812E36BB35D6978441EB60A7B80C5EDF3EC35AAC1FE3B2C5627E05632F",
+    "FixtureNormalizations":  [
+                                  {
+                                      "AddedValues":  "Empty",
+                                      "Table":  "rngNDMSectionGeometry",
+                                      "FromColumns":  15,
+                                      "AddedHeader":  "ExtraData",
+                                      "ToColumns":  16
+                                  }
+                              ],
+    "Compiled":  true,
+    "ModifiedComponents":  [
+                               "modWorkbookCalculation",
+                               "modTestBatchCalculation"
+                           ],
+    "CalculationExecuted":  false,
+    "ProductionChanged":  false
+}

@@ -1,0 +1,28 @@
+﻿{
+    "Records":  [
+                    {
+                        "Path":  "C:\\Users\\avidzba\\Desktop\\программы\\В_РАБОТЕ!\\RC_Section_NDM\\docs\\regression\\SP35Release_2026-12-03_FiniteAxialEnvelope\\Cancellation_Baseline02.xlsm",
+                        "SHA256":  "C949C192A568CA007848EC34349E7952CF33CECE72B9F54C1ACF260CD9C4CCB0",
+                        "Compiled":  true,
+                        "ChangedModules":  [
+                                               "tests/modTestCapacitySolver.bas"
+                                           ],
+                        "Kind":  "ExpectedCounterexampleBaseline"
+                    },
+                    {
+                        "Path":  "C:\\Users\\avidzba\\Desktop\\программы\\В_РАБОТЕ!\\RC_Section_NDM\\docs\\regression\\SP35Release_2026-12-03_FiniteAxialEnvelope\\Candidate_06.xlsm",
+                        "SHA256":  "7CA2F843C2FD52C61BB6C5881F1A39CB6DAB151F7A2B4D94113C4B6A7C0E8EDB",
+                        "Compiled":  true,
+                        "ChangedModules":  [
+                                               "src/Solver/CSectionSolver.cls",
+                                               "src/Solver/CCapacitySolver.cls",
+                                               "src/Solver/CCapacityLimitSearchProblem.cls",
+                                               "tests/modTestSectionSolver.bas",
+                                               "tests/modTestCapacitySolver.bas"
+                                           ],
+                        "Kind":  "Candidate"
+                    }
+                ],
+    "Status":  "COMPILED",
+    "SourceSHA256":  "50584D213977AE91F25E679350CEED4FF4B3715C45BF7510F08540E4E3EABCA4"
+}

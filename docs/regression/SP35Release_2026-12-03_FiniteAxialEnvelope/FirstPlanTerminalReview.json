@@ -1,0 +1,25 @@
+{
+  "Status": "REVIEW_REQUIRED",
+  "SourceSHA256": "3DD391A8D4380C6613973B8F54A187144290A262A7C542272569C5FFDA81C600",
+  "ElapsedSeconds": 24735.489818,
+  "CoreExecutionsPassed": 202,
+  "DeferredFirstCoreLaunchCount": 36,
+  "FocusedCasesExecuted": 122,
+  "FailedAssertions": [
+    "FAIL: focused.PointedSection.axialSmall-1.within10Seconds",
+    "FAIL: focused.SavedWorkbook.overloadMixed1000000.within10Seconds"
+  ],
+  "NativeAutoCADPassed": true,
+  "IndependentControlPassed": true,
+  "IndependentIntegrals": 563,
+  "ReviewedNumFailStates": 7,
+  "SupplementExecutionsPassed": 14,
+  "OpeningExecutionsPassed": 6,
+  "DepthExecutionsPassed": 2,
+  "RuntimeSourceChanged": false,
+  "ThresholdSeconds": 10,
+  "OriginalMemoryRefusalPreserved": true,
+  "NewFullRunStarted": false,
+  "MergeDone": false,
+  "FinalBuildDone": false
+}

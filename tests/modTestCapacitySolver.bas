@@ -113,6 +113,7 @@ Public Function RunCapacitySolverTests() As String
     TestInitialLambdaFailureStatusMapping stats
     TestUltimateInitialPhysicalRejection stats
     TestUltimateInitialNumericalFailure stats
+    TestFixedAxialEnvelope stats
     TestAppendLine stats, "RUN: TestSearchMethodPerformanceComparison"
     TestSearchMethodPerformanceComparison stats
 
@@ -134,6 +135,94 @@ Failed:
     RunCapacitySolverTests = stats.Report & "RUNTIME ERROR: " & CStr(Err.Number) & _
         "; source=" & Err.Source & "; description=" & Err.Description
 End Function
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Проверяет необходимое условие равновесия для пути с неизменной продольной силой.
+Public Function RunTestFixedAxialEnvelopeTests() As String
+    On Error GoTo Failed
+    Dim stats As TCapacityTestStats
+    TestFixedAxialEnvelope stats
+    RunTestFixedAxialEnvelopeTests = stats.Report & "TOTAL_FIXED_AXIAL_ENVELOPE: passed=" & CStr(stats.Passed) & "; failed=" & CStr(stats.Failed) & vbCrLf
+    Exit Function
+Failed:
+    RunTestFixedAxialEnvelopeTests = stats.Report & "RUNTIME ERROR: " & CStr(Err.Number) & "; " & Err.Description
+End Function
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Неизменная N вне модульной огибающей исключает весь путь; масштабируемая N и общие материалы сохраняют обычный поиск.
+Private Sub TestFixedAxialEnvelope(ByRef stats As TCapacityTestStats)
+    Dim section As CSectionModel, concrete As CMaterialDiagram, steel As CMaterialDiagram
+    Dim cap As CCapacitySolver, path As CLoadPathVector, ready As Boolean, sign As Variant
+    Dim strains(1 To 2) As Double, stresses(1 To 2) As Double
+    Set section = New CSectionModel
+    section.AddConcreteElement -100#, -100#, 2500#
+    section.AddConcreteElement -100#, 100#, 2500#
+    section.AddConcreteElement 100#, -100#, 2500#
+    section.AddConcreteElement 100#, 100#, 2500#
+    strains(1) = -0.01: strains(2) = 0.01: stresses(1) = -10#: stresses(2) = 10#
+    Set concrete = New CMaterialDiagram: concrete.InitializeFromArrays strains, stresses, 2
+    Set steel = New CMaterialDiagram: steel.InitializeFromArrays strains, stresses, 2
+    Set cap = New CCapacitySolver: Set path = New CLoadPathVector
+    For Each sign In Array(-1#, 1#)
+        path.Initialize CDbl(sign) * 10000000#, 0#, 0#, 1000000#, 0#, 0#
+        ready = cap.LimitSearchPrepareCapacityUltimate(section, concrete, steel, path)
+        TestAssertTrue stats, "fixedEnvelope.gross.rejected." & CStr(sign), Not ready
+        TestAssertTrue stats, "fixedEnvelope.gross.numerical." & CStr(sign), cap.FailureCode = sfcNumericalFailure
+        TestAssertTrue stats, "fixedEnvelope.gross.noCapacity." & CStr(sign), Not cap.Converged And cap.LambdaUltimate = 0#
+        TestAssertTrue stats, "fixedEnvelope.gross.notPhysical." & CStr(sign), Not cap.LimitSearchCapacityStateIsPhysicalLimit(cap.LimitState)
+        TestAssertTrue stats, "fixedEnvelope.gross.reason." & CStr(sign), InStr(1, cap.StopReason, "любом lambda", vbBinaryCompare) > 0
+    Next sign
+    path.Initialize 150000#, 0#, 0#, 1000000#, 0#, 0#
+    TestAssertTrue stats, "fixedEnvelope.near.normalPreparation", cap.LimitSearchPrepareCapacityUltimate(section, concrete, steel, path)
+    path.Initialize 0#, 10000000#, 0#, 1000000#, 0#, 0#
+    TestAssertTrue stats, "fixedEnvelope.scaledN.notRejected", cap.LimitSearchPrepareCapacityUltimate(section, concrete, steel, path)
+    path.Initialize 0#, 10000000#, 1000000000000#, 0#, 0#, 0#
+    ready = cap.LimitSearchPrepareCapacityUltimate(section, concrete, steel, path)
+    TestAssertTrue stats, "fixedEnvelope.fixedMx.rejected", Not ready
+    TestAssertTrue stats, "fixedEnvelope.fixedMx.numerical", cap.FailureCode = sfcNumericalFailure
+    ready = cap.LimitSearchPrepareCapacityLoadMultiplier(section, concrete, steel, path)
+    TestAssertTrue stats, "fixedEnvelope.multiplier.impossible", Not ready
+    TestAssertTrue stats, "fixedEnvelope.multiplier.numerical", cap.FailureCode = sfcNumericalFailure
+    path.Initialize 0#, 10000000#, 0#, 0#, -1000000000000#, 0#
+    TestAssertTrue stats, "fixedEnvelope.fixedMy.rejected", Not cap.LimitSearchPrepareCapacityUltimate(section, concrete, steel, path)
+    path.Initialize 0#, 10000000#, 1000000#, 0#, 0#, 0#
+    TestAssertTrue stats, "fixedEnvelope.smallMoment.notRejected", cap.LimitSearchPrepareCapacityUltimate(section, concrete, steel, path)
+    TestAssertTrue stats, "fixedEnvelope.multiplier.possible", cap.LimitSearchPrepareCapacityLoadMultiplier(section, concrete, steel, path)
+    Dim translated As CSectionModel
+    Set translated = New CSectionModel
+    translated.AddConcreteElement 99999900#, -200000100#, 2500#
+    translated.AddConcreteElement 99999900#, -199999900#, 2500#
+    translated.AddConcreteElement 100000100#, -200000100#, 2500#
+    translated.AddConcreteElement 100000100#, -199999900#, 2500#
+    path.Initialize 50000#, 10000000#, -10000000000000# + 1000000000000#, -2000000000000000#, 5000000000000#, 1000000000000000#
+    TestAssertTrue stats, "fixedEnvelope.translated.impossible", Not cap.LimitSearchPrepareCapacityUltimate(translated, concrete, steel, path)
+    path.Initialize 50000#, 10000000#, -10000000000000# + 1000000#, -2000000000000000#, 5000000000000#, 1000000000000000#
+    TestAssertTrue stats, "fixedEnvelope.translated.possible", cap.LimitSearchPrepareCapacityUltimate(translated, concrete, steel, path)
+    path.Initialize 0#, 10000000000000#, 1000000000000#, 0#, 0#, 0#
+    TestAssertTrue stats, "fixedEnvelope.rescaledPath.impossible", Not cap.LimitSearchPrepareCapacityUltimate(section, concrete, steel, path)
+    Dim hugeN As Double, hugeMx As Double
+    hugeN = 6.1125451243533E+25: hugeMx = 2.20493139218819E+33
+    path.Initialize -hugeN, hugeN, -hugeMx, hugeMx, 0#, 0#
+    TestAssertClose stats, "fixedEnvelope.cancellation.targetN", path.TargetN(1#), 0#, 0#
+    TestAssertClose stats, "fixedEnvelope.cancellation.targetMx", path.TargetMx(1#), 0#, 0#
+    TestAssertTrue stats, "fixedEnvelope.cancellation.ultimateNotRejected", cap.LimitSearchPrepareCapacityUltimate(section, concrete, steel, path)
+    TestAssertTrue stats, "fixedEnvelope.cancellation.multiplierNotRejected", cap.LimitSearchPrepareCapacityLoadMultiplier(section, concrete, steel, path)
+    path.Initialize 0#, 1E+300, 1E+100, 1E-20, 0#, 0#
+    TestAssertTrue stats, "fixedEnvelope.subnormalRatio.notUsed", cap.LimitSearchPrepareCapacityUltimate(section, concrete, steel, path)
+    path.Initialize 1E+308, 1#, 0#, 1E+308, 0#, 0#
+    TestAssertTrue stats, "fixedEnvelope.boundOverflow.notUsed", cap.LimitSearchPrepareCapacityUltimate(section, concrete, steel, path)
+    path.Initialize 0#, 0#, 0#, 1E+308, 0#, 0#
+    TestAssertTrue stats, "fixedEnvelope.hugeMoment.classificationFinite", cap.LimitSearchPrepareCapacityUltimate(section, concrete, steel, path)
+    path.Initialize 10000000#, 0#, 0#, 1000000#, 0#, 0#
+    concrete.InitializeFromArrays strains, stresses, 2, -0.005, 0.005, True, True
+    TestAssertTrue stats, "fixedEnvelope.extension.notRejected", cap.LimitSearchPrepareCapacityUltimate(section, concrete, steel, path)
+    TestAssertTrue stats, "fixedEnvelope.custom.notRejected", cap.LimitSearchPrepareCapacityUltimate(section, TestLinearConcrete(), TestLinearSteel(), path)
+    concrete.InitializeFromArrays strains, stresses, 2
+    cap.SolverMethod = "InvalidMethod"
+    ready = cap.LimitSearchPrepareCapacityUltimate(section, concrete, steel, path)
+    TestAssertTrue stats, "fixedEnvelope.invalidMethod.rejected", Not ready
+    TestAssertTrue stats, "fixedEnvelope.invalidMethod.notMasked", cap.FailureCode = sfcInvalidConfiguration
+End Sub
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
 ' Отдельно воспроизводит расчёт в tf/tf*m с Rectangles/Generated и проверяет,
@@ -3037,7 +3126,7 @@ Private Sub TestAudit02UnconvergedProbeIsNumerical(ByRef stats As TCapacityTestS
     cap.ConcreteCompressionLimit = -0.000000001
     Dim path As CLoadPathVector
     Set path = New CLoadPathVector
-    path.Initialize -1000000000#, 0#, 0#, 1000000#, 0#, 0#
+    path.Initialize TestAudit02IterativeFailureN(section), 0#, 0#, 1000000#, 0#, 0#
     Dim functionValue As Double
     Dim probeState As String
     cap.LimitSearchEvaluateCapacityLoadMultiplier section, TestProvisionalConcrete(), _
@@ -3073,7 +3162,7 @@ Private Sub TestAudit02PositiveUnconvergedProbe(ByRef stats As TCapacityTestStat
     cap.ConcreteCompressionLimit = -0.000000001
     Dim path As CLoadPathVector
     Set path = New CLoadPathVector
-    path.Initialize 0#, -1000000000#, 0#, 1000000#, 0#, 0#
+    path.Initialize 0#, TestAudit02IterativeFailureN(section), 0#, 1000000#, 0#, 0#
     Dim residual As Double
     Dim state As String
     cap.LimitSearchEvaluateCapacityLoadMultiplier section, TestProvisionalConcrete(), _
@@ -3084,6 +3173,18 @@ Private Sub TestAudit02PositiveUnconvergedProbe(ByRef stats As TCapacityTestStat
     TestAssertTrue stats, "audit02.failedPositive.numerical", cap.LimitSearchCapacityStateIsNumericalFailure(state)
     TestAssertTrue stats, "audit02.failedPositive.notLimit", Not cap.LimitSearchCapacityStateIsPhysicalLimit(state)
 End Sub
+
+' -------------------- ДЛЯ ТЕСТОВ --------------------
+' Задаёт невозможное сжатие между модульной огибающей материалов фикстуры и её удвоением.
+' Это сохраняет итерационный отказ с выходом пробной плоскости за физические деформации.
+Private Function TestAudit02IterativeFailureN(ByVal section As CSectionModel) As Double
+    Dim centerX As Double, centerY As Double, concreteArea As Double, rebarArea As Double, i As Long
+    section.ConcreteMeshCentroid centerX, centerY, concreteArea
+    For i = 1 To section.RebarCount
+        rebarArea = rebarArea + section.RebarArea(i)
+    Next i
+    TestAudit02IterativeFailureN = -1.5 * (15.5 * concreteArea + (350# + 15.5) * rebarArea) ' TestProvisionalConcrete/Steel задают 15.5 и 350 МПа; нагрузка превосходит даже завышенную сумму модулей сил.
+End Function
 
 ' -------------------- ДЛЯ ТЕСТОВ --------------------
 ' ДЛЯ ТЕСТОВ

@@ -1,0 +1,102 @@
+{
+  "Status": "NATIVE_COUNTEREXAMPLES_AND_REPAIR_CONFIRMED",
+  "OverallFullPass": false,
+  "Model": "Discrete N + Mx + My equilibrium, with displaced concrete subtracted at rebar positions",
+  "StressBound": {
+    "Applicable": "Only CMaterialDiagram for concrete and steel, without either numerical extension",
+    "B": "Ac * max(abs(sigma_c)) + As * (max(abs(sigma_s)) + max(abs(sigma_c)))",
+    "Reason": "A finite piecewise-linear diagram stays between its endpoint stresses; outside it stress is constant. Triangle inequality bounds the sum of absolute point forces, including steel-minus-concrete.",
+    "PointNRejection": "abs(targetN)/2 > B + toleranceN"
+  },
+  "AffinePathBound": {
+    "Path": "Target = Offset + lambda * Base",
+    "FixedN": "If NBase=0, NOffset is constant for every lambda",
+    "OtherInvariant": "If NBase!=0, Mx-a*N and My-a*N are constant, with a=MxBase/NBase or MyBase/NBase respectively",
+    "Bound": "abs(M-a*N) <= B*(R+abs(c-a))",
+    "Geometry": "c is the concrete centroid coordinate; R bounds distances of every concrete/rebar force point from that centroid; cached model values match the solver point-force sum",
+    "EquilibriumAllowance": "toleranceM + abs(a)*toleranceN",
+    "RoundingAllowance": "1e-12*(abs(MOffset)+abs(a)*(abs(NOffset)+B+toleranceN))",
+    "RoundingReason": "At any acceptable equilibrium abs(lambda*NBase) <= abs(NOffset)+B+toleranceN. The allowance conservatively covers roundoff of the Base ratio and cancellation of large offsets.",
+    "Rejection": "Only if abs(MOffset-a*NOffset)/2 exceeds the bound plus both allowances",
+    "Unavailable": "Custom/extended diagrams, untrusted subnormal ratios and arithmetic overflow leave the path to the ordinary solver"
+  },
+  "FailureContract": {
+    "Code": "Existing numerical failure; no physical capacity point is fabricated",
+    "Settings": "All input/method/tolerance validation precedes the necessary-condition check",
+    "Auto": "The unchanged strategy may continue the next permitted method or load path",
+    "SolverTolerancesChanged": false,
+    "PhysicalLimitsChanged": false,
+    "TimingThresholdChanged": false
+  },
+  "FixtureAdjustment": {
+    "Tests": [
+      "audit02.failedProbe.multipleIterations",
+      "audit02.failedProbe.strainBeyondLimit",
+      "audit02.failedPositive.multiple",
+      "audit02.failedPositive.exceeded"
+    ],
+    "Reason": "These four assertions require an iterative failed equilibrium state with strains beyond a physical limit. A gross load outside 2B cannot exercise that branch.",
+    "Input": "Two fixtures use N=-1.5B rather than -1e9; B derives from actual fixture areas and 15.5/350 MPa diagram maxima.",
+    "Invariant": "The new test load is still mathematically impossible (outside B), but remains below the conservative 2B early rejection. All four original assertions are retained."
+  },
+  "Counterexample": {
+    "NBase": "6.1125451243533e25",
+    "MxBase": "2.20493139218819e33",
+    "Offsets": "NOffset=-NBase, MxOffset=-MxBase",
+    "KnownFeasibleTarget": "At lambda=1 both target forces are exactly zero in native VBA arithmetic",
+    "IndependentOverflowCause": "IsMomentOnlyLoadPath squared huge moments even when NBase was nonzero. Explicit N classification and a scaled norm remove overflow without changing its threshold."
+  },
+  "NativeReports": {
+    "Cancellation_Baseline_No.txt": {
+      "SHA256": "D9376DED974EEB252A11DE965459E201C06902C2BF5145D033AAF6CF709AC413",
+      "FailedAssertions": [
+        "fixedEnvelope.cancellation.ultimateNotRejected",
+        "fixedEnvelope.cancellation.multiplierNotRejected",
+        "fixedEnvelope.subnormalRatio.notUsed"
+      ],
+      "RuntimeErrors": [
+        "6; Overflow"
+      ],
+      "Totals": [],
+      "WatchdogExit": [
+        "1"
+      ]
+    },
+    "Cancellation_Baseline02_No.txt": {
+      "SHA256": "AA177BC80BE914636164CEF53CF39E9546EAAD5BA889773619B3BC86E9825970",
+      "FailedAssertions": [],
+      "RuntimeErrors": [
+        "6; Overflow"
+      ],
+      "Totals": [],
+      "WatchdogExit": [
+        "1"
+      ]
+    },
+    "Finite05_No.txt": {
+      "SHA256": "AA4F9790E5F4711AA77392EDAC9AEC3A53AF1A6EC128C80375AC4A226D31794C",
+      "FailedAssertions": [],
+      "RuntimeErrors": [
+        "6; Overflow"
+      ],
+      "Totals": [
+        "TOTAL_FINITE_AXIAL_ENVELOPE: passed=23; failed=0"
+      ],
+      "WatchdogExit": [
+        "1"
+      ]
+    },
+    "Finite06_No.txt": {
+      "SHA256": "84DD3876DD3FD2FBC670800A8B9DAA4877AC5F1C51A34687EC25B7E664B8E82F",
+      "FailedAssertions": [],
+      "RuntimeErrors": [],
+      "Totals": [
+        "TOTAL_FINITE_AXIAL_ENVELOPE: passed=23; failed=0",
+        "TOTAL_FIXED_AXIAL_ENVELOPE: passed=33; failed=0"
+      ],
+      "WatchdogExit": [
+        "0"
+      ]
+    }
+  }
+}

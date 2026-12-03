@@ -1,0 +1,153 @@
+{
+  "Status": "PASS_DIRECTED_ONLY",
+  "RequestedReports": [
+    "Repeat1_PointedSection_Yes.txt",
+    "Repeat1_SavedWorkbook_No.txt",
+    "Repeat2_SavedWorkbook_No.txt",
+    "Repeat3_SavedWorkbook_No.txt"
+  ],
+  "ThresholdSeconds": 10,
+  "NumericalTolerancesChanged": false,
+  "Comparison": "Exact text/binary Double dumps for CASE, summary and every converged state",
+  "Records": [
+    {
+      "Report": "Repeat1_PointedSection_Yes.txt",
+      "SHA256": "B04F0CC8E2C59A5B7E9AF4F9CDB161AB4E996920832CA08B34DCA977D5FBF867",
+      "CasesExecuted": 8,
+      "ExactPhysicsLines": 64,
+      "ExactPhysicsMatch": true,
+      "MetadataChanges": [],
+      "TargetCase": "axialSmall-1",
+      "BeforeSeconds": 6.1875,
+      "AfterSeconds": 8.7587890625,
+      "BeforeSolverCalls": 3,
+      "AfterSolverCalls": 3,
+      "AllTimesUnder10Seconds": true,
+      "ResultsSaveReopenEqual": true,
+      "StatusStyleSaveReopenEqual": true,
+      "WatchdogCompleted": true
+    },
+    {
+      "Report": "Repeat1_SavedWorkbook_No.txt",
+      "SHA256": "A7662552DDA2EB0A246B8BCE5270D0E8F4C42F07D0B10FB7555D422C674C3301",
+      "CasesExecuted": 23,
+      "ExactPhysicsLines": 164,
+      "ExactPhysicsMatch": true,
+      "MetadataChanges": [
+        {
+          "Case": "id=overloadMixed1000000",
+          "Before": [
+            "|meta1=6:11",
+            "|meta2=5:6",
+            "|meta3=9:4",
+            "|meta1=6:11",
+            "|meta4=3:3",
+            "|meta5=3:3",
+            "|meta1=6:11"
+          ],
+          "After": [
+            "|meta1=6:10",
+            "|meta2=5:6",
+            "|meta3=9:4",
+            "|meta1=6:10",
+            "|meta4=3:3",
+            "|meta5=3:3",
+            "|meta1=6:10"
+          ],
+          "ExpectedProvenNoEquilibriumCode": true
+        }
+      ],
+      "TargetCase": "overloadMixed1000000",
+      "BeforeSeconds": 9.9794921875,
+      "AfterSeconds": 7.3232421875,
+      "BeforeSolverCalls": 23,
+      "AfterSolverCalls": 17,
+      "AllTimesUnder10Seconds": true,
+      "ResultsSaveReopenEqual": true,
+      "StatusStyleSaveReopenEqual": true,
+      "WatchdogCompleted": true
+    },
+    {
+      "Report": "Repeat2_SavedWorkbook_No.txt",
+      "SHA256": "92B983AE29AB96C2286835933FA8B95B39531AA9EA12FCC89F833F5068FD7913",
+      "CasesExecuted": 23,
+      "ExactPhysicsLines": 164,
+      "ExactPhysicsMatch": true,
+      "MetadataChanges": [
+        {
+          "Case": "id=overloadMixed1000000",
+          "Before": [
+            "|meta1=6:11",
+            "|meta2=5:6",
+            "|meta3=9:4",
+            "|meta1=6:11",
+            "|meta4=3:3",
+            "|meta5=3:3",
+            "|meta1=6:11"
+          ],
+          "After": [
+            "|meta1=6:10",
+            "|meta2=5:6",
+            "|meta3=9:4",
+            "|meta1=6:10",
+            "|meta4=3:3",
+            "|meta5=3:3",
+            "|meta1=6:10"
+          ],
+          "ExpectedProvenNoEquilibriumCode": true
+        }
+      ],
+      "TargetCase": "overloadMixed1000000",
+      "BeforeSeconds": 11.2978515625,
+      "AfterSeconds": 8.19140625,
+      "BeforeSolverCalls": 23,
+      "AfterSolverCalls": 17,
+      "AllTimesUnder10Seconds": true,
+      "ResultsSaveReopenEqual": true,
+      "StatusStyleSaveReopenEqual": true,
+      "WatchdogCompleted": true
+    },
+    {
+      "Report": "Repeat3_SavedWorkbook_No.txt",
+      "SHA256": "E61837602FE7E9DC925585E073A3C98B3EEB0A28A61225780230578626BF482C",
+      "CasesExecuted": 23,
+      "ExactPhysicsLines": 164,
+      "ExactPhysicsMatch": true,
+      "MetadataChanges": [
+        {
+          "Case": "id=overloadMixed1000000",
+          "Before": [
+            "|meta1=6:11",
+            "|meta2=5:6",
+            "|meta3=9:4",
+            "|meta1=6:11",
+            "|meta4=3:3",
+            "|meta5=3:3",
+            "|meta1=6:11"
+          ],
+          "After": [
+            "|meta1=6:10",
+            "|meta2=5:6",
+            "|meta3=9:4",
+            "|meta1=6:10",
+            "|meta4=3:3",
+            "|meta5=3:3",
+            "|meta1=6:10"
+          ],
+          "ExpectedProvenNoEquilibriumCode": true
+        }
+      ],
+      "TargetCase": "overloadMixed1000000",
+      "BeforeSeconds": 10.2919921875,
+      "AfterSeconds": 5.974609375,
+      "BeforeSolverCalls": 23,
+      "AfterSolverCalls": 17,
+      "AllTimesUnder10Seconds": true,
+      "ResultsSaveReopenEqual": true,
+      "StatusStyleSaveReopenEqual": true,
+      "WatchdogCompleted": true
+    }
+  ],
+  "Failures": [],
+  "OverallFullPass": false
+}
