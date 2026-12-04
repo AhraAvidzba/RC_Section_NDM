@@ -1,0 +1,11 @@
+{
+  "VbaExportSHA256": "FD9D86C7DB60A1E5E3EA1C07EF8DDCC94CDDA7332C746395F37A8BB30D1A7D81",
+  "FinishedUTC": "2026-12-04T06:57:47.0137595+00:00",
+  "FullAcceptance": "docs/regression/SP35Release_2026-12-03_Full_Run03/PrimaryLogAudit.json",
+  "NoUserDataGraft": true,
+  "Status": "PASS_FINAL_BUILD",
+  "NativeSources": 204,
+  "FinalSHA256": "1C4760E6B9C0A53017B6894EE21318E1AEF6FBBB073A624899E9E756DA697E42",
+  "NativeComponents": 210,
+  "HeaderFonts": 44
+}

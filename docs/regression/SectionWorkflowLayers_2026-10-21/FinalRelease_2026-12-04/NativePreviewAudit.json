@@ -1,0 +1,246 @@
+{
+  "ReadOnly": true,
+  "Status": "PASS",
+  "BlueLink": true,
+  "EmptyResultTableKeyColumns": {
+    "rngNDMMaterialDiagrams": 0,
+    "rngNDMElementResultIndex": 0,
+    "rngNDMSectionProperties": 0,
+    "rngNDMElementGeometry": 0,
+    "rngNDMSectionContours": 0,
+    "rngNDMElementResults": 0,
+    "rngNDMSectionGeometry": 0,
+    "rngNDMSectionAnnotations": 0
+  },
+  "WhiteSeparator": true,
+  "Defaults": {
+    "General.ExecutionReportEnabled": "No",
+    "Results.SnapshotStorage": "Excel",
+    "Results.SnapshotName": "NDM_Snapshot",
+    "SLS.Crack.SP35.NeighborSearchDepth": 1000
+  },
+  "RemainingLegacyOrMixedUnitHeaders": 0,
+  "NativeOpened": true,
+  "HeaderChecks": [
+    {
+      "Text": "N, тс",
+      "SavedFontMatched": true,
+      "Cell": "AI6"
+    },
+    {
+      "Text": "Mx, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "AJ6"
+    },
+    {
+      "Text": "My, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "AK6"
+    },
+    {
+      "Text": "T, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "AS6"
+    },
+    {
+      "Text": "Nult, тс",
+      "SavedFontMatched": true,
+      "Cell": "AI16"
+    },
+    {
+      "Text": "Mx,ult, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "AK16"
+    },
+    {
+      "Text": "My,ult, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "AM16"
+    },
+    {
+      "Text": "N, тс",
+      "SavedFontMatched": true,
+      "Cell": "AY17"
+    },
+    {
+      "Text": "Mx, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "AZ17"
+    },
+    {
+      "Text": "My, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "BA17"
+    },
+    {
+      "Text": "T, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "BB17"
+    },
+    {
+      "Text": "N, тс",
+      "SavedFontMatched": true,
+      "Cell": "BJ25"
+    },
+    {
+      "Text": "Ncr, тс",
+      "SavedFontMatched": true,
+      "Cell": "BN25"
+    },
+    {
+      "Text": "Nult, тс",
+      "SavedFontMatched": true,
+      "Cell": "BQ25"
+    },
+    {
+      "Text": "N, тс",
+      "SavedFontMatched": true,
+      "Cell": "AH26"
+    },
+    {
+      "Text": "Mx, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "AI26"
+    },
+    {
+      "Text": "My, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "AJ26"
+    },
+    {
+      "Text": "N, тс",
+      "SavedFontMatched": true,
+      "Cell": "BJ30"
+    },
+    {
+      "Text": "Ncr, тс",
+      "SavedFontMatched": true,
+      "Cell": "BN30"
+    },
+    {
+      "Text": "Nult, тс",
+      "SavedFontMatched": true,
+      "Cell": "BQ30"
+    },
+    {
+      "Text": "T, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "AV34"
+    },
+    {
+      "Text": "N, тс",
+      "SavedFontMatched": true,
+      "Cell": "AH38"
+    },
+    {
+      "Text": "Mx, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "AI38"
+    },
+    {
+      "Text": "My, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "AJ38"
+    },
+    {
+      "Text": "T, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "AV41"
+    },
+    {
+      "Text": "N, тс",
+      "SavedFontMatched": true,
+      "Cell": "Q43"
+    },
+    {
+      "Text": "Mx, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "R43"
+    },
+    {
+      "Text": "My, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "S43"
+    },
+    {
+      "Text": "N, тс",
+      "SavedFontMatched": true,
+      "Cell": "T43"
+    },
+    {
+      "Text": "Mx, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "U43"
+    },
+    {
+      "Text": "My, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "V43"
+    },
+    {
+      "Text": "N, тс",
+      "SavedFontMatched": true,
+      "Cell": "Y43"
+    },
+    {
+      "Text": "Mx, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "Z43"
+    },
+    {
+      "Text": "My, тс*м",
+      "SavedFontMatched": true,
+      "Cell": "AA43"
+    },
+    {
+      "Text": "N, тс",
+      "SavedFontMatched": true,
+      "Cell": "BJ46"
+    },
+    {
+      "Text": "Ncr, тс",
+      "SavedFontMatched": true,
+      "Cell": "BN46"
+    },
+    {
+      "Text": "N, тс",
+      "SavedFontMatched": true,
+      "Cell": "AH47"
+    },
+    {
+      "Text": "Ncr, тс",
+      "SavedFontMatched": true,
+      "Cell": "AL47"
+    },
+    {
+      "Text": "Nult, тс",
+      "SavedFontMatched": true,
+      "Cell": "AO47"
+    },
+    {
+      "Text": "N, тс",
+      "SavedFontMatched": true,
+      "Cell": "BJ51"
+    },
+    {
+      "Text": "Ncr, тс",
+      "SavedFontMatched": true,
+      "Cell": "BN51"
+    },
+    {
+      "Text": "N, тс",
+      "SavedFontMatched": true,
+      "Cell": "AH52"
+    },
+    {
+      "Text": "Ncr, тс",
+      "SavedFontMatched": true,
+      "Cell": "AL52"
+    },
+    {
+      "Text": "Nult, тс",
+      "SavedFontMatched": true,
+      "Cell": "AO52"
+    }
+  ]
+}

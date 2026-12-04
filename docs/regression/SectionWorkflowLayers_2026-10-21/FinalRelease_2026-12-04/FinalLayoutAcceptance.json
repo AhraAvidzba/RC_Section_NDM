@@ -1,0 +1,24 @@
+{
+  "Status": "PASS",
+  "AcceptedCandidateSHA256": "BD31A3742A80A602DB6A5DD88C355373FBAA52A61CECAFADA359D464B8A14AC1",
+  "FinalSHA256": "1C4760E6B9C0A53017B6894EE21318E1AEF6FBBB073A624899E9E756DA697E42",
+  "InputCellsCompared": 2810,
+  "InputsExactlyEqual": true,
+  "SheetsChecked": [
+    "Config",
+    "Сечения",
+    "Справка",
+    "Расчет",
+    "Results"
+  ],
+  "ColumnsRowsMergesValidationAndCellStylesEqual": true,
+  "EffectiveFontsAndBordersExactlyEqual": true,
+  "NamedRangePositionsEqual": true,
+  "DrawingAndControlPositionsEqual": true,
+  "NoUserDataGraft": true,
+  "SerializerMetadataHandled": [
+    "Fresh validation revision UUIDs; exact per-cell rules compared, no separator normalization",
+    "Font table index order; all fonts and style references resolved exactly",
+    "Drawing creation UUIDs are metadata; all positions/extents checked"
+  ]
+}

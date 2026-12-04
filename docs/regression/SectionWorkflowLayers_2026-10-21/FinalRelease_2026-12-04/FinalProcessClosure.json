@@ -1,0 +1,12 @@
+[
+  {
+    "PID": 34188,
+    "OriginalGone": true,
+    "Ownership": "workbook/output/BuildOwnership.json"
+  },
+  {
+    "PID": 3200,
+    "OriginalGone": true,
+    "Ownership": "docs/regression/SectionWorkflowLayers_2026-10-21/FinalRelease_2026-12-04/Ownership.json"
+  }
+]
