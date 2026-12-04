@@ -1,0 +1,488 @@
+{
+  "Status": "PASS",
+  "OverallFullPass": true,
+  "SourceSHA256": "BD31A3742A80A602DB6A5DD88C355373FBAA52A61CECAFADA359D464B8A14AC1",
+  "CoreExecutions": 202,
+  "FocusedSingleCases": 122,
+  "SupplementExecutions": 14,
+  "OpeningExecutions": 6,
+  "NeighborDepthExecutions": 2,
+  "ExactCoreComposition": [
+    {
+      "Group": "Full",
+      "Mode": "No",
+      "ExactNames": [
+        "modTestGeometry.RunGeometryTests",
+        "modTestMaterialDiagrams.RunMaterialDiagramTests",
+        "modTestSectionSolver.RunSectionSolverTests",
+        "modTestCapacitySolver.RunCapacitySolverTests",
+        "modTestCrackWidth.RunCrackWidthTests",
+        "modTestBatchCalculation.RunBatchCalculationTests",
+        "modTestWorkbookInterface.RunWorkbookInterfaceTests",
+        "modTestRegressionBaseline.RunRegressionBaselineTests"
+      ],
+      "ReportSHA256": "8C96DFFD4418851847C402DFE240FD208F4D5A1FCCFD3795200321C3E6D21DB6"
+    },
+    {
+      "Group": "Geometry",
+      "Mode": "No",
+      "ExactNames": [
+        "modTestDeclarativeGeometry.RunCoreGeometryTests",
+        "modTestPolygonSpec.RunPolygonSpecTests",
+        "modTestSectionRecipes.RunRecipeDefinitionTests",
+        "modTestSectionRecipes.RunRecipeRuleTests",
+        "modTestSectionRecipes.RunRecipeMeshBoundaryTests",
+        "modTestSectionRecipes.RunRecipeAnnotationCountTests",
+        "modTestGeometryPublication.RunAnnotationIsolationTests",
+        "modTestGeometryPublication.RunRecipeContextFreezeTests",
+        "modTestGeometryPublication.RunPublishedBuildTests",
+        "modTestGeometryPublication.RunDefinitionLifecycleTests",
+        "modTestRecipeOperations.RunRecipeOperationTests",
+        "modTestRecipeOperations.RunRecipeDiagnosticTests",
+        "modTestRecipeOperations.RunResolveAnchorTests",
+        "modTestGeometryQuery.RunGeometryQueryTests",
+        "modTestRecipeAnnotations.RunArbitraryAnnotationGeometryTests",
+        "modTestRecipeAnnotations.RunRecipeAnnotationSnapshotTests",
+        "modTestAutoCADContours.RunImportedDimensionTests",
+        "modTestAutoCADContours.RunAnnotationSectionScaleTests",
+        "modTestContourMesh.RunContourMeshTests",
+        "modTestAudit02Api.RunAudit02PolygonApiTests",
+        "modTestAudit02Api.RunAudit02OptionsTests",
+        "modTestAudit02Api.RunAudit02InputTests",
+        "modTestAudit02Api.RunAudit02AnnotationTests",
+        "modTestAudit02Api.RunAudit02GuideExamplesTests",
+        "modTestAudit02Api.RunAudit02CloseoutContactTests",
+        "modTestAudit02Api.RunAudit02CloseoutRectanglesInputTests",
+        "modTestGeometryReview.RunGeometryReviewTests",
+        "modTestGeometryReview.RunPointedWidthInputTests",
+        "modTestRecipeOperations.RunCollapsingOffsetTests",
+        "modTestRecipeOperations.RunFullBoundaryOffsetTests",
+        "modTestIndividualContours.RunIndividualContourTests",
+        "modTestIndividualContours.RunIndividualContourFailureTests",
+        "modTestIndividualContours.RunIndividualContourWorkbookTests",
+        "modTestIndividualContours.RunUserRoundedContourTests",
+        "modTestIndividualContours.RunOffsetNeighborMergeTests",
+        "modTestIndividualContours.RunIndividualContourPerformanceTests"
+      ],
+      "ReportSHA256": "81D6EB5DE34C3A0ECF024B23F80A4253395A99252AE0796FC5F5175EE921B709"
+    },
+    {
+      "Group": "SP35",
+      "Mode": "No",
+      "ExactNames": [
+        "modTestSP35CrackWidth.RunSP35FormulaTests",
+        "modTestSP35CrackWidth.RunSP35LocalOpeningTests",
+        "modTestSP35CrackWidth.RunSP35PreparationTests",
+        "modTestSP35CrackWidth.RunSP35NeighborSettingsTests",
+        "modTestSP35CrackWidth.RunSP35PipelineTests",
+        "modTestSP35CrackWidth.RunSP35EndToEndTests"
+      ],
+      "ReportSHA256": "6D650A40D5D5A2F5A4BD0EBC5C32DA783E63173993D0DEBA0EAA1D29132EF922"
+    },
+    {
+      "Group": "Recipes",
+      "Mode": "No",
+      "ExactNames": [
+        "modTestAudit02Api.RunRebarContactBuilderTests",
+        "modTestSectionRecipes.RunWorkbookRecipeInputTests",
+        "modTestSectionRecipes.RunRecipeDefinitionTests",
+        "modTestSectionRecipes.RunCircleRecipeInputTests",
+        "modTestSectionRecipes.RunRoundedRecipeInputTests",
+        "modTestSectionRecipes.RunHollowRecipeInputTests",
+        "modTestSectionRecipes.RunCircleBindingTests",
+        "modTestSectionRecipes.RunCircleBindingWorkbookTests",
+        "modTestSectionRecipes.RunRecipeAnnotationCountTests",
+        "modTestSectionRecipes.RunRecipeRuleTests",
+        "modTestSectionRecipes.RunRecipeCaptionTests",
+        "modTestRecipeSetbacks.RunRecipeSetbackUnitTests",
+        "modTestRecipeSetbacks.RunRecipeSetbackInputTests",
+        "modTestRecipeOperations.RunRecipeOperationTests",
+        "modTestRecipeOperations.RunRecipeDiagnosticTests",
+        "modTestAudit02Api.RunAudit02CloseoutRectanglesInputTests",
+        "modTestAudit02Api.RunAudit02CloseoutContactTests",
+        "modTestRecipeApiCatalogue.TestRunAdvancedGuideExamples",
+        "modTestSectionInputReader.RunSectionInputReaderTests",
+        "modTestAudit02Api.RunIndependentRowOffsetBuilderTests",
+        "modTestAudit02Api.RunIndependentRowOffsetGeometryTests",
+        "modTestAudit02Api.RunIndependentRowOffsetWorkbookTests",
+        "modTestAudit02Api.RunOffsetOpeningAnnotationTests",
+        "modTestAudit02Api.RunCircleSetbackTests",
+        "modTestAudit02Api.RunOffsetWallCollisionTests",
+        "modTestWorkbookInterface.RunConfigComparisonContractTests"
+      ],
+      "ReportSHA256": "1B162C9AB9D90287862BA3F51E1CABC0786416664226E7DEBC95F6C737D35E89"
+    },
+    {
+      "Group": "SavedOffsets",
+      "Mode": "No",
+      "ExactNames": [
+        "modTestRecipeOperations.RunSavedPointedOffsetTests",
+        "modTestRecipeOperations.RunSavedOffsetCalculationTests"
+      ],
+      "ReportSHA256": "4F53ABD5B62AAB3D6DB7462F30A9244A3787BECFFAFC31DA36056DE3478EB0D3"
+    },
+    {
+      "Group": "CurrentFeatures",
+      "Mode": "No",
+      "ExactNames": [
+        "modTestContourMesh.RunAutomaticMeshTests",
+        "modTestCalculationSnapshot.RunCalculationSnapshotTests",
+        "modTestDiscreteForces.RunDiscreteForceTests",
+        "modTestAudit02Api.RunProgramMessageTests",
+        "modTestAudit02Api.RunProgramMessagePresentationTests",
+        "modTestAudit02Api.RunInputOnlyDialogTests",
+        "modTestContourMesh.RunAdaptiveBoundaryMeshTests",
+        "modTestElementGeometry.RunElementGeometryTests",
+        "modTestElementGeometry.RunContourCellMeshTests",
+        "modTestCalculationSnapshot.RunConcreteGeometrySnapshotTests",
+        "modTestElementGeometryViews.RunElementGeometryViewTests",
+        "modTestCalculationSnapshot.RunGeometryHashTests",
+        "modTestCalculationSnapshot.RunWorkbookActionCompletionTests",
+        "modTestBatchCalculation.RunAxialLoadZeroFilterTests",
+        "modTestBatchCalculation.RunLoadReferenceMomentFilterTests",
+        "modTestTorsionPost.RunTorsionPostTests",
+        "modTestTorsionPost.RunTorsionPostAvailabilityTests",
+        "modTestTorsionPost.RunTorsionPostUnitTests",
+        "modTestTorsionPost.RunTorsionPostOutputTests",
+        "modTestTorsionPost.RunTorsionBarLengthTests",
+        "modTestTorsionPost.RunTorsionPostGuardTests",
+        "modTestTorsionPost.RunTorsionPostDiagnosticTests",
+        "modTestTorsionPost.RunTorsionGeometryInvariantTests"
+      ],
+      "ReportSHA256": "9287D67B07D5C74293333075D5D32AE535363F5AD17118A9D1AFA11BB2A2EB09"
+    },
+    {
+      "Group": "Full",
+      "Mode": "Yes",
+      "ExactNames": [
+        "modTestGeometry.RunGeometryTests",
+        "modTestMaterialDiagrams.RunMaterialDiagramTests",
+        "modTestSectionSolver.RunSectionSolverTests",
+        "modTestCapacitySolver.RunCapacitySolverTests",
+        "modTestCrackWidth.RunCrackWidthTests",
+        "modTestBatchCalculation.RunBatchCalculationTests",
+        "modTestWorkbookInterface.RunWorkbookInterfaceTests",
+        "modTestRegressionBaseline.RunRegressionBaselineTests"
+      ],
+      "ReportSHA256": "2CDF354943C5313ED44CAF2DAD2A134EBEE31F8D77EB9BEE37BD4B773C4718F2"
+    },
+    {
+      "Group": "Geometry",
+      "Mode": "Yes",
+      "ExactNames": [
+        "modTestDeclarativeGeometry.RunCoreGeometryTests",
+        "modTestPolygonSpec.RunPolygonSpecTests",
+        "modTestSectionRecipes.RunRecipeDefinitionTests",
+        "modTestSectionRecipes.RunRecipeRuleTests",
+        "modTestSectionRecipes.RunRecipeMeshBoundaryTests",
+        "modTestSectionRecipes.RunRecipeAnnotationCountTests",
+        "modTestGeometryPublication.RunAnnotationIsolationTests",
+        "modTestGeometryPublication.RunRecipeContextFreezeTests",
+        "modTestGeometryPublication.RunPublishedBuildTests",
+        "modTestGeometryPublication.RunDefinitionLifecycleTests",
+        "modTestRecipeOperations.RunRecipeOperationTests",
+        "modTestRecipeOperations.RunRecipeDiagnosticTests",
+        "modTestRecipeOperations.RunResolveAnchorTests",
+        "modTestGeometryQuery.RunGeometryQueryTests",
+        "modTestRecipeAnnotations.RunArbitraryAnnotationGeometryTests",
+        "modTestRecipeAnnotations.RunRecipeAnnotationSnapshotTests",
+        "modTestAutoCADContours.RunImportedDimensionTests",
+        "modTestAutoCADContours.RunAnnotationSectionScaleTests",
+        "modTestContourMesh.RunContourMeshTests",
+        "modTestAudit02Api.RunAudit02PolygonApiTests",
+        "modTestAudit02Api.RunAudit02OptionsTests",
+        "modTestAudit02Api.RunAudit02InputTests",
+        "modTestAudit02Api.RunAudit02AnnotationTests",
+        "modTestAudit02Api.RunAudit02GuideExamplesTests",
+        "modTestAudit02Api.RunAudit02CloseoutContactTests",
+        "modTestAudit02Api.RunAudit02CloseoutRectanglesInputTests",
+        "modTestGeometryReview.RunGeometryReviewTests",
+        "modTestGeometryReview.RunPointedWidthInputTests",
+        "modTestRecipeOperations.RunCollapsingOffsetTests",
+        "modTestRecipeOperations.RunFullBoundaryOffsetTests",
+        "modTestIndividualContours.RunIndividualContourTests",
+        "modTestIndividualContours.RunIndividualContourFailureTests",
+        "modTestIndividualContours.RunIndividualContourWorkbookTests",
+        "modTestIndividualContours.RunUserRoundedContourTests",
+        "modTestIndividualContours.RunOffsetNeighborMergeTests",
+        "modTestIndividualContours.RunIndividualContourPerformanceTests"
+      ],
+      "ReportSHA256": "5982E19EFC952FAB194A1C9071FAF007394C60748D308480DE32BC2CEF38646E"
+    },
+    {
+      "Group": "SP35",
+      "Mode": "Yes",
+      "ExactNames": [
+        "modTestSP35CrackWidth.RunSP35FormulaTests",
+        "modTestSP35CrackWidth.RunSP35LocalOpeningTests",
+        "modTestSP35CrackWidth.RunSP35PreparationTests",
+        "modTestSP35CrackWidth.RunSP35NeighborSettingsTests",
+        "modTestSP35CrackWidth.RunSP35PipelineTests",
+        "modTestSP35CrackWidth.RunSP35EndToEndTests"
+      ],
+      "ReportSHA256": "7FA94C3D0BB91877ADC4C756D2C801A7FDDB315B670DAB23EA5D71F2D854189F"
+    },
+    {
+      "Group": "Recipes",
+      "Mode": "Yes",
+      "ExactNames": [
+        "modTestAudit02Api.RunRebarContactBuilderTests",
+        "modTestSectionRecipes.RunWorkbookRecipeInputTests",
+        "modTestSectionRecipes.RunRecipeDefinitionTests",
+        "modTestSectionRecipes.RunCircleRecipeInputTests",
+        "modTestSectionRecipes.RunRoundedRecipeInputTests",
+        "modTestSectionRecipes.RunHollowRecipeInputTests",
+        "modTestSectionRecipes.RunCircleBindingTests",
+        "modTestSectionRecipes.RunCircleBindingWorkbookTests",
+        "modTestSectionRecipes.RunRecipeAnnotationCountTests",
+        "modTestSectionRecipes.RunRecipeRuleTests",
+        "modTestSectionRecipes.RunRecipeCaptionTests",
+        "modTestRecipeSetbacks.RunRecipeSetbackUnitTests",
+        "modTestRecipeSetbacks.RunRecipeSetbackInputTests",
+        "modTestRecipeOperations.RunRecipeOperationTests",
+        "modTestRecipeOperations.RunRecipeDiagnosticTests",
+        "modTestAudit02Api.RunAudit02CloseoutRectanglesInputTests",
+        "modTestAudit02Api.RunAudit02CloseoutContactTests",
+        "modTestRecipeApiCatalogue.TestRunAdvancedGuideExamples",
+        "modTestSectionInputReader.RunSectionInputReaderTests",
+        "modTestAudit02Api.RunIndependentRowOffsetBuilderTests",
+        "modTestAudit02Api.RunIndependentRowOffsetGeometryTests",
+        "modTestAudit02Api.RunIndependentRowOffsetWorkbookTests",
+        "modTestAudit02Api.RunOffsetOpeningAnnotationTests",
+        "modTestAudit02Api.RunCircleSetbackTests",
+        "modTestAudit02Api.RunOffsetWallCollisionTests",
+        "modTestWorkbookInterface.RunConfigComparisonContractTests"
+      ],
+      "ReportSHA256": "8532438206F4BB2B546065D5CBD8C6B8A8508AAC904B5DAAA92365C743FBBEFA"
+    },
+    {
+      "Group": "SavedOffsets",
+      "Mode": "Yes",
+      "ExactNames": [
+        "modTestRecipeOperations.RunSavedPointedOffsetTests",
+        "modTestRecipeOperations.RunSavedOffsetCalculationTests"
+      ],
+      "ReportSHA256": "71CA243C0153C81776D2D3849892EA5E670011A8C35B7FB10B04884719425617"
+    },
+    {
+      "Group": "CurrentFeatures",
+      "Mode": "Yes",
+      "ExactNames": [
+        "modTestContourMesh.RunAutomaticMeshTests",
+        "modTestCalculationSnapshot.RunCalculationSnapshotTests",
+        "modTestDiscreteForces.RunDiscreteForceTests",
+        "modTestAudit02Api.RunProgramMessageTests",
+        "modTestAudit02Api.RunProgramMessagePresentationTests",
+        "modTestAudit02Api.RunInputOnlyDialogTests",
+        "modTestContourMesh.RunAdaptiveBoundaryMeshTests",
+        "modTestElementGeometry.RunElementGeometryTests",
+        "modTestElementGeometry.RunContourCellMeshTests",
+        "modTestCalculationSnapshot.RunConcreteGeometrySnapshotTests",
+        "modTestElementGeometryViews.RunElementGeometryViewTests",
+        "modTestCalculationSnapshot.RunGeometryHashTests",
+        "modTestCalculationSnapshot.RunWorkbookActionCompletionTests",
+        "modTestBatchCalculation.RunAxialLoadZeroFilterTests",
+        "modTestBatchCalculation.RunLoadReferenceMomentFilterTests",
+        "modTestTorsionPost.RunTorsionPostTests",
+        "modTestTorsionPost.RunTorsionPostAvailabilityTests",
+        "modTestTorsionPost.RunTorsionPostUnitTests",
+        "modTestTorsionPost.RunTorsionPostOutputTests",
+        "modTestTorsionPost.RunTorsionBarLengthTests",
+        "modTestTorsionPost.RunTorsionPostGuardTests",
+        "modTestTorsionPost.RunTorsionPostDiagnosticTests",
+        "modTestTorsionPost.RunTorsionGeometryInvariantTests"
+      ],
+      "ReportSHA256": "08FFA3986F16FF19943B458D1DFD4AF4FCA1A86E96F01627806EEA053CB9D364"
+    }
+  ],
+  "PrimaryClosures": [
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\CurrentFeatures_Off.txt.ProcessClosure.json",
+      "SHA256": "EBF7D9804110724C9C69070E1B9038F7D9DDED50C4178746F51DE716B95D5A7E"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\CurrentFeatures_On.txt.ProcessClosure.json",
+      "SHA256": "4AC2615A38DE8B8DF7A84DF3D50BFA302B67667BEBF1414FC709808EECDD419E"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Full_Off.txt.ProcessClosure.json",
+      "SHA256": "5FC3C04D70C9C8B0F5A400362DDC56E08E032B16D62780F23E05483096429A55"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Full_On.txt.ProcessClosure.json",
+      "SHA256": "E1B707C447B8FF7E7D2E03A0229D767C9A4E00356D69F48727D1C0E60078E51D"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Geometry_Off.txt.ProcessClosure.json",
+      "SHA256": "0F96FE48F5B93D851FC642DA90E5A52FC6C5EDFC025089652143FEA6071513DC"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Geometry_On.txt.ProcessClosure.json",
+      "SHA256": "B155AAED2F045A92C9672AD36E75C71C884529603BDE939ECE35E4786B9ACB2C"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Recipes_Off.txt.ProcessClosure.json",
+      "SHA256": "C390B2D5118E160A09749E767FDCDDBE95FCC7B39E48703C467C23D4FFFBA17D"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Recipes_On.txt.ProcessClosure.json",
+      "SHA256": "36106BBDE0974C5FAAC2B1B6F938566ED91AEF07744C5D6062A749D4B52D2711"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\SavedOffsets_Off.txt.ProcessClosure.json",
+      "SHA256": "BAA2157B3D8B63794F6CCC96BD91661842A9C88627C1F0ACE980A738463C5647"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\SavedOffsets_On.txt.ProcessClosure.json",
+      "SHA256": "5DBA9AA31D0F3B087738C9A0733C1B4CBC6D5EFF1BA6BD804C0FF19406D351EE"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\SP35_Off.txt.ProcessClosure.json",
+      "SHA256": "E6C1CF62350453CD124E5CA805DE2669456300743B3621306E2BD97E42DC6097"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\SP35_On.txt.ProcessClosure.json",
+      "SHA256": "623E7B1BCAB273D90285DF9B0D6D983D7B7A799A53AA31546287CF1B66DC4D82"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\AsymmetricSteel_No.txt.ProcessClosure.json",
+      "SHA256": "56654FC0C1785D530A2F21FB7CE725608AAD9FF0F2CCAB904A644C49FE66C61A"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\AsymmetricSteel_Yes.txt.ProcessClosure.json",
+      "SHA256": "D4422555ACCC266F331CE092E29519D6EA7675BC10695C0B61868510BA8F8334"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\Batch15_No.txt.ProcessClosure.json",
+      "SHA256": "3448BF81C64220CE42AB4CDA0CD853109A9BB9F71CCCE13475C7655EF20A72D3"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\Batch15_Yes.txt.ProcessClosure.json",
+      "SHA256": "983C0200B1113CFA1D397C0D7FF0A263521A7315BA4AB36EF7C83EC10449FB9F"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\HollowCircle_Generated_No.txt.ProcessClosure.json",
+      "SHA256": "4C47DF6C66092D12F3F3D6F81AC42EF0117626A99F3D24E0E4E943C49F5BADC0"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\HollowCircle_Generated_Yes.txt.ProcessClosure.json",
+      "SHA256": "3B702D49BD8704CD2DD6377811284C0179411C25418B1D74E367D7609815CF80"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\HollowRectangle_Generated_No.txt.ProcessClosure.json",
+      "SHA256": "F37E6AED4E8941589A1C9C0F7C0C9200DA9A1A003CC12C9B48937786D596B2A0"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\HollowRectangle_Generated_Yes.txt.ProcessClosure.json",
+      "SHA256": "409E08975E17DE5C810D567BDCF4D6EC8C0CFE450B04A6072E8AABC787753F36"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\Model_HollowCircle.txt.ProcessClosure.json",
+      "SHA256": "F3478E1F70A3356D1BE5407A6D56F1D0D958588796365BA489397D5BE44110DA"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\Model_HollowRectangle.txt.ProcessClosure.json",
+      "SHA256": "E2BADA9A200D7BBE44570BB3C9E1D08D9C2F3F2BF4C96D6933360D2486503AC2"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\Model_PointedSection.txt.ProcessClosure.json",
+      "SHA256": "9E0A469958858D11B037B11DCDD3DEF0B5C1AFD76CD59046475B5B6E7FE66893"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\Model_Rectangles.txt.ProcessClosure.json",
+      "SHA256": "7F535A97BA05E8B95A940826E31F9F606A2EFE642B80510D343D79BCA12488AF"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\Model_SavedWorkbook.txt.ProcessClosure.json",
+      "SHA256": "9701187784721E37207DDC138338A641AAB3A5231AFCF9D32BD2B32FD9994342"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\OutputPresentation.txt.ProcessClosure.json",
+      "SHA256": "C05FAEF125812C39C59CA65FE05F6D69D544AFAFB5A7CDBB31BC9D4C145BBBA7"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\PointedSection_Generated_No.txt.ProcessClosure.json",
+      "SHA256": "EC1E52737059730E3E6FDDEDF8226DD7529053BC07E0D9295CD1A45F8C624292"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\PointedSection_Generated_Yes.txt.ProcessClosure.json",
+      "SHA256": "3FAFA3A47A76944F7593A0D05220D1A7AC3344CD7B3D6827EACF4AD7EDA232E1"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\Rectangles_Generated_No.txt.ProcessClosure.json",
+      "SHA256": "E7C0FC7F27DEEBEB32EDF0FB7529553DC93641CB75B1AE5EE3E3A845EF4E0BC1"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\Rectangles_Generated_Yes.txt.ProcessClosure.json",
+      "SHA256": "3AA69601B69812F9510C67C459AEFB9506CD82EC72361C8E9A498838105DACC3"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\SavedWorkbook_Paths_No.txt.ProcessClosure.json",
+      "SHA256": "CB57EB73DF85DC8B72A113C119EF0E9989D74DE86911796A956336082E76DB9B"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\SavedWorkbook_Paths_Yes.txt.ProcessClosure.json",
+      "SHA256": "59D198721A0FDBF89A07674EE909DF8A0582F1C3BDBC3B29BBE3B381BCA96B64"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\SavedWorkbook_Saved_No.txt.ProcessClosure.json",
+      "SHA256": "CAE3FB1FBA18879401D5EAED6B64ABCE763860670EFCF1F045A9D797B76D8631"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\SavedWorkbook_Saved_Yes.txt.ProcessClosure.json",
+      "SHA256": "23D9D302707D8AE1F48882560F90232BCB80FBB5AF4EA2AEA28F47F0547E5D41"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\Stability_No.txt.ProcessClosure.json",
+      "SHA256": "F4CE1BA9CF74159017656BA19FE1E45483B154D80D48CF4A8E60722F69968FDC"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused\\Stability_Yes.txt.ProcessClosure.json",
+      "SHA256": "160A34983D4B83DEF43E3B3ED1C36F7CAA11B100DF541CF1AD2F14B5EC8F4E27"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\NeighborDepth\\No.txt.ProcessClosure.json",
+      "SHA256": "CD3DC5998301826B8AB6E85D1889B62F5E4E200A6B9FE7ED872C748B20701C34"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\NeighborDepth\\Yes.txt.ProcessClosure.json",
+      "SHA256": "3943BCF0C55A41D87F9454C43DCCA316F8BCC643A96F521B38A8B72E7E34D489"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\OpeningReleaseGate\\No.txt.ProcessClosure.json",
+      "SHA256": "B1DE69FD9254ECD4F46E8C820BFCC3C14D10E2E889DC977F3D554042F236C6C0"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\OpeningReleaseGate\\Yes.txt.ProcessClosure.json",
+      "SHA256": "DBA7FE87B010DCCF250CFA0C7220857D7C5FE6D7506A5786F9788E1C5ACA0991"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Supplement\\No.txt.ProcessClosure.json",
+      "SHA256": "9C51BE072095A41E910E2DFC412BE2B2472EA59E2A55805070CC4EFC0F151A8B"
+    },
+    {
+      "Path": "docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Supplement\\Yes.txt.ProcessClosure.json",
+      "SHA256": "9FC0F65CBD7D94340DCC716D94719B7E1378311319EA90BB1BCA36A39A63C215"
+    }
+  ],
+  "Independent": {
+    "Status": "PASS",
+    "SourceSHA256": "BD31A3742A80A602DB6A5DD88C355373FBAA52A61CECAFADA359D464B8A14AC1",
+    "CoreSuites": 202,
+    "CorePassedAssertions": 907078,
+    "FocusedSingleCases": 122,
+    "FocusedPassedAssertions": 14020,
+    "IndependentIntegrals": 563,
+    "IndependentlyReviewedNumFailStates": 7,
+    "SameWorkbookBytes": true,
+    "SingleInvocation": true,
+    "CoreDirectory": "C:\\Users\\avidzba\\Desktop\\программы\\В_РАБОТЕ!\\RC_Section_NDM\\docs\\regression\\SP35Release_2026-12-03_Full_Run03",
+    "FocusedDirectory": "C:\\Users\\avidzba\\Desktop\\программы\\В_РАБОТЕ!\\RC_Section_NDM\\docs\\regression\\SP35Release_2026-12-03_Full_Run03\\Focused",
+    "FocusedRunSHA256": "E109625F88422D8C4BBC5BA558FCF228552D6ACC753A5FE9711F85FF0E044248",
+    "IndependentSHA256": "CC2AD85BA6546C306C577859901AD85B9D7FEAA4FB8551058FE3A73EEF9534D9",
+    "Meaning": "All current acceptance groups use exactly the same production workbook; invocation is recorded above."
+  },
+  "PrimaryLogsNotRewritten": true,
+  "StartedUTC": "2026-12-03T19:26:52.3403833+00:00",
+  "FinishedUTC": "2026-12-04T00:15:49.8190328+00:00"
+}
